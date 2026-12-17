@@ -1,16 +1,4 @@
 User-agent: *
 Allow: /
+
 Sitemap: https://pantaclementino.github.io/web-security-blog/sitemap.xml
-
-# Permitir todos os crawlers
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: FacebookExternalHit
-Allow: /
