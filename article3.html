@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Start Bug Bounty Hunting: A Beginner's Guide</title>
+    <meta name="description" content="Learn how to start bug bounty hunting from scratch. Complete guide covering tools, methodologies, and tips for finding your first vulnerability.">
+    <meta name="keywords" content="bug bounty, ethical hacking, vulnerability hunting, web security, beginner guide">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        header p { font-size: 1.2em; opacity: 0.9; }
+        nav {
+            background: white;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        nav a {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 600;
+        }
+        nav a:hover { text-decoration: underline; }
+        article {
+            background: white;
+            padding: 40px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        article h2 { color: #667eea; margin-bottom: 20px; }
+        article h3 { color: #333; margin: 30px 0 15px 0; }
+        article h4 { color: #555; margin: 20px 0 10px 0; }
+        article p { margin-bottom: 15px; }
+        article ul, article ol { margin: 15px 0; padding-left: 30px; }
+        article li { margin-bottom: 8px; }
+        article code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        article pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        article pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+        }
+        .tip {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .tip h4 { color: #0c5460; margin-bottom: 10px; }
+        .warning {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .warning h4 { color: #721c24; margin-bottom: 10px; }
+        .resources {
+            background: #e7f3ff;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+        .resources h3 { color: #0066cc; }
+        .resources ul { list-style: none; padding: 0; }
+        .resources li {
+            padding: 10px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 5px;
+            border-left: 4px solid #0066cc;
+        }
+        .resources a {
+            color: #0066cc;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .resources a:hover { text-decoration: underline; }
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+        footer a { color: #667eea; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🔐 Web Security Blog</h1>
+        <p>Free guides, tutorials, and resources for web application security</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="article2.html">10 Security Mistakes</a>
+        <a href="article3.html">Bug Bounty Guide</a>
+        <a href="https://pantaclementino.github.io/security-tools-shop/">Security Tools</a>
+    </nav>
+
+    <div class="container">
+        <article>
+            <h2>How to Start Bug Bounty Hunting: A Beginner's Guide</h2>
+            <p><em>Published: December 17, 2024</em></p>
+            
+            <p>Bug bounty hunting is one of the most exciting ways to learn web security while earning money. In this guide, I'll walk you through everything you need to know to get started, from setting up your environment to finding your first vulnerability.</p>
+
+            <h3>What is Bug Bounty Hunting?</h3>
+            <p>Bug bounty programs are initiatives where companies invite security researchers to find vulnerabilities in their applications. When you discover a valid vulnerability, you receive a monetary reward (bounty) and recognition.</p>
+            
+            <p>Popular bug bounty platforms include:</p>
+            <ul>
+                <li><strong>HackerOne</strong> - Largest platform with 3,000+ programs</li>
+                <li><strong>Bugcrowd</strong> - Wide variety of programs</li>
+                <li><strong>Intigriti</strong> - European-focused platform</li>
+                <li><strong>YesWeHack</strong> - Growing platform with good bounties</li>
+            </ul>
+
+            <h3>Prerequisites: What You Need to Know</h3>
+            
+            <h4>1. Web Fundamentals</h4>
+            <p>Before hunting bugs, you need to understand how web applications work:</p>
+            <ul>
+                <li>HTTP/HTTPS protocols</li>
+                <li>HTML, JavaScript, CSS</li>
+                <li>Backend technologies (PHP, Python, Node.js, etc.)</li>
+                <li>Databases (SQL, NoSQL)</li>
+                <li>APIs (REST, GraphQL)</li>
+            </ul>
+
+            <h4>2. Security Knowledge</h4>
+            <p>Learn about common vulnerabilities:</p>
+            <ul>
+                <li>OWASP Top 10</li>
+                <li>Business logic flaws</li>
+                <li>Authentication and authorization issues</li>
+                <li>Client-side vulnerabilities</li>
+            </ul>
+
+            <div class="tip">
+                <h4>💡 Learning Resources</h4>
+                <ul>
+                    <li><strong>PortSwigger Web Security Academy</strong> - Free, comprehensive training</li>
+                    <li><strong>Hacker101</strong> - Free course by HackerOne</li>
+                    <li><strong>OWASP Testing Guide</strong> - Detailed testing methodologies</li>
+                    <li><strong>Bug Bounty Bootcamp</strong> - by Bugcrowd</li>
+                </ul>
+            </div>
+
+            <h3>Setting Up Your Environment</h3>
+            
+            <h4>Essential Tools</h4>
+            <ol>
+                <li><strong>Burp Suite Community/Professional</strong> - The industry standard for web security testing</li>
+                <li><strong>Firefox/Chrome</strong> - With security-focused extensions</li>
+                <li><strong>Sublime Text/VS Code</strong> - For code analysis</li>
+                <li><strong>Terminal</strong> - For running command-line tools</li>
+            </ol>
+
+            <h4>Useful Extensions</h4>
+            <ul>
+                <li><strong>FoxyProxy</strong> - Easy proxy switching</li>
+                <li><strong>Wappalyzer</strong> - Technology identification</li>
+                <li><strong>Cookie Editor</strong> - Manage cookies</li>
+                <li><strong>HackBar</strong> - Quick payload testing</li>
+            </ul>
+
+            <h4>Command-Line Tools</h4>
+            <pre><code># Install essential tools
+sudo apt update
+sudo apt install -y nmap curl wget git python3-pip
+
+# Install subdomain enumeration tools
+pip3 install sublist3r amass
+go install github.com/tomnomnom/assetfinder@latest
+go install github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
+
+# Install directory brute-forcing
+go install github.com/ffuf/ffuf@latest
+
+# Install vulnerability scanners
+pip3 install nuclei</code></pre>
+
+            <h3>Choosing Your First Target</h3>
+            
+            <div class="warning">
+                <h4>⚠️ Important: Always Stay Legal</h4>
+                <p>Only test applications that have explicit bug bounty programs. Never test without permission. Always read and follow the program's scope and rules.</p>
+            </div>
+
+            <h4>What to Look For</h4>
+            <ul>
+                <li><strong>Wide scope</strong> - Programs that allow testing many subdomains</li>
+                <li><strong>Good bounty rates</strong> - Check average payouts</li>
+                <li><strong>Active programs</strong> - Recently updated, responsive triage</li>
+                <li><strong>Beginner-friendly</strong> - Some programs are marked as such</li>
+            </ul>
+
+            <h4>Recommended Starting Points</h4>
+            <ul>
+                <li><strong>VDP (Vulnerability Disclosure Programs)</strong> - No bounties but great for practice</li>
+                <li><strong>Private programs</strong> - Less competition once you build reputation</li>
+                <li><strong>Smaller companies</strong> - Often have more vulnerabilities</li>
+            </ul>
+
+            <h3>The Bug Hunting Methodology</h3>
+            
+            <h4>Phase 1: Reconnaissance</h4>
+            <p>Gather as much information as possible about the target:</p>
+            
+            <pre><code># Subdomain enumeration
+subfinder -d target.com -o subdomains.txt
+assetfinder --subs-only target.com >> subdomains.txt
+amass enum -d target.com -o amass_subdomains.txt
+
+# Sort and remove duplicates
+cat subdomains.txt amass_subdomains.txt | sort -u > all_subdomains.txt
+
+# Check for live subdomains
+cat all_subdomains.txt | httpx -o live_subdomains.txt
+
+# Take screenshots
+cat live_subdomains.txt | aquatone -out screenshots/</code></pre>
+
+            <h4>Phase 2: Content Discovery</h4>
+            <pre><code># Directory brute-forcing
+ffuf -u https://target.com/FUZZ -w /usr/share/wordlists/dirb/common.txt -mc 200,301,302
+
+# Parameter discovery
+arjun -u https://target.com/page -m GET
+
+# JavaScript file analysis
+cat live_subdomains.txt | gau | grep "\.js$" | httpx -mc 200</code></pre>
+
+            <h4>Phase 3: Vulnerability Analysis</h4>
+            <p>Test for common vulnerabilities:</p>
+            
+            <ol>
+                <li><strong>Authentication bypass</strong> - Try accessing protected endpoints</li>
+                <li><strong>IDOR</strong> - Test if you can access other users' data</li>
+                <li><strong>XSS</strong> - Test input fields for cross-site scripting</li>
+                <li><strong>SQL Injection</strong> - Test database queries</li>
+                <li><strong>Business logic flaws</strong> - Think about how the application should work</li>
+            </ol>
+
+            <h4>Phase 4: Exploitation</h4>
+            <p>Demonstrate the impact of the vulnerability:</p>
+            <ul>
+                <li>Create a proof of concept</li>
+                <li>Show what an attacker could do</li>
+                <li>Document the steps to reproduce</li>
+            </ul>
+
+            <h3>Writing a Good Report</h3>
+            
+            <p>A good bug report includes:</p>
+            
+            <ol>
+                <li><strong>Title</strong> - Clear and descriptive</li>
+                <li><strong>Severity</strong> - Critical, High, Medium, Low, or Informational</li>
+                <li><strong>Description</strong> - What the vulnerability is</li>
+                <li><strong>Impact</strong> - What an attacker could do</li>
+                <li><strong>Steps to Reproduce</strong> - Detailed instructions</li>
+                <li><strong>Proof of Concept</strong> - Screenshots, videos, or code</li>
+                <li><strong>Remediation</strong> - How to fix it (optional but appreciated)</li>
+            </ol>
+
+            <div class="tip">
+                <h4>💡 Report Template</h4>
+                <pre><code>## Title
+Clear, descriptive title
+
+## Severity
+Critical / High / Medium / Low
+
+## Description
+Brief description of the vulnerability
+
+## Impact
+What an attacker could achieve
+
+## Steps to Reproduce
+1. Go to https://target.com/login
+2. Enter any username
+3. Use payload: ' OR '1'='1
+4. Observe successful login
+
+## Proof of Concept
+[Screenshot or video]
+
+## Remediation
+Use parameterized queries instead of string concatenation</code></pre>
+            </div>
+
+            <h3>Tips for Success</h3>
+            
+            <ol>
+                <li><strong>Start with VDPs</strong> - Practice on programs without bounties first</li>
+                <li><strong>Focus on one vulnerability type</strong> - Master XSS, then move to SQLi, etc.</li>
+                <li><strong>Read disclosed reports</strong> - Learn from other hackers' findings</li>
+                <li><strong>Be persistent</strong> - It takes time to find your first bug</li>
+                <li><strong>Stay ethical</strong> - Never exploit vulnerabilities maliciously</li>
+                <li><strong>Network with others</strong> - Join security communities</li>
+                <li><strong>Keep learning</strong> - Security is always evolving</li>
+            </ol>
+
+            <h3>Common Beginner Mistakes</h3>
+            
+            <ul>
+                <li><strong>Testing out of scope</strong> - Always check the program's scope</li>
+                <li><strong>Reporting duplicates</strong> - Search for existing reports first</li>
+                <li><strong>Low-quality reports</strong> - Take time to write clear reports</li>
+                <li><strong>Giving up too soon</strong> - It takes time to find bugs</li>
+                <li><strong>Not testing business logic</strong> - Think about how the app works</li>
+            </ul>
+
+            <h3>Expected Timeline</h3>
+            
+            <p>Here's a realistic timeline for beginners:</p>
+            <ul>
+                <li><strong>Month 1-2</strong> - Learning fundamentals, setting up tools</li>
+                <li><strong>Month 3-4</strong> - Practicing on VDPs, learning methodologies</li>
+                <li><strong>Month 5-6</strong> - Finding first vulnerabilities (maybe duplicates)</li>
+                <li><strong>Month 7-12</strong> - Finding unique bugs, earning first bounties</li>
+            </ul>
+
+            <div class="tip">
+                <h4>💡 Realistic Expectations</h4>
+                <p>Don't expect to make money immediately. Bug bounty hunting is a skill that takes time to develop. Focus on learning first, and the money will follow.</p>
+            </div>
+
+            <h3>Conclusion</h3>
+            <p>Bug bounty hunting is an exciting and rewarding way to learn web security. Start with the fundamentals, practice on VDPs, and gradually work your way up to paid programs. Remember: persistence and continuous learning are key to success.</p>
+            
+            <p>The security community is welcoming and supportive. Don't be afraid to ask questions, share your findings, and learn from others. Happy hunting!</p>
+
+            <div class="resources">
+                <h3>📚 Professional Resources</h3>
+                <p>Take your bug bounty skills to the next level with these professional resources:</p>
+                <ul>
+                    <li><a href="https://pantaclementino.github.io/security-tools-shop/">Bug Bounty Guide</a> - Complete methodology and checklists</li>
+                    <li><a href="https://pantaclementino.github.io/security-tools-shop/">Security Assessment Report Template</a> - Professional report templates</li>
+                    <li><a href="https://pantaclementino.github.io/security-tools-shop/">Web Security Checklist (200+ checks)</a> - Never miss a vulnerability</li>
+                    <li><a href="https://pantaclementino.github.io/security-tools-shop/">Complete Bundle</a> - All resources in one package</li>
+                </ul>
+            </div>
+        </article>
+
+        <footer>
+            <p>© 2024 Web Security Blog | <a href="index.html">Home</a> | <a href="https://pantaclementino.github.io/security-tools-shop/">Security Tools Shop</a></p>
+            <p>Built with ❤️ for the security community</p>
+        </footer>
+    </div>
+</body>
+</html>
