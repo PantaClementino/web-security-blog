@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Security Testing: Complete Guide to Finding Critical Vulnerabilities</title>
+    <meta name="description" content="Learn how to test API security effectively. Discover common vulnerabilities, testing techniques, and real-world examples to secure your APIs.">
+    <meta name="keywords" content="API security, REST API testing, API vulnerabilities, OWASP API, API pentesting, API security testing">
+    <meta property="og:title" content="API Security Testing: Complete Guide to Finding Critical Vulnerabilities">
+    <meta property="og:description" content="Master API security testing with practical examples and proven techniques">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://pantaclementino.github.io/web-security-blog/article6.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://pantaclementino.github.io/web-security-blog/article6.html">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f8f9fa;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        header h1 { font-size: 2.5em; margin-bottom: 15px; }
+        header p { font-size: 1.2em; opacity: 0.9; }
+        .meta { font-size: 0.9em; opacity: 0.8; margin-top: 10px; }
+        article {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        h2 { color: #667eea; margin: 30px 0 15px; font-size: 1.8em; }
+        h3 { color: #764ba2; margin: 25px 0 12px; font-size: 1.4em; }
+        p { margin-bottom: 15px; }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        pre code { background: transparent; color: inherit; }
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .tip {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .cta {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        .cta h2 { color: white; margin-top: 0; }
+        .cta a {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        .cta a:hover { transform: scale(1.05); }
+        .nav {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .nav a {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 500;
+        }
+        .nav a:hover { text-decoration: underline; }
+        ul, ol { margin: 15px 0 15px 30px; }
+        li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="nav">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="free-checklist.html">Free Checklist</a>
+        </nav>
+
+        <header>
+            <h1>API Security Testing: Complete Guide</h1>
+            <p>Find Critical Vulnerabilities in REST, GraphQL, and SOAP APIs</p>
+            <div class="meta">Published: December 2026 | Reading time: 20 minutes</div>
+        </header>
+
+        <article>
+            <h2>Why API Security Matters</h2>
+            <p>APIs are the backbone of modern applications. According to Akamai's 2024 report, <strong>API attacks increased by 681%</strong> in the last year. Yet most developers still don't know how to properly test their APIs for security vulnerabilities.</p>
+            
+            <p>This guide will teach you how to identify critical API vulnerabilities using proven techniques and real-world examples.</p>
+
+            <div class="warning">
+                <strong>⚠️ Important:</strong> Only test APIs you own or have explicit permission to test. Unauthorized testing is illegal.
+            </div>
+
+            <h2>The OWASP API Security Top 10 (2023)</h2>
+            
+            <h3>1. Broken Object Level Authorization (BOLA)</h3>
+            <p><strong>What it is:</strong> API doesn't check if the user has permission to access the requested object.</p>
+            
+            <p><strong>Example:</strong></p>
+            <pre><code># Normal request
+GET /api/users/123/profile HTTP/1.1
+Authorization: Bearer user_123_token
+
+# Attack - change ID to access other users
+GET /api/users/124/profile HTTP/1.1
+Authorization: Bearer user_123_token
+
+# If server returns 200 OK with user 124's data = VULNERABLE</code></pre>
+
+            <p><strong>Impact:</strong> Attackers can access any user's data by guessing or enumerating IDs.</p>
+
+            <p><strong>How to test:</strong></p>
+            <ol>
+                <li>Identify endpoints that accept object IDs</li>
+                <li>Try accessing objects belonging to other users</li>
+                <li>Test with sequential IDs (1, 2, 3, ...)</li>
+                <li>Try UUIDs if you can predict the pattern</li>
+            </ol>
+
+            <p><strong>Fix:</strong> Always verify the authenticated user has permission to access the requested object.</p>
+
+            <h3>2. Broken Authentication</h3>
+            <p><strong>What it is:</strong> Weak authentication mechanisms allow attackers to compromise tokens, keys, or passwords.</p>
+
+            <p><strong>Common vulnerabilities:</strong></p>
+            <ul>
+                <li>JWT tokens with weak signing algorithms (none, HS256 with weak secret)</li>
+                <li>API keys exposed in URLs</li>
+                <li>No rate limiting on authentication endpoints</li>
+                <li>Session tokens not invalidated after logout</li>
+            </ul>
+
+            <p><strong>Example - JWT Attack:</strong></p>
+            <pre><code># Original JWT
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEyMywiZXhwIjoxNjQwMDAwMDAwfQ.SIGNATURE
+
+# Attack 1: Change algorithm to "none"
+{"alg":"none","typ":"JWT"}.{"userId":123,"exp":1640000000}.
+
+# Attack 2: Brute force weak secret
+# If secret is "secret123", attacker can forge any token</code></pre>
+
+            <p><strong>How to test:</strong></p>
+            <ol>
+                <li>Decode JWT tokens (base64)</li>
+                <li>Check signing algorithm</li>
+                <li>Try changing algorithm to "none"</li>
+                <li>Test with expired tokens</li>
+                <li>Try modifying payload without changing signature</li>
+            </ol>
+
+            <h3>3. Excessive Data Exposure</h3>
+            <p><strong>What it is:</strong> API returns more data than the client needs, exposing sensitive information.</p>
+
+            <p><strong>Example:</strong></p>
+            <pre><code># Client requests user profile
+GET /api/users/123
+
+# Server returns EVERYTHING
+{
+  "id": 123,
+  "name": "John Doe",
+  "email": "john@example.com",
+  "password_hash": "$2b$10$...",  // ❌ Should not be exposed!
+  "credit_card": "4111-1111-1111-1111",  // ❌ Critical!
+  "ssn": "123-45-6789",  // ❌ PII exposure!
+  "internal_notes": "VIP customer"  // ❌ Internal data
+}</code></pre>
+
+            <p><strong>How to test:</strong></p>
+            <ol>
+                <li>Inspect API responses for sensitive fields</li>
+                <li>Check if response includes more data than needed</li>
+                <li>Look for internal IDs, timestamps, or metadata</li>
+            </ol>
+
+            <p><strong>Fix:</strong> Implement proper data filtering on the server side. Only return what the client needs.</p>
+
+            <h3>4. Lack of Resources & Rate Limiting</h3>
+            <p><strong>What it is:</strong> API doesn't limit the number or frequency of requests, allowing DoS attacks or brute force.</p>
+
+            <p><strong>Example:</strong></p>
+            <pre><code># Attacker sends 10,000 requests per second
+for i in {1..10000}; do
+  curl -X POST https://api.example.com/login \
+    -d "username=admin&password=$i"
+done
+
+# Without rate limiting, attacker can brute force passwords</code></pre>
+
+            <p><strong>How to test:</strong></p>
+            <ol>
+                <li>Send multiple rapid requests</li>
+                <li>Check if API returns 429 (Too Many Requests)</li>
+                <li>Test authentication endpoints with many attempts</li>
+                <li>Try uploading large files repeatedly</li>
+            </ol>
+
+            <p><strong>Fix:</strong> Implement rate limiting per user/IP. Use exponential backoff for failed attempts.</p>
+
+            <h2>Advanced API Testing Techniques</h2>
+
+            <h3>1. Mass Assignment</h3>
+            <p><strong>What it is:</strong> API automatically binds client input to internal objects without proper validation.</p>
+
+            <p><strong>Example:</strong></p>
+            <pre><code># Normal user registration
+POST /api/users
+{
+  "username": "attacker",
+  "email": "attacker@example.com",
+  "password": "password123"
+}
+
+# Attack - add extra fields
+POST /api/users
+{
+  "username": "attacker",
+  "email": "attacker@example.com",
+  "password": "password123",
+  "role": "admin",  // ❌ Should not be allowed!
+  "is_verified": true,  // ❌ Bypass email verification!
+  "balance": 1000000  // ❌ Set arbitrary balance!
+}</code></pre>
+
+            <p><strong>How to test:</strong></p>
+            <ol>
+                <li>Identify POST/PUT endpoints</li>
+                <li>Add extra fields to requests (role, isAdmin, verified)</li>
+                <li>Check if server accepts and processes them</li>
+            </ol>
+
+            <h3>2. Server-Side Request Forgery (SSRF)</h3>
+            <p><strong>What it is:</strong> API makes requests to user-supplied URLs, allowing access to internal resources.</p>
+
+            <p><strong>Example:</strong></p>
+            <pre><code># API endpoint that fetches user avatars
+POST /api/users/123/avatar
+{
+  "url": "https://example.com/avatar.jpg"
+}
+
+# Attack - access internal resources
+POST /api/users/123/avatar
+{
+  "url": "http://169.254.169.254/latest/meta-data/"  // AWS metadata
+}
+
+# Or access internal services
+POST /api/users/123/avatar
+{
+  "url": "http://localhost:8080/admin"  // Internal admin panel
+}</code></pre>
+
+            <p><strong>How to test:</strong></p>
+            <ol>
+                <li>Find endpoints that accept URLs</li>
+                <li>Try accessing internal IPs (127.0.0.1, 169.254.169.254)</li>
+                <li>Test with file:// protocol</li>
+                <li>Try accessing cloud metadata endpoints</li>
+            </ol>
+
+            <h3>3. Injection Attacks</h3>
+            <p><strong>SQL Injection in APIs:</strong></p>
+            <pre><code># Normal request
+GET /api/users?id=123
+
+# Attack
+GET /api/users?id=123' OR '1'='1
+GET /api/users?id=123 UNION SELECT username,password FROM users--</code></pre>
+
+            <p><strong>NoSQL Injection:</strong></p>
+            <pre><code># Normal request
+POST /api/login
+{
+  "username": "admin",
+  "password": "password123"
+}
+
+# Attack - MongoDB injection
+POST /api/login
+{
+  "username": "admin",
+  "password": {"$gt": ""}  // Password greater than empty string
+}</code></pre>
+
+            <h2>GraphQL-Specific Vulnerabilities</h2>
+
+            <h3>1. Introspection Queries</h3>
+            <p><strong>What it is:</strong> GraphQL introspection reveals the entire API schema, including hidden fields.</p>
+
+            <pre><code># Introspection query
+{
+  __schema {
+    types {
+      name
+      fields {
+        name
+        type { name }
+      }
+    }
+  }
+}
+
+# Response reveals all types and fields
+{
+  "data": {
+    "__schema": {
+      "types": [
+        {
+          "name": "User",
+          "fields": [
+            {"name": "id", "type": {"name": "ID"}},
+            {"name": "password", "type": {"name": "String"}},  // ❌ Exposed!
+            {"name": "secretToken", "type": {"name": "String"}}  // ❌ Exposed!
+          ]
+        }
+      ]
+    }
+  }
+}</code></pre>
+
+            <p><strong>Fix:</strong> Disable introspection in production.</p>
+
+            <h3>2. Query Complexity Attacks</h3>
+            <p><strong>What it is:</strong> Attacker sends deeply nested queries to exhaust server resources.</p>
+
+            <pre><code># Malicious query - exponential complexity
+{
+  user(id: 1) {
+    posts {
+      comments {
+        author {
+          posts {
+            comments {
+              author {
+                # ... continues 10+ levels deep
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}</code></pre>
+
+            <p><strong>Fix:</strong> Implement query complexity limits and depth limits.</p>
+
+            <h2>Testing Tools</h2>
+
+            <h3>Essential Tools</h3>
+            <ol>
+                <li><strong>Postman</strong> - API testing and documentation</li>
+                <li><strong>Insomnia</strong> - Alternative to Postman</li>
+                <li><strong>Burp Suite</strong> - Web proxy and testing platform</li>
+                <li><strong>OWASP ZAP</strong> - Free alternative to Burp</li>
+                <li><strong>GraphQL Voyager</strong> - Visualize GraphQL schema</li>
+            </ol>
+
+            <h3>Automation Tools</h3>
+            <ol>
+                <li><strong>Postman Collections</strong> - Automated API tests</li>
+                <li><strong>Newman</strong> - Run Postman collections from CLI</li>
+                <li><strong>K6</strong> - Load testing for APIs</li>
+                <li><strong>API Fuzzer</strong> - Automated vulnerability scanning</li>
+            </ol>
+
+            <h2>Real-World Bug Bounty Examples</h2>
+
+            <h3>Case Study 1: $10,000 BOLA Vulnerability</h3>
+            <p><strong>Target:</strong> E-commerce platform</p>
+            <p><strong>Finding:</strong> Order history endpoint didn't check user ownership</p>
+            <pre><code># Normal request
+GET /api/orders/12345
+
+# Attack
+GET /api/orders/12346  # Another user's order
+GET /api/orders/12347  # And another...
+
+# Result: Could access any order with payment details, addresses, etc.</code></pre>
+            <p><strong>Impact:</strong> Full access to customer PII and payment information</p>
+            <p><strong>Bounty:</strong> $10,000</p>
+
+            <h3>Case Study 2: $5,000 Mass Assignment</h3>
+            <p><strong>Target:</strong> SaaS application</p>
+            <p><strong>Finding:</strong> User registration allowed setting admin role</p>
+            <pre><code># Attack
+POST /api/register
+{
+  "email": "attacker@example.com",
+  "password": "password123",
+  "role": "admin",  // Accepted by server!
+  "is_verified": true
+}
+
+# Result: Instant admin access to entire application</code></pre>
+            <p><strong>Impact:</strong> Complete application takeover</p>
+            <p><strong>Bounty:</strong> $5,000</p>
+
+            <div class="cta">
+                <h2>Want to Master API Security?</h2>
+                <p>Get our complete API Security Testing Toolkit with 150+ test cases, automation scripts, and reporting templates.</p>
+                <a href="products.html">Get the Toolkit →</a>
+            </div>
+
+            <h2>Conclusion</h2>
+            <p>API security is critical in today's connected world. By understanding common vulnerabilities and testing techniques, you can identify and fix security issues before attackers exploit them.</p>
+            
+            <p>Remember:</p>
+            <ul>
+                <li>Always test with proper authorization</li>
+                <li>Focus on business logic, not just automated scans</li>
+                <li>Document everything clearly</li>
+                <li>Report responsibly</li>
+            </ul>
+
+            <div class="tip">
+                <strong>💡 Pro Tip:</strong> Start with intentionally vulnerable APIs like <a href="https://github.com/paypal/crdapi" target="_blank">CRDAPI</a> or <a href="https://github.com/OWASP/API-Security" target="_blank">OWASP API Security</a> to practice safely.
+            </div>
+
+            <h2>Additional Resources</h2>
+            <ul>
+                <li><a href="https://owasp.org/API-Security/" target="_blank">OWASP API Security Project</a></li>
+                <li><a href="article2.html">Complete Web Security Testing Guide</a></li>
+                <li><a href="article4.html">Bug Bounty Hunting Guide</a></li>
+                <li><a href="free-checklist.html">Free Security Checklist (200+ items)</a></li>
+            </ul>
+        </article>
+
+        <nav class="nav">
+            <a href="index.html">← Back to Home</a>
+            <a href="products.html">View Products</a>
+            <a href="free-checklist.html">Free Checklist</a>
+        </nav>
+    </div>
+</body>
+</html>
