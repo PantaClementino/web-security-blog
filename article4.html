@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Web Security Testing: Beyond the Basics</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: #667eea;
+            margin: 30px 0 15px 0;
+            font-size: 1.8em;
+        }
+        
+        h3 {
+            color: #764ba2;
+            margin: 25px 0 12px 0;
+            font-size: 1.4em;
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+        }
+        
+        .vulnerable {
+            border-left: 4px solid #e74c3c;
+            padding-left: 15px;
+            margin: 15px 0;
+        }
+        
+        .secure {
+            border-left: 4px solid #2ecc71;
+            padding-left: 15px;
+            margin: 15px 0;
+        }
+        
+        .attack {
+            border-left: 4px solid #f39c12;
+            padding-left: 15px;
+            margin: 15px 0;
+        }
+        
+        .cta {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .cta h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.3);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+        
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        strong {
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🔬 Advanced Web Security Testing</h1>
+        <p class="subtitle">Beyond the Basics: Professional Techniques for Critical Vulnerabilities</p>
+    </header>
+
+    <div class="container">
+        <div class="content">
+            <h2>Introduction</h2>
+            <p>Most security guides stop at the OWASP Top 10. This article goes deeper, covering advanced techniques that professional security testers use to find critical vulnerabilities that automated scanners miss.</p>
+
+            <h2>1. Business Logic Vulnerabilities</h2>
+            <p>Business logic flaws are among the hardest to detect because they require understanding the application's intended workflow.</p>
+
+            <h3>Common Patterns</h3>
+            
+            <div class="vulnerable">
+                <strong>Price Manipulation</strong>
+                <pre><code>// Vulnerable: Client-side price calculation
+const totalPrice = quantity * price;
+updateCart(totalPrice);</code></pre>
+            </div>
+
+            <div class="secure">
+                <strong>Secure Implementation</strong>
+                <pre><code>// Secure: Server-side validation
+app.post('/checkout', (req, res) => {
+  const validatedPrice = database.getPrice(req.body.productId);
+  const totalPrice = req.body.quantity * validatedPrice;
+  // Process payment with server-calculated price
+});</code></pre>
+            </div>
+
+            <h3>Workflow Bypass</h3>
+            <ul>
+                <li>Skipping payment steps</li>
+                <li>Accessing premium features without subscription</li>
+                <li>Bypassing approval workflows</li>
+                <li>Manipulating state machines</li>
+            </ul>
+
+            <h3>Testing Methodology</h3>
+            <ol>
+                <li>Map all user workflows</li>
+                <li>Identify decision points</li>
+                <li>Test state transitions</li>
+                <li>Verify server-side validation</li>
+                <li>Check for race conditions</li>
+            </ol>
+
+            <h2>2. Race Conditions</h2>
+            <p>Race conditions occur when multiple threads access shared resources simultaneously.</p>
+
+            <h3>Types of Race Conditions</h3>
+            
+            <div class="vulnerable">
+                <strong>TOCTOU (Time-of-Check to Time-of-Use)</strong>
+                <pre><code># Vulnerable
+if user.has_permission():
+    # Time gap here - another thread could modify permissions
+    perform_action()</code></pre>
+            </div>
+
+            <div class="secure">
+                <strong>Secure: Atomic Operation</strong>
+                <pre><code># Secure - atomic operation
+with transaction.atomic():
+    if user.has_permission():
+        perform_action()</code></pre>
+            </div>
+
+            <div class="vulnerable">
+                <strong>Race Condition in Coupon Systems</strong>
+                <pre><code>// Vulnerable: Multiple requests can apply same coupon
+app.post('/apply-coupon', async (req, res) => {
+  const coupon = await getCoupon(req.body.code);
+  if (coupon.uses < coupon.limit) {
+    await applyDiscount(req.user, coupon);
+    await incrementCouponUses(coupon);
+  }
+});</code></pre>
+            </div>
+
+            <div class="secure">
+                <strong>Secure: Atomic Operation with Locking</strong>
+                <pre><code>// Secure: Atomic operation with locking
+app.post('/apply-coupon', async (req, res) => {
+  await db.transaction(async (trx) => {
+    const coupon = await trx('coupons')
+      .where('code', req.body.code)
+      .forUpdate()
+      .first();
+    
+    if (coupon.uses < coupon.limit) {
+      await applyDiscount(req.user, coupon, trx);
+      await trx('coupons')
+        .where('id', coupon.id)
+        .increment('uses', 1);
+    }
+  });
+});</code></pre>
+            </div>
+
+            <h3>Testing Tools</h3>
+            <ul>
+                <li><strong>Turbo Intruder</strong> (Burp Suite extension)</li>
+                <li><strong>Race the Web</strong> (automated race condition testing)</li>
+                <li>Custom scripts with async/await patterns</li>
+            </ul>
+
+            <h2>3. Server-Side Request Forgery (SSRF)</h2>
+            <p>SSRF allows attackers to make requests from the server to internal resources.</p>
+
+            <h3>Advanced SSRF Techniques</h3>
+            
+            <div class="attack">
+                <strong>Cloud Metadata Access</strong>
+                <pre><code>http://169.254.169.254/latest/meta-data/  # AWS
+http://metadata.google.internal/          # GCP
+http://169.254.169.254/metadata/v1/       # DigitalOcean</code></pre>
+            </div>
+
+            <div class="attack">
+                <strong>Internal Service Discovery</strong>
+                <pre><code>http://localhost:6379/                    # Redis
+http://localhost:27017/                   # MongoDB
+http://localhost:9200/                    # Elasticsearch</code></pre>
+            </div>
+
+            <div class="attack">
+                <strong>Protocol Smuggling</strong>
+                <pre><code>gopher://localhost:25/                    # SMTP
+dict://localhost:6379/                    # Redis
+tftp://localhost:69/                      # TFTP</code></pre>
+            </div>
+
+            <div class="secure">
+                <strong>Prevention Strategies</strong>
+                <pre><code># Secure SSRF prevention
+import ipaddress
+from urllib.parse import urlparse
+
+def is_safe_url(url):
+    parsed = urlparse(url)
+    
+    # Block non-HTTP(S) protocols
+    if parsed.scheme not in ['http', 'https']:
+        return False
+    
+    # Resolve hostname to IP
+    try:
+        ip = socket.gethostbyname(parsed.hostname)
+    except:
+        return False
+    
+    # Block private IP ranges
+    ip_obj = ipaddress.ip_address(ip)
+    if ip_obj.is_private or ip_obj.is_loopback or ip_obj.is_link_local:
+        return False
+    
+    # Block cloud metadata IPs
+    if ip == '169.254.169.254':
+        return False
+    
+    return True</code></pre>
+            </div>
+
+            <h2>4. GraphQL Security</h2>
+            <p>GraphQL introduces unique security challenges.</p>
+
+            <h3>Introspection Queries</h3>
+            <div class="vulnerable">
+                <strong>Disable in Production</strong>
+                <pre><code>{
+  __schema {
+    types {
+      name
+      fields {
+        name
+        type {
+          name
+        }
+      }
+    }
+  }
+}</code></pre>
+            </div>
+
+            <h3>Query Depth Attacks</h3>
+            <div class="attack">
+                <strong>Malicious Deep Query</strong>
+                <pre><code>{
+  user(id: 1) {
+    posts {
+      comments {
+        author {
+          posts {
+            comments {
+              author {
+                # ... infinitely nested
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}</code></pre>
+            </div>
+
+            <div class="secure">
+                <strong>Prevention: Query Depth Limiting</strong>
+                <pre><code>const depthLimit = require('graphql-depth-limit');
+app.use('/graphql', graphqlHTTP({
+  schema: MySchema,
+  validationRules: [depthLimit(5)]
+}));</code></pre>
+            </div>
+
+            <h3>Batch Query Attacks</h3>
+            <div class="attack">
+                <strong>Multiple Queries in One Request</strong>
+                <pre><code>[
+  { query: "{ user(id: 1) { name } }" },
+  { query: "{ user(id: 2) { name } }" },
+  { query: "{ user(id: 3) { name } }" },
+  # ... hundreds more
+]</code></pre>
+            </div>
+
+            <div class="secure">
+                <strong>Prevention: Limit Batch Size</strong>
+                <pre><code>app.use('/graphql', (req, res, next) => {
+  if (Array.isArray(req.body) && req.body.length > 10) {
+    return res.status(400).send('Batch size exceeded');
+  }
+  next();
+});</code></pre>
+            </div>
+
+            <h2>5. WebSocket Security</h2>
+            <p>WebSockets bypass many traditional security controls.</p>
+
+            <h3>Cross-Site WebSocket Hijacking (CSWSH)</h3>
+            <div class="vulnerable">
+                <strong>Vulnerable: No Origin Validation</strong>
+                <pre><code>const ws = new WebSocket('wss://example.com/socket');
+
+// Server-side vulnerable code
+wss.on('connection', function connection(ws) {
+  // No origin check!
+  ws.send('Welcome');
+});</code></pre>
+            </div>
+
+            <div class="secure">
+                <strong>Secure: Origin Validation</strong>
+                <pre><code>wss.on('connection', function connection(ws, req) {
+  const origin = req.headers.origin;
+  if (!allowedOrigins.includes(origin)) {
+    ws.close(1008, 'Origin not allowed');
+    return;
+  }
+  ws.send('Welcome');
+});</code></pre>
+            </div>
+
+            <h3>Injection via WebSocket</h3>
+            <div class="vulnerable">
+                <strong>Vulnerable: Direct Database Query</strong>
+                <pre><code>ws.on('message', function incoming(message) {
+  const data = JSON.parse(message);
+  db.query(`SELECT * FROM users WHERE id = ${data.userId}`);
+});</code></pre>
+            </div>
+
+            <div class="secure">
+                <strong>Secure: Parameterized Queries</strong>
+                <pre><code>ws.on('message', function incoming(message) {
+  const data = JSON.parse(message);
+  db.query('SELECT * FROM users WHERE id = ?', [data.userId]);
+});</code></pre>
+            </div>
+
+            <h2>6. API Security Advanced Topics</h2>
+
+            <h3>Mass Assignment</h3>
+            <div class="vulnerable">
+                <strong>Vulnerable: Accepts All Fields</strong>
+                <pre><code>app.post('/users', (req, res) => {
+  User.create(req.body); // Attacker can set isAdmin: true
+});</code></pre>
+            </div>
+
+            <div class="secure">
+                <strong>Secure: Whitelist Allowed Fields</strong>
+                <pre><code>app.post('/users', (req, res) => {
+  const allowedFields = ['name', 'email', 'password'];
+  const userData = {};
+  allowedFields.forEach(field => {
+    if (req.body[field]) userData[field] = req.body[field];
+  });
+  User.create(userData);
+});</code></pre>
+            </div>
+
+            <h3>IDOR (Insecure Direct Object Reference)</h3>
+            <div class="vulnerable">
+                <strong>Vulnerable: No Authorization Check</strong>
+                <pre><code>app.get('/api/orders/:id', (req, res) => {
+  const order = Order.findById(req.params.id);
+  res.json(order);
+});</code></pre>
+            </div>
+
+            <div class="secure">
+                <strong>Secure: Verify Ownership</strong>
+                <pre><code>app.get('/api/orders/:id', (req, res) => {
+  const order = Order.findById(req.params.id);
+  if (order.userId !== req.user.id) {
+    return res.status(403).send('Forbidden');
+  }
+  res.json(order);
+});</code></pre>
+            </div>
+
+            <h2>7. Advanced XSS Techniques</h2>
+
+            <h3>DOM Clobbering</h3>
+            <div class="vulnerable">
+                <strong>Vulnerable: Uses Global Variable</strong>
+                <pre><code>&lt;script&gt;
+  if (window.admin) {
+    showAdminPanel();
+  }
+&lt;/script&gt;</code></pre>
+            </div>
+
+            <div class="attack">
+                <strong>Attack: Clobber the Variable</strong>
+                <pre><code>&lt;a id="admin"&gt;&lt;img id="admin" src="x" onerror="showAdminPanel()"&gt;&lt;/a&gt;</code></pre>
+            </div>
+
+            <h3>Mutation XSS</h3>
+            <div class="vulnerable">
+                <strong>Vulnerable: Using innerHTML</strong>
+                <pre><code>element.innerHTML = userInput;</code></pre>
+            </div>
+
+            <div class="attack">
+                <strong>Attack Payload That Mutates After Parsing</strong>
+                <pre><code>&lt;noscript&gt;&lt;p title="&lt;/noscript&gt;&lt;img src=x onerror=alert(1)&gt;"&gt;</code></pre>
+            </div>
+
+            <div class="secure">
+                <strong>Prevention</strong>
+                <pre><code>// Use DOMPurify for HTML sanitization
+import DOMPurify from 'dompurify';
+const clean = DOMPurify.sanitize(dirty);
+element.innerHTML = clean;
+
+// Or use textContent for plain text
+element.textContent = userInput;</code></pre>
+            </div>
+
+            <h2>8. JWT Advanced Attacks</h2>
+
+            <h3>Algorithm Confusion</h3>
+            <div class="vulnerable">
+                <strong>Vulnerable: Accepts Any Algorithm</strong>
+                <pre><code>jwt.verify(token, secret, { algorithms: ['HS256', 'RS256'] });</code></pre>
+            </div>
+
+            <div class="attack">
+                <strong>Attack: Send HS256 Token Signed with Public Key</strong>
+                <pre><code>// If public key is available at /.well-known/jwks.json
+const token = jwt.sign(payload, publicKey, { algorithm: 'HS256' });</code></pre>
+            </div>
+
+            <div class="secure">
+                <strong>Secure: Specify Allowed Algorithms</strong>
+                <pre><code>jwt.verify(token, secret, { algorithms: ['HS256'] });</code></pre>
+            </div>
+
+            <h3>Key ID Injection</h3>
+            <div class="vulnerable">
+                <strong>Vulnerable: User-Controlled Key ID</strong>
+                <pre><code>const header = { kid: userInput };
+const secret = getKeyFromDatabase(header.kid);</code></pre>
+            </div>
+
+            <div class="attack">
+                <strong>Attack: SQL Injection in kid Parameter</strong>
+                <pre><code>// kid: "' UNION SELECT 'secret' --"</code></pre>
+            </div>
+
+            <div class="secure">
+                <strong>Secure: Validate Key ID Format</strong>
+                <pre><code>if (!/^[a-f0-9-]{36}$/.test(header.kid)) {
+  throw new Error('Invalid key ID');
+}</code></pre>
+            </div>
+
+            <h2>Conclusion</h2>
+            <p>Advanced security testing requires thinking beyond automated scanners. Focus on:</p>
+            <ul>
+                <li>Business logic flaws</li>
+                <li>Race conditions</li>
+                <li>Protocol-level attacks</li>
+                <li>API-specific vulnerabilities</li>
+                <li>Modern technology stacks (GraphQL, WebSockets, JWT)</li>
+            </ul>
+            <p><strong>Remember:</strong> The best security testers combine automated tools with manual testing and creative thinking.</p>
+
+            <h2>Additional Resources</h2>
+            <ul>
+                <li><a href="https://owasp.org/www-project-web-security-testing-guide/" target="_blank">OWASP Testing Guide</a></li>
+                <li><a href="https://portswigger.net/web-security" target="_blank">PortSwigger Web Security Academy</a></li>
+                <li><a href="https://book.hacktricks.xyz/" target="_blank">HackTricks</a></li>
+            </ul>
+        </div>
+
+        <div class="cta">
+            <h2>🚀 Want the Complete 200+ Item Security Checklist?</h2>
+            <p style="margin-bottom: 20px;">Get our comprehensive checklist with professional scoring system, 10 categories, and lifetime updates.</p>
+            <a href="products.html" class="cta-button">Get Ultimate Checklist - €39.99</a>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Questions? Email: gilmend97@gmail.com</p>
+        <p><a href="index.html">← Back to Blog</a> | <a href="products.html">View All Products</a></p>
+    </div>
+</body>
+</html>

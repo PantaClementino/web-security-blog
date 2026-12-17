@@ -1,331 +1,269 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Security Testing Toolkit Pro - Ferramentas Profissionais de Segurança</title>
+    <title>Web Security Blog - Free Guides, Tutorials & Resources</title>
+    <meta name="description" content="Free web security guides, tutorials, and resources. Learn pentesting, bug bounty, and application security with practical examples.">
+    <meta name="keywords" content="web security, pentesting, bug bounty, OWASP, security testing, application security">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
             line-height: 1.6;
             color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #f5f5f5;
         }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
         header {
-            text-align: center;
-            padding: 60px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
+            padding: 60px 20px;
+            text-align: center;
         }
-        
-        h1 {
-            font-size: 3em;
-            margin-bottom: 20px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
-        
-        .subtitle {
-            font-size: 1.3em;
-            margin-bottom: 30px;
-            opacity: 0.95;
-        }
-        
-        .cta-button {
-            display: inline-block;
+        header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        header p { font-size: 1.2em; opacity: 0.9; }
+        .cta-banner {
             background: #ff6b6b;
             color: white;
-            padding: 18px 45px;
-            font-size: 1.2em;
-            text-decoration: none;
-            border-radius: 50px;
-            transition: all 0.3s;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            font-weight: bold;
-        }
-        
-        .cta-button:hover {
-            background: #ff5252;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-        }
-        
-        .price {
-            font-size: 2.5em;
-            font-weight: bold;
-            margin: 20px 0;
-            color: #ffd93d;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
-        
-        .features {
-            background: white;
-            padding: 60px 40px;
-            border-radius: 20px;
-            margin: 40px 0;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
-        }
-        
-        .features h2 {
-            text-align: center;
-            font-size: 2.5em;
-            margin-bottom: 40px;
-            color: #667eea;
-        }
-        
-        .feature-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-top: 40px;
-        }
-        
-        .feature-card {
-            background: #f8f9fa;
-            padding: 30px;
-            border-radius: 15px;
-            border-left: 5px solid #667eea;
-            transition: transform 0.3s;
-        }
-        
-        .feature-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-        }
-        
-        .feature-card h3 {
-            color: #667eea;
-            margin-bottom: 15px;
-            font-size: 1.5em;
-        }
-        
-        .feature-card ul {
-            list-style: none;
-            padding-left: 0;
-        }
-        
-        .feature-card li {
-            padding: 8px 0;
-            padding-left: 25px;
-            position: relative;
-        }
-        
-        .feature-card li:before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            color: #4caf50;
-            font-weight: bold;
-        }
-        
-        .benefits {
-            background: white;
-            padding: 60px 40px;
-            border-radius: 20px;
-            margin: 40px 0;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
-        }
-        
-        .benefits h2 {
-            text-align: center;
-            font-size: 2.5em;
-            margin-bottom: 40px;
-            color: #667eea;
-        }
-        
-        .benefit-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 25px;
-        }
-        
-        .benefit-item {
-            display: flex;
-            align-items: center;
             padding: 20px;
-            background: #f8f9fa;
-            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            border-radius: 8px;
         }
-        
-        .benefit-icon {
-            font-size: 2.5em;
-            margin-right: 20px;
+        .cta-banner a {
+            color: white;
+            font-weight: bold;
+            text-decoration: underline;
         }
-        
+        article {
+            background: white;
+            padding: 40px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        article h2 { color: #667eea; margin-bottom: 20px; }
+        article h3 { color: #333; margin: 30px 0 15px 0; }
+        article p { margin-bottom: 15px; }
+        article ul, article ol { margin: 15px 0; padding-left: 30px; }
+        article li { margin-bottom: 8px; }
+        article code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        article pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        article pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+        }
+        .resources {
+            background: #e7f3ff;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+        .resources h3 { color: #0066cc; }
+        .resources ul { list-style: none; padding: 0; }
+        .resources li {
+            padding: 10px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 5px;
+            border-left: 4px solid #0066cc;
+        }
+        .resources a {
+            color: #0066cc;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .resources a:hover { text-decoration: underline; }
         footer {
             text-align: center;
-            padding: 40px;
-            color: white;
-            margin-top: 40px;
+            padding: 40px 20px;
+            color: #666;
         }
-        
-        .guarantee {
-            background: #4caf50;
-            color: white;
-            padding: 30px;
-            border-radius: 15px;
-            text-align: center;
-            margin: 40px 0;
-        }
-        
-        .guarantee h3 {
-            font-size: 2em;
-            margin-bottom: 15px;
-        }
-        
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2em;
-            }
-            
-            .features, .benefits {
-                padding: 40px 20px;
-            }
-        }
+        footer a { color: #667eea; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
+    <header>
+        <h1>🔐 Web Security Blog</h1>
+        <p>Free guides, tutorials, and resources for web application security</p>
+    </header>
+
     <div class="container">
-        <header>
-            <h1>🔒 Security Testing Toolkit Pro</h1>
-            <p class="subtitle">Conjunto completo de ferramentas profissionais para testes de segurança em aplicações web e APIs</p>
-            <div class="price">€49.99</div>
-            <a href="#comprar" class="cta-button">Comprar Agora</a>
-        </header>
-        
-        <div class="features">
-            <h2>🛠️ Ferramentas Incluídas</h2>
+        <div class="cta-banner">
+            🎯 <strong>Need professional security tools?</strong> Check out our <a href="products.html">Premium Security Products</a> for templates, checklists, and guides!
+        </div>
+
+        <div class="resources">
+            <h3>📖 All Articles</h3>
+            <ul>
+                <li><a href="article4.html">🔬 Advanced Web Security Testing: Beyond the Basics</a> - Business logic, race conditions, SSRF, GraphQL, WebSocket security</li>
+                <li><a href="article3.html">🐛 Bug Bounty Hunting Beginner's Guide</a> - Start your journey in bug bounty hunting</li>
+                <li><a href="article2.html">⚠️ 10 Critical Security Mistakes Developers Make</a> - Common pitfalls and how to avoid them</li>
+                <li><a href="#main-article">📋 The Complete Guide to Web Application Security Testing</a> - Comprehensive testing methodology</li>
+            </ul>
+        </div>
+
+        <article id="main-article">
+            <h2>The Complete Guide to Web Application Security Testing in 2024</h2>
+            <p><em>Published: December 17, 2024</em></p>
             
-            <div class="feature-grid">
-                <div class="feature-card">
-                    <h3>🌐 Web Security Scanner</h3>
-                    <ul>
-                        <li>Detecção de XSS (Cross-Site Scripting)</li>
-                        <li>Testes de SQL Injection</li>
-                        <li>Verificação de Open Redirect</li>
-                        <li>Análise de arquivos sensíveis expostos</li>
-                        <li>Scanner de diretórios e endpoints</li>
-                    </ul>
-                </div>
-                
-                <div class="feature-card">
-                    <h3>🔌 API Security Toolkit</h3>
-                    <ul>
-                        <li>Testes de bypass de autenticação</li>
-                        <li>Detecção de IDOR</li>
-                        <li>Testes de rate limiting</li>
-                        <li>Verificação de exposição de dados</li>
-                        <li>Análise de configuração CORS</li>
-                    </ul>
-                </div>
-                
-                <div class="feature-card">
-                    <h3>🔍 Recon Tool</h3>
-                    <ul>
-                        <li>Descoberta de subdomínios</li>
-                        <li>Detecção de tecnologias</li>
-                        <li>Identificação de endpoints</li>
-                        <li>Verificação de headers de segurança</li>
-                        <li>Análise de WAF</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-        
-        <div class="benefits">
-            <h2>✨ Por que escolher nosso toolkit?</h2>
+            <p>Web application security is more critical than ever. With cyberattacks increasing by 38% in 2024, organizations need robust security testing methodologies to protect their applications and users.</p>
+
+            <h3>Why Web Application Security Testing Matters</h3>
+            <p>Web applications are the primary attack surface for modern organizations:</p>
+            <ul>
+                <li><strong>68%</strong> of data breaches involve web applications</li>
+                <li><strong>Average cost</strong> of a web application breach: $4.45 million</li>
+                <li><strong>Time to identify</strong> a breach: 204 days on average</li>
+            </ul>
+
+            <h3>The Security Testing Methodology</h3>
             
-            <div class="benefit-list">
-                <div class="benefit-item">
-                    <div class="benefit-icon">⚡</div>
-                    <div>
-                        <strong>100% Automatizado</strong>
-                        <p>Testes rápidos e eficientes</p>
-                    </div>
-                </div>
-                
-                <div class="benefit-item">
-                    <div class="benefit-icon">📊</div>
-                    <div>
-                        <strong>Relatórios Profissionais</strong>
-                        <p>Resultados em JSON detalhado</p>
-                    </div>
-                </div>
-                
-                <div class="benefit-item">
-                    <div class="benefit-icon">🎯</div>
-                    <div>
-                        <strong>Fácil de Usar</strong>
-                        <p>Interface simples e intuitiva</p>
-                    </div>
-                </div>
-                
-                <div class="benefit-item">
-                    <div class="benefit-icon">🔓</div>
-                    <div>
-                        <strong>Código Aberto</strong>
-                        <p>Totalmente personalizável</p>
-                    </div>
-                </div>
-                
-                <div class="benefit-item">
-                    <div class="benefit-icon">📚</div>
-                    <div>
-                        <strong>Documentação Completa</strong>
-                        <p>Guia detalhado incluído</p>
-                    </div>
-                </div>
-                
-                <div class="benefit-item">
-                    <div class="benefit-icon">💬</div>
-                    <div>
-                        <strong>Suporte Incluído</strong>
-                        <p>30 dias de suporte por email</p>
-                    </div>
-                </div>
+            <h4>Phase 1: Reconnaissance and Information Gathering</h4>
+            <p>Before testing begins, you need to understand the application:</p>
+            <ol>
+                <li><strong>Map the application structure</strong> - Identify all entry points, document user roles and permissions, map the technology stack</li>
+                <li><strong>Identify technologies</strong> - Frontend frameworks, backend languages, databases, APIs, third-party services</li>
+                <li><strong>Document attack surface</strong> - User input fields, file upload functionality, API endpoints, authentication mechanisms</li>
+            </ol>
+
+            <h4>Phase 2: Automated Scanning</h4>
+            <p>Automated tools can quickly identify common vulnerabilities:</p>
+            <pre><code>import requests
+from bs4 import BeautifulSoup
+
+def scan_headers(url):
+    """Check security headers"""
+    response = requests.get(url)
+    headers = response.headers
+    
+    security_headers = {
+        'X-Frame-Options': 'Missing - Clickjacking risk',
+        'X-Content-Type-Options': 'Missing - MIME sniffing risk',
+        'Strict-Transport-Security': 'Missing - No HSTS',
+        'Content-Security-Policy': 'Missing - XSS risk',
+        'X-XSS-Protection': 'Missing - Legacy XSS protection'
+    }
+    
+    results = []
+    for header, warning in security_headers.items():
+        if header not in headers:
+            results.append(f"⚠️ {warning}: {header}")
+        else:
+            results.append(f"✅ {header}: {headers[header]}")
+    
+    return results</code></pre>
+
+            <h4>Phase 3: Manual Testing</h4>
+            <p>Automated tools catch only 30% of vulnerabilities. Manual testing is essential for:</p>
+            <ul>
+                <li><strong>Business logic flaws</strong> - Authentication bypass, authorization issues, race conditions</li>
+                <li><strong>Complex injection attacks</strong> - Second-order SQL injection, NoSQL injection, template injection</li>
+                <li><strong>Client-side vulnerabilities</strong> - DOM-based XSS, open redirects, insecure direct object references</li>
+            </ul>
+
+            <h4>Phase 4: OWASP Top 10 Testing</h4>
+            <p>Let's cover each OWASP Top 10 vulnerability with practical examples:</p>
+
+            <h5>1. Injection (SQL, NoSQL, Command)</h5>
+            <pre><code># Vulnerable code
+query = f"SELECT * FROM users WHERE username = '{username}'"
+
+# Secure code
+query = "SELECT * FROM users WHERE username = %s"
+cursor.execute(query, (username,))</code></pre>
+
+            <h5>2. Broken Authentication</h5>
+            <p><strong>Testing Checklist:</strong></p>
+            <ul>
+                <li>Can you brute-force login?</li>
+                <li>Are sessions properly invalidated?</li>
+                <li>Is password storage secure (bcrypt, Argon2)?</li>
+            </ul>
+
+            <h5>3. Sensitive Data Exposure</h5>
+            <pre><code># Check for sensitive data in URLs
+import re
+
+def check_sensitive_urls(url):
+    patterns = [
+        r'password=[^&]+',
+        r'token=[^&]+',
+        r'api_key=[^&]+',
+        r'secret=[^&]+'
+    ]
+    
+    for pattern in patterns:
+        if re.search(pattern, url, re.IGNORECASE):
+            return f"⚠️ Sensitive data in URL: {url}"
+    
+    return "✅ No sensitive data in URL"</code></pre>
+
+            <h5>4. XML External Entities (XXE)</h5>
+            <pre><code># Vulnerable - allows external entities
+parser = etree.XMLParser()
+tree = etree.parse('user_input.xml', parser)
+
+# Secure - disables external entities
+parser = etree.XMLParser(resolve_entities=False, no_network=True)
+tree = etree.parse('user_input.xml', parser)</code></pre>
+
+            <h5>5. Broken Access Control</h5>
+            <pre><code># Test for IDOR (Insecure Direct Object Reference)
+def test_idor(base_url, user_token):
+    # Try accessing other users' data
+    for user_id in range(1, 100):
+        response = requests.get(
+            f"{base_url}/api/users/{user_id}",
+            headers={'Authorization': f'Bearer {user_token}'}
+        )
+        
+        if response.status_code == 200:
+            print(f"⚠️ IDOR: Can access user {user_id}")</code></pre>
+
+            <h4>Phase 5: Reporting</h4>
+            <p>A good security report includes:</p>
+            <ol>
+                <li><strong>Executive Summary</strong> - High-level findings, risk assessment, recommendations</li>
+                <li><strong>Technical Details</strong> - Vulnerability descriptions, proof of concept, impact assessment</li>
+                <li><strong>Remediation Guidance</strong> - Specific fixes, code examples, priority levels</li>
+            </ol>
+
+            <div class="resources">
+                <h3>📚 Free Resources</h3>
+                <p>I've created comprehensive resources to help you implement these security testing practices:</p>
+                <ul>
+                    <li><a href="https://pantaclementino.github.io/security-tools-shop/">Security Assessment Report Template</a> - Professional template for documenting findings</li>
+                    <li><a href="https://pantaclementino.github.io/security-tools-shop/">Web Security Checklist (200+ checks)</a> - Comprehensive checklist for manual testing</li>
+                    <li><a href="https://pantaclementino.github.io/security-tools-shop/">Bug Bounty Guide</a> - Complete methodology for bug hunting</li>
+                </ul>
             </div>
-        </div>
-        
-        <div class="guarantee">
-            <h3>🎁 Garantia de 30 Dias</h3>
-            <p>Se não ficar satisfeito, devolvemos seu dinheiro. Sem perguntas.</p>
-        </div>
-        
-        <div class="features" id="comprar">
-            <h2>🚀 Comece Agora</h2>
-            <p style="text-align: center; font-size: 1.2em; margin-bottom: 30px;">
-                Ideal para bug bounty hunters, pentesters e desenvolvedores
-            </p>
-            <div style="text-align: center;">
-                <div class="price">€49.99</div>
-                <p style="margin: 20px 0; color: #666;">
-                    Pagamento único • Atualizações gratuitas por 1 ano<br>
-                    Suporte incluído • Garantia de 30 dias
-                </p>
-                <a href="mailto:vendas@securitytoolkit.pro?subject=Compra%20Security%20Toolkit%20Pro" class="cta-button">
-                    Comprar por Email
-                </a>
-                <p style="margin-top: 20px; font-size: 0.9em; color: #999;">
-                    Ou entre em contato: vendas@securitytoolkit.pro
-                </p>
-            </div>
-        </div>
-        
+
+            <h3>Conclusion</h3>
+            <p>Web application security testing is a critical skill in today's threat landscape. By following a structured methodology and combining automated tools with manual testing, you can identify and remediate vulnerabilities before attackers exploit them.</p>
+            <p>Remember: security is not a one-time activity. It's an ongoing process that requires continuous monitoring, testing, and improvement.</p>
+        </article>
+
         <footer>
-            <p>&copy; 2024 Security Testing Toolkit Pro. Todos os direitos reservados.</p>
-            <p>Use com responsabilidade e apenas em sistemas que você tem permissão para testar.</p>
+            <p>© 2024 Web Security Blog | <a href="https://pantaclementino.github.io/security-tools-shop/">Security Tools Shop</a></p>
+            <p>Built with ❤️ for the security community</p>
         </footer>
     </div>
 </body>
 </html>
+
