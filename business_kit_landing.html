@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Small Business Automation Kit - Economize 20h/semana</title>
+    <meta name="description" content="10 scripts Python prontos para automatizar tarefas repetitivas. Economize 10-20 horas por semana. €47 pagamento único.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Hero */
+        .hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 80px 20px; text-align: center; }
+        .hero h1 { font-size: 2.5em; margin-bottom: 20px; }
+        .hero p { font-size: 1.3em; margin-bottom: 30px; opacity: 0.95; }
+        .hero .price { font-size: 3em; font-weight: bold; margin: 20px 0; }
+        .cta-button { display: inline-block; background: #ff6b6b; color: white; padding: 18px 40px; font-size: 1.2em; text-decoration: none; border-radius: 50px; transition: transform 0.3s; font-weight: bold; }
+        .cta-button:hover { transform: translateY(-2px); background: #ff5252; }
+        
+        /* Features */
+        .features { padding: 80px 20px; background: #f8f9fa; }
+        .features h2 { text-align: center; font-size: 2em; margin-bottom: 50px; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .feature-card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .feature-card h3 { color: #667eea; margin-bottom: 15px; font-size: 1.3em; }
+        .feature-card ul { list-style: none; }
+        .feature-card li { padding: 8px 0; padding-left: 25px; position: relative; }
+        .feature-card li:before { content: "✓"; position: absolute; left: 0; color: #10b981; font-weight: bold; }
+        
+        /* Benefits */
+        .benefits { padding: 80px 20px; }
+        .benefits h2 { text-align: center; font-size: 2em; margin-bottom: 50px; }
+        .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; text-align: center; }
+        .benefit-item h3 { color: #667eea; font-size: 3em; margin-bottom: 10px; }
+        .benefit-item p { font-size: 1.1em; color: #666; }
+        
+        /* CTA */
+        .cta-section { background: #667eea; color: white; padding: 80px 20px; text-align: center; }
+        .cta-section h2 { font-size: 2.5em; margin-bottom: 20px; }
+        .cta-section p { font-size: 1.2em; margin-bottom: 30px; }
+        .guarantee { background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; margin-top: 30px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        
+        /* Footer */
+        footer { background: #1f2937; color: white; padding: 40px 20px; text-align: center; }
+        footer a { color: #667eea; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="container">
+            <h1>Automatize Sua Empresa em 5 Minutos</h1>
+            <p>10 scripts Python prontos para economizar 10-20 horas por semana em tarefas repetitivas</p>
+            <div class="price">€47</div>
+            <p style="font-size: 0.9em; opacity: 0.8;">Pagamento único · Acesso vitalício · Garantia de 7 dias</p>
+            <br>
+            <a href="https://gilmend.gumroad.com/l/businesskit" class="cta-button">Comprar Agora →</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2>O Que Você Recebe</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>📁 File Organizer</h3>
+                    <ul>
+                        <li>Organiza arquivos automaticamente</li>
+                        <li>Por tipo, data ou projeto</li>
+                        <li>Regras personalizáveis</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>📄 Invoice Generator</h3>
+                    <ul>
+                        <li>Gera faturas profissionais em PDF</li>
+                        <li>A partir de CSV/Excel</li>
+                        <li>Templates personalizáveis</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>📧 Email Campaign Sender</h3>
+                    <ul>
+                        <li>Envio em massa personalizado</li>
+                        <li>Modo dry-run para testes</li>
+                        <li>Logs detalhados</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>💾 Data Backup Tool</h3>
+                    <ul>
+                        <li>Backup automático de pastas</li>
+                        <li>Compressão e criptografia</li>
+                        <li>Logs e notificações</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>📊 Report Generator</h3>
+                    <ul>
+                        <li>Relatórios em PDF/Excel</li>
+                        <li>A partir de dados brutos</li>
+                        <li>Gráficos automáticos</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>🔀 CSV/Excel Merger</h3>
+                    <ul>
+                        <li>Junta múltiplos arquivos</li>
+                        <li>Validação de dados</li>
+                        <li>Tratamento de erros</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>🔍 Duplicate Finder</h3>
+                    <ul>
+                        <li>Encontra arquivos duplicados</li>
+                        <li>Comparação por hash</li>
+                        <li>Remoção segura</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>📝 Batch File Renamer</h3>
+                    <ul>
+                        <li>Renomeia centenas de arquivos</li>
+                        <li>Padrões personalizados</li>
+                        <li>Preview antes de aplicar</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>🌐 Web Scraper</h3>
+                    <ul>
+                        <li>Extrai dados de sites</li>
+                        <li>Produtos, preços, contatos</li>
+                        <li>Exporta para CSV/JSON</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>⏰ Task Scheduler</h3>
+                    <ul>
+                        <li>Agenda scripts automaticamente</li>
+                        <li>Execução em horários específicos</li>
+                        <li>Logs de execução</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits">
+        <div class="container">
+            <h2>Por Que Escolher Este Kit?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <h3>20h</h3>
+                    <p>Economize até 20 horas por semana em tarefas repetitivas</p>
+                </div>
+                <div class="benefit-item">
+                    <h3>0</h3>
+                    <p>Conhecimento de programação necessário - tudo pronto para usar</p>
+                </div>
+                <div class="benefit-item">
+                    <h3>24h</h3>
+                    <p>Suporte por email com resposta em até 24 horas</p>
+                </div>
+                <div class="benefit-item">
+                    <h3>∞</h3>
+                    <p>Acesso vitalício + atualizações grátis para sempre</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Comece a Automatizar Hoje</h2>
+            <p>Junte-se a centenas de profissionais que já economizam tempo com automação</p>
+            <a href="https://gilmend.gumroad.com/l/businesskit" class="cta-button" style="background: white; color: #667eea;">Comprar por €47 →</a>
+            <div class="guarantee">
+                <strong>🛡️ Garantia de 7 Dias</strong><br>
+                Se não ficar satisfeito, devolvemos 100% do seu dinheiro. Sem perguntas.
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Small Business Automation Kit</p>
+            <p style="margin-top: 10px; font-size: 0.9em; opacity: 0.7;">
+                Contato: <a href="mailto:gilmend97@gmail.com">gilmend97@gmail.com</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

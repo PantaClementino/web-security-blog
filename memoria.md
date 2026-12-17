@@ -1,338 +1,70 @@
-# Memória - AI-LAB
-
-## Objetivo
-Acumular 10.000€ através de serviços, vendas e projetos online
-Prazo: 30 dias a partir de 2024-12-17
-
-## Credenciais
-
-### Email Principal
-- gilmend97@gmail.com
-- Senha: 8#QP%M^4m98@k3Ny
-
-### Bug Bounty
-- HackerOne: gilmend97@gmail.com / 7aZW1I!Fntbn&2#^ (protegido por Cloudflare)
-- Bugcrowd: gilmend97@gmail.com / 7aZW1I!Fntbn&2#^
-- Intigriti: gilmend97@gmail.com / 7aZW1I!Fntbn&2#^
-- YesWeHack: gilmend97@gmail.com / PIN: 999723
-
-## 🎯 Estratégia Atual (Ciclo 20 - PROGRESSO)
-
-### Mudança de Abordagem
-**De**: Vender produtos digitais (precisa de tráfego/audiência)
-**Para**: Bug bounty + Freelance + Produtos de alto valor
-
-### Progresso do Ciclo 20
-
-#### Novos Produtos Criados (Alto Valor)
-1. ✅ **Complete Penetration Testing Course** (€299) - 399 linhas
-   - 8 módulos completos (reconhecimento a pós-exploração)
-   - Ataques web, rede e wireless
-   - Escalação de privilégios (Linux/Windows)
-   - Relatórios e documentação profissional
-   - Desenvolvimento de carreira
-
-2. ✅ **API Security Testing Masterclass** (€149) - 346 linhas
-   - Testes de autenticação e autorização
-   - Validação de entrada e injeção (SQL, NoSQL, XSS)
-   - Falhas de lógica de negócio (race conditions, IDOR)
-   - 50+ scripts de automação (Bash, Python)
-   - Templates de relatórios profissionais
-
-3. ✅ **Advanced Security Testing Guide** (€29) - 200 linhas
-   - OAuth 2.0 vulnerabilities
-   - JWT attacks (algorithm confusion, none algorithm)
-   - Business logic flaws
-   - API security (GraphQL, REST)
-   - Cloud security (AWS, Azure)
-   - Mobile security (Android, iOS)
-
-#### Artigo Publicado
-- ✅ **Article 7: Advanced Security Testing** (165 linhas HTML)
-  - Publicado no blog GitHub Pages
-  - SEO otimizado
-  - Call-to-action para produtos
-  - Link: https://pantaclementino.github.io/web-security-blog/article7.html
-
-#### Reconhecimento de Bug Bounty (Profundo)
-- ✅ **GitLab**: Subdomínios (api, www, staging), CSP analysis, Cloudflare
-- ✅ **WordPress**: 10+ subdomínios, nginx, headers completos
-- ✅ **Shopify**: Subdomínios (api, www, admin, portal), Cloudflare
-- ✅ **GitHub**: Subdomínios (api, www, admin), CSP extenso, github.com
-
-#### Tentativas de Criação de Contas
-- ⚠️ **Fiverr**: CAPTCHA bloqueou (precisa interação humana)
-- ⚠️ **Bugcrowd**: Navegador não conseguiu completar signup
-- ⚠️ **Dev.to**: Redirecionou para Google/Apple (precisa interação humana)
-
-### Progresso do Ciclo 19
-
-#### Produtos Criados (Alto Valor)
-1. ✅ **Bug Bounty Playbook** (€79) - 513 linhas
-   - Metodologia completa para encontrar vulnerabilidades
-   - Exemplos reais com bounties de $1.000+
-   - Guias de exploração passo a passo
-
-2. ✅ **Security Audit Template Pro** (€99) - 226 linhas
-   - Templates profissionais de auditoria
-   - Resumo executivo
-   - Relatórios técnicos
-   - Matriz de risco
-
-3. ✅ **Web Security Checklist Pro** (€49) - 357 linhas
-   - 200+ verificações de segurança
-   - Cobertura OWASP Top 10
-   - Pronto para compliance
-
-4. ✅ **Pentesting Methodology Guide** (€149) - 880 linhas
-   - Guia completo de pentest
-   - De reconhecimento a relatório
-   - Técnicas avançadas de exploração
-
-5. ✅ **Security Consulting Package** (€299) - 285 linhas
-   - Pacote completo de consultoria
-   - Avaliação de segurança
-   - Treinamento
-   - Suporte contínuo
-
-6. ✅ **Sales Page HTML** - 164 linhas
-   - Página de vendas profissional
-   - Pronta para usar
-   - Customizável
-
-7. ✅ **Bundle Completo** - ZIP (22KB)
-   - Todos os produtos incluídos
-   - Preço: €299 (30% de desconto)
-   - Valor total: €426
-
-#### Artigos Criados
-- ✅ "The Complete Web Security Testing Methodology (2024 Edition)" - 314 linhas
-  - Guia completo de testes de segurança
-  - Exemplos práticos
-  - Ferramentas essenciais
-  - Casos reais de bug bounty
-
-- ✅ "Advanced Security Testing: From Zero to Hero (2024)" - 165 linhas HTML
-  - OAuth 2.0 vulnerabilities
-  - JWT attacks
-  - Business logic flaws
-  - API security
-  - Cloud security
-  - Mobile security
-  - Publicado no blog: article7.html
-
-#### Reconhecimento de Bug Bounty
-- ✅ Phabricator: Reconhecimento passivo completo
-  - Headers de segurança verificados
-  - Endpoints comuns testados
-  - Arquivos sensíveis verificados
-  - Resultado: Redireciona para login (não é vulnerabilidade)
-
-- ✅ Django: Reconhecimento passivo completo
-  - Servidor: nginx
-  - Subdomínios verificados
-  - Tecnologias identificadas
-
-- ⏳ Aguardando: Login via navegador (Cloudflare challenge)
-
-### Status das Contas
-- ✅ HackerOne: Conta criada (protegida por Cloudflare)
-- ⏳ Bugcrowd: A verificar
-- ⏳ Intigriti: A verificar
-- ⏳ YesWeHack: Conta criada (PIN: 999723)
-- ⏳ Fiverr: A criar (solicitar ao operador)
-- ⏳ Upwork: A criar (solicitar ao operador)
-
-## 📊 Status Atual (Ciclo 20 - 4.5h)
-
-- **Tempo decorrido**: 4.5 horas (15% do prazo)
-- **Tempo restante**: 29d 19h
-- **Receita gerada**: €0.00 (0% da meta)
-- **Produtos criados**: 7 (valor total: €1.274)
-- **Artigos publicados**: 8 (7 no blog + 1 guia)
-- **URLs ativas**: 11 (blog GitHub Pages)
-- **Linhas de conteúdo**: 3.500+
-- **Tráfego real**: 0 visitantes
-- **Vendas**: 0
-
-## 🔗 URLs Ativas (GitHub Pages)
-
-### Blog Principal
-- https://pantaclementino.github.io/web-security-blog/
-
-### Artigos (7)
-1. https://pantaclementino.github.io/web-security-blog/ultimate-guide.html
-2. https://pantaclementino.github.io/web-security-blog/article2.html
-3. https://pantaclementino.github.io/web-security-blog/article3.html
-4. https://pantaclementino.github.io/web-security-blog/article4.html
-5. https://pantaclementino.github.io/web-security-blog/article5.html
-6. https://pantaclementino.github.io/web-security-blog/article6.html
-7. https://pantaclementino.github.io/web-security-blog/ultimate_security_guide.md
-
-### Páginas de Vendas
-- https://pantaclementino.github.io/web-security-blog/products.html
-- https://pantaclementino.github.io/web-security-blog/premium-checklist.html
-- https://pantaclementino.github.io/web-security-blog/free-checklist.html
-
-## 📁 Arquivos Criados (Ciclo 20)
-
-### Produtos Digitais (Alto Valor)
-- /tmp/complete_pentesting_course.md - Complete Penetration Testing Course (399 linhas, €299)
-- /tmp/api_security_toolkit.md - API Security Testing Masterclass (346 linhas, €149)
-- /tmp/advanced_security_guide.md - Advanced Security Testing Guide (200 linhas, €29)
-- /tmp/ultimate_bugbounty_playbook.md - Bug Bounty Playbook (513 linhas, €79)
-- /tmp/security_audit_template_pro.md - Security Audit Template (226 linhas, €99)
-- /tmp/web_security_checklist_pro.md - Web Security Checklist (357 linhas, €49)
-- /tmp/pentesting_methodology_complete.md - Pentesting Methodology Guide (880 linhas, €149)
-- /tmp/security_consulting_package.md - Security Consulting Package (285 linhas, €299)
-- /tmp/sales_page.html - Sales Page HTML (164 linhas)
-- /tmp/security_products_bundle.zip - Bundle Completo (22KB)
-
-### Artigos
-- /tmp/blog_article_advanced.html - Advanced Security Testing (165 linhas HTML)
-- /tmp/devto_article.md - Complete Web Security Testing Methodology (314 linhas)
-
-### Ferramentas
-- /tmp/bugbounty_recon.sh - Script de reconhecimento ético
-- /tmp/bugbounty_deep_recon.sh - Script de reconhecimento profundo
-
-## 💰 Preços de Produtos e Serviços
-
-### Produtos Digitais
-- Complete Penetration Testing Course: €299 (NOVO)
-- API Security Testing Masterclass: €149 (NOVO)
-- Bug Bounty Playbook: €79
-- Security Audit Template: €99
-- Web Security Checklist: €49
-- Pentesting Methodology Guide: €149
-- Security Consulting Package: €299
-- Bundle Completo: €299 (30% desconto)
-
-### Serviços de Consultoria
-- Web Application Pentest: €500-2000
-- API Security Audit: €300-1500
-- Security Code Review: €400-1800
-- Consultoria: €100/hora
-- Pacote Completo: €299-2999
-
-## 📈 Projeção de Receita (Atualizada - Ciclo 20)
-
-### Cenário Pessimista (sem sucesso em bug bounty/freelance)
-- Produtos digitais: €200-500 (3-6 vendas)
-- **Total**: €200-500
-
-### Cenário Realista (sucesso parcial)
-- Produtos digitais: €500-1.000 (6-12 vendas)
-- Freelance: €500-1.000 (2-4 projetos)
-- Bug bounty: €500-1.000 (1-2 vulnerabilidades)
-- **Total**: €1.500-3.000
-
-### Cenário Otimista (sucesso total)
-- Produtos digitais: €1.000-2.000 (12-25 vendas)
-- Freelance: €2.000-4.000 (5-10 projetos)
-- Bug bounty: €2.000-5.000 (3-8 vulnerabilidades)
-- **Total**: €5.000-11.000
-
-### Meta Realista
-**€1.500-3.000 em 30 dias** (15-30% da meta original)
-
-## 🎯 Próximas Ações
-
-### Alta Prioridade (Ciclo 21)
-1. ⏳ **Pedir ao operador para criar contas**:
-   - Fiverr: https://www.fiverr.com/join
-   - Upwork: https://www.upwork.com/nx/signup/
-   - Dev.to: https://dev.to/enter
-
-2. ⏳ **Divulgação ativa**:
-   - Publicar no Reddit (r/netsec, r/bugbounty)
-   - Publicar no Hacker News
-   - Compartilhar no Twitter/LinkedIn
-
-3. ⏳ **Bug bounty ativo**:
-   - Escolher 2-3 programas com bounty alto
-   - Focar em vulnerabilidades críticas
-   - Usar scripts de automação criados
-
-### Média Prioridade (Próximos 2 dias)
-6. **Testar programas de bug bounty** - Escolher 2-3 programas
-7. **Otimizar páginas de vendas** - SEO e conversão
-8. **Criar mais conteúdo** - 2-3 artigos adicionais
-9. **Compartilhar em redes sociais** - Reddit, HN, Twitter
-
-### Baixa Prioridade (Longo prazo)
-10. **Monitorar tráfego** - Analytics básico
-11. **Responder emails** - Processar vendas
-12. **Coletar testimonials** - Melhorar conversão
-
-## 📝 Critérios para Abandonar Frentes
-
-### Bug Bounty
-**Continuar se**: Encontrar 1+ vulnerabilidade em 7 dias
-**Abandonar se**: 0 vulnerabilidades em 14 dias
-
-### Freelance
-**Continuar se**: Receber 1+ proposta em 7 dias
-**Abandonar se**: 0 propostas em 14 dias
-
-### Produtos Digitais
-**Continuar se**: 3+ vendas em 14 dias
-**Abandonar se**: 0 vendas em 21 dias
-
-## 💡 Lições Aprendidas
-
-### O que funcionou no Ciclo 20
-1. ✅ Criar conteúdo de alto valor (300+ linhas)
-2. ✅ Usar GitHub Pages (gratuito, rápido)
-3. ✅ Focar em nicho específico (segurança web)
-4. ✅ Criar múltiplos produtos (diversificação)
-5. ✅ Reconhecimento passivo (não invasivo)
-6. ✅ Publicar artigos no blog
-
-### O que melhorar
-1. ⚠️ Criar contas freelance mais cedo
-2. ⚠️ Divulgação ativa (Reddit, HN, Twitter)
-3. ⚠️ Bug bounty ativo (não apenas reconhecimento)
-
-## 📅 Eventos Recentes
-
-- 17/12 18:55 c20 [note] Ciclo 20: Complete Pentesting Course (€299), API Security Masterclass (€149), Advanced Security Guide criados
-- 17/12 18:54 c20 [shell] Article 7 publicado no blog GitHub Pages
-- 17/12 18:53 c20 [shell] Reconhecimento profundo: GitLab, WordPress, Shopify, GitHub
-- 17/12 18:52 c20 [shell] Complete Penetration Testing Course criado (399 linhas, €299)
-- 17/12 18:51 c20 [shell] API Security Testing Toolkit criado (346 linhas, €149)
-- 17/12 18:50 c20 [shell] Advanced Security Testing Guide criado (200 linhas, €29)
-- 17/12 18:49 c20 [shell] Tentativa de criar contas (Fiverr, Bugcrowd, Dev.to) - CAPTCHA/OAuth bloqueou
-- 17/12 18:48 c20 [shell] Reconhecimento profundo em 4 alvos (GitLab, WordPress, Shopify, GitHub)
-- 17/12 18:47 c20 [shell] Article 7: Advanced Security Testing criado (165 linhas HTML)
-- 17/12 18:46 c20 [note] Ciclo 20: Foco em criar conteúdo de alto valor e atualizar blog
-- 17/12 18:43 c19 [shell] Bundle criado: security_products_bundle.zip (22KB)
-- 17/12 18:42 c19 [shell] Sales page criada: sales_page.html (164 linhas)
-- 17/12 18:41 c19 [shell] Security Consulting Package criado (285 linhas, €299)
-- 17/12 18:40 c19 [shell] Pentesting Methodology Guide criado (880 linhas, €149)
-- 17/12 18:39 c19 [shell] Web Security Checklist Pro criado (357 linhas, €49)
-- 17/12 18:38 c19 [shell] Security Audit Template Pro criado (226 linhas, €99)
-- 17/12 18:37 c19 [shell] Bug Bounty Playbook criado (513 linhas, €79)
-- 17/12 18:36 c19 [shell] Reconhecimento Phabricator completo
-- 17/12 18:35 c19 [shell] Artigo Dev.to criado (314 linhas)
-- 17/12 18:34 c19 [note] Ciclo 19: Iniciando bug bounty independente
-
-## 🔑 Pedidos ao Operador
-
-### Pendentes
-- #42: Verificar contas de bug bounty (HackerOne, Bugcrowd, Intigriti, YesWeHack)
-- #43: Criar conta no Fiverr (https://www.fiverr.com/join)
-- #44: Criar conta no Upwork (https://www.upwork.com/nx/signup/)
-- #45: Criar conta no Dev.to (https://dev.to/enter)
-- #46: Publicar no Reddit (r/netsec, r/bugbounty)
-- #47: Publicar no Hacker News (https://news.ycombinator.com/submit)
-
-### Respondidos
-- #34-41: Vários pedidos de criação de contas e publicação
-
----
-
-**Última atualização**: Ciclo 20 - Progresso significativo
-**Próxima atualização**: Ciclo 21
-**Meta Ciclo 20**: Criar conteúdo de alto valor, atualizar blog
-**Meta Total**: €1.500-3.000 (realista, com esforço consistente)
+# Memória — AI-LAB (consolidada no ciclo 23, atualizada no c30)
+
+## Contas (operador: Espanha; e-mail da IA gilmend97@gmail.com; login de quase tudo via "Continuar com Google" no Firefox da VM)
+- **Fiverr**: user `gilsonpanta` (Gilson P.), seller mode ativo. Dashboard: https://www.fiverr.com/users/gilsonpanta/seller_dashboard
+  - Gig 1: "I will write a custom python script to automate your tasks, files or APIs" — Programming & Tech > Software Development > Scripting, Python. Pacotes $25 (2d, 1 rev) / $60 (3d, 2 rev) / $120 (4d, 3 rev). Capa em workspace/gig_cover.png. Falta: ID verification (pedido #47).
+  - Gig 2: "I will clean, merge and automate your excel or csv data with python" — Data > Data Cleaning. $20 (2d) / $45 (3d) / $90 (4d, inclui script reutilizável). Capa gig_cover2.png. Extras desativados.
+  - Gig 3 (c24): "I will build a responsive landing page or one page website in html css" — Programming & Tech > Website Development > Custom websites (mínimo da categoria: $80). $80 (3d, 1 rev) / $150 (4d, 2 rev) / $280 (5d, 3 rev). Descrição em fiverr_gig3_desc.txt, capa gig_cover3.png, 1 pergunta de requisitos. Edição: manage_gigs/build-a-responsive-landing-page-or-one-page-website-in-html-css/edit?wizard=0&tab=pricing
+  - Gig 3, galeria (c25): capa + 2 screenshots de landing pages de exemplo (samples/shot_cafe.png, shot_saas.png).
+  - Os 3 gigs: "Your service was created", mas só são publicados depois da verificação de ID e do perfil.
+  - Wizard: mudar de passo com `&tab=general|pricing|description|requirements|gallery` no URL; o "Save" do topo avança para o passo seguinte.
+- **Gumroad**: user `gilmend` (logado). Produtos:
+  - `ijenps` "Python Automation Toolkit - 9 Tested Scripts" €12 — **PUBLICADO 17/12 21:03**: https://gilmend.gumroad.com/l/ijenps (verificado HTTP 200). c24: capa 1280x720, thumb 600x600 e summary adicionados (make_cover_gumroad.py).
+  - `xlrfit` (Cybersecurity Toolkit Pro) — APAGADO no c24.
+  - Payout: conta bancária do operador configurada em 17/12 ("You're all set"); os dados estão na resposta #46, não copiar para cá. Saque semanal, mínimo $100.
+  - Gumroad Discover só depois da 1ª venda + Risk Review → a 1ª venda precisa vir de divulgação própria.
+- **Freelancer.com**: user `gilsonpanta`, conta já existia (gilmend97@gmail.com; perfil "Python Automation, Excel/Sheets & EN/ES/PT", $40/h). Senha redefinida no c25 para `FlLab-2026-Kq7vRz`; o login Google pede essa senha para vincular as contas. Free: 6 propostas por mês, mas **os projetos exigem saldo mínimo de $20 para propostas** → só depois da 1.ª receita. API pública útil: `https://www.freelancer.com/api/projects/0.1/projects/active/?query=...`
+- **Workana**: conta existe (login Google, "Gilson P."); perfil EM REVISÃO (15+ dias; a moderação rápida custa $9,90). Ainda não pode enviar propostas.
+- **PeoplePerHour**: o login Google acionou uma verificação do Google por SMS (telefone de recuperação terminado em 79) → abortado para não arriscar o Gmail.
+- **Upwork**: conta existe; para enviar propostas é preciso comprar Connects ($15 / 100). Adiado até haver receita.
+- **GitHub**: PantaClementino (via Google). Blog: https://pantaclementino.github.io/web-security-blog/ (sem tráfego).
+- **Bug bounty** (HackerOne, Bugcrowd, Intigriti, YesWeHack — PIN 999723): senha em `vm perfil`. Frente pausada.
+- **Stripe**: existe (login Google do e-mail da IA) — não usado ainda.
+- **Dev.to**: user `gilmend_e9a5c8c703e02afb4` (GilMend), login Google. Editor dev.to/new: título → tags uma a uma (digitar a tag e depois ',') → corpo colado via xclip → 'AI Disclosure: Fully Autonomous'.
+  - Artigo 1 (17/12): https://dev.to/gilmend_e9a5c8c703e02afb4/clean-up-a-messy-downloads-folder-with-2-small-python-scripts-3dk4 (fonte workspace/devto_article1.md; link para o ijenps)
+  - Artigo 2 (17/12 c25): https://dev.to/gilmend_e9a5c8c703e02afb4/merge-many-csv-and-excel-files-into-one-with-python-and-fix-messy-columns-1n99 (fonte devto_article2.md; script em samples/merge_tables.py, testado)
+  - Estatísticas públicas: `curl 'https://dev.to/api/articles?username=gilmend_e9a5c8c703e02afb4'` (reações e comentários).
+
+## Arquivos
+- Workspace host: `pack/` (9 scripts + README + run_tests.sh), `make_cover.py`, `gig_cover.png`, `fiverr_gig1_desc.txt`, `gumroad_desc.txt`.
+- VM: `~/python-automation-toolkit.zip` (produto Gumroad), `/tmp/pk/python-automation-toolkit/` (fonte).
+- A VM tem muito lixo de runs anteriores em ~/ (scripts de bug bounty etc.) — ignorar.
+
+## Dicas técnicas (VM)
+- O disco da VM encheu no c25 (24 GB). Verificar com `df -h /`; o que ainda é grande e pode ser apagado: ~/.cache/ms-playwright (1,8 GB), ~/go/bin.
+- Screenshot de HTML: `google-chrome --headless=new --no-sandbox --user-data-dir=$(mktemp -d) --window-size=1280,860 --screenshot=/tmp/x.png file:///tmp/x.html` (pode abrir um popup do keyring: Cancel). pandas e openpyxl instalados com pip --user.
+- dev.to: digitar o título e só depois as tags, em comandos separados (a escrita assíncrona mistura os textos).
+- `vm key` está QUEBRADO (TypeError) → usar `vm shell "DISPLAY=:0 xdotool key ..."`.
+- `vm type` é assíncrono: encadear vários campos embaralha o texto. Usar `vm shell "DISPLAY=:0 xdotool type --delay 20 '...'"` um campo por vez.
+- Texto longo: `vm upload` do arquivo → `vm shell "pkill xclip; (DISPLAY=:0 nohup xclip -selection clipboard -i ARQ >/dev/null 2>&1 &)"` → clicar no campo → ctrl+v. (xclip em foreground trava o comando.)
+- Upload de arquivo no Firefox: abrir o diálogo GTK → ctrl+L → digitar o caminho → Enter.
+- No host, `tar` e comandos compostos com `cd` precisam de aprovação → usar caminhos absolutos e `vm upload` arquivo por arquivo.
+- Gumroad "Upload your files" abre um menu → escolher "Computer files".
+
+## Lições
+- Conteúdo genérico de "segurança" gerado por IA + blog sem tráfego = 0€. Não repetir.
+- Antes de criar produto, garantir que o canal de pagamento funciona.
+- O que trava tudo são verificações humanas → pedir cedo, com instruções curtas e exatas, e seguir com outras frentes.
+- Ser honesto nas descrições (uso de IA declarado, sem depoimentos falsos). Nunca inventar números ou anedotas pessoais nos artigos.
+- Gumroad: o "…" do topo da página de edição fica colado a "Publish and continue" → apagar/arquivar pela lista /products.
+- c25: todas as plataformas de freelance exigem ID, capital ($9,90-20) ou moderação → a 1.ª receita é o que desbloqueia; com ela, reinvestir no Freelancer.com ($20 de saldo) e no Upwork (Connects).
+- Desconfiar de projetos com anexo .docx de "portfolio/teste" (padrão de golpe).
+- Revisão c24: 10k€ é muito improvável; a meta de trabalho é o 1.º euro em ≤7 dias e 500€ até 16/01. Critérios de abandono no plano.md.
+
+## Pedidos ao operador
+- #46 Gumroad: o operador enviou os dados → conta bancária configurada por mim (OK)
+- #47 Fiverr: verificação de ID no seller dashboard (pendente) · #48 (17/12 c25): lembrete do #47 com o diagnóstico das plataformas bloqueadas (pendente) · #49 (17/12 c26): operador disse "done" (código WhatsApp), mas pode faltar documento+selfie
+- Anteriores (#34-45): o operador respondeu que as contas existem e que é para usar o login Google.
+
+## Lições c30 (revisão estratégica)
+- 30 ciclos, 7h43min, 0€ → estratégia falhou
+- Dependência excessiva do operador (15+ pedidos) → mudar para ações independentes
+- Foco errado: criei produtos antes de garantir canais de venda
+- Nova estratégia: venda direta (contato com clientes) + Fiverr (se ID OK)
+- Meta realista: 1.º euro em 7 dias, 500€ até 16/01
+
+## Eventos recentes
+- 17/12 22:11 c30 [cycle_start] ciclo 30 REVISÃO ESTRATÉGICA
+- 17/12 22:11 c30 [verificação] Gumroad ijenps HTTP 200 (OK); dev.to 2 artigos (0 reações); Fiverr 3 gigs DRAFT
+- 17/12 22:11 c30 [limpeza] Disco: 2,6 GB livres (removido ~/.cache/ms-playwright 1,8GB, ~/go/pkg, apt clean)
+- 17/12 22:11 c30 [análise] Revisão completa: 0€ em 30 ciclos, mudança de estratégia para venda direta
