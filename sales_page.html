@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Toolkit Pro - Ferramentas Profissionais de Segurança</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        header {
+            text-align: center;
+            padding: 80px 20px;
+            color: white;
+        }
+        h1 { font-size: 3em; margin-bottom: 20px; }
+        .subtitle { font-size: 1.3em; margin-bottom: 40px; opacity: 0.95; }
+        .price-box {
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px auto;
+            max-width: 500px;
+            backdrop-filter: blur(10px);
+        }
+        .price { font-size: 3.5em; font-weight: bold; color: #ffd93d; margin: 20px 0; }
+        .cta-button {
+            display: inline-block;
+            background: #4caf50;
+            color: white;
+            padding: 20px 50px;
+            font-size: 1.3em;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .cta-button:hover { background: #45a049; transform: translateY(-3px); }
+        .features {
+            background: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .features h2 { text-align: center; font-size: 2.5em; margin-bottom: 40px; color: #667eea; }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .feature-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+        .feature-card h3 { color: #667eea; margin-bottom: 15px; font-size: 1.5em; }
+        .feature-card ul { list-style: none; padding-left: 0; }
+        .feature-card li { padding: 8px 0; padding-left: 25px; position: relative; }
+        .feature-card li:before { content: "✓"; position: absolute; left: 0; color: #4caf50; font-weight: bold; }
+        .contact {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        .contact h2 { color: #667eea; margin-bottom: 20px; }
+        footer { text-align: center; padding: 40px; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 Cybersecurity Toolkit Pro</h1>
+            <p class="subtitle">Conjunto completo de ferramentas profissionais para testes de segurança em aplicações web e APIs</p>
+            
+            <div class="price-box">
+                <div class="price">€79.99</div>
+                <p>Pagamento único • Atualizações gratuitas • Suporte incluído</p>
+                <a href="mailto:vendas@cybertoolkit.pro?subject=Compra%20Cybersecurity%20Toolkit%20Pro" class="cta-button">
+                    Comprar Agora
+                </a>
+            </div>
+        </header>
+        
+        <div class="features">
+            <h2>🛠️ 6 Ferramentas Profissionais Incluídas</h2>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>🌐 Web Security Scanner</h3>
+                    <ul>
+                        <li>Detecção de XSS (Cross-Site Scripting)</li>
+                        <li>Testes de SQL Injection</li>
+                        <li>Verificação de Open Redirect</li>
+                        <li>Análise de arquivos sensíveis</li>
+                        <li>Scanner de diretórios</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>🔌 API Security Toolkit</h3>
+                    <ul>
+                        <li>Testes de bypass de autenticação</li>
+                        <li>Detecção de IDOR</li>
+                        <li>Testes de rate limiting</li>
+                        <li>Verificação de exposição de dados</li>
+                        <li>Análise de CORS</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>🔍 Recon Tool</h3>
+                    <ul>
+                        <li>Descoberta de subdomínios</li>
+                        <li>Detecção de tecnologias</li>
+                        <li>Identificação de endpoints</li>
+                        <li>Verificação de headers</li>
+                        <li>Análise de WAF</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>🔑 Password Tool</h3>
+                    <ul>
+                        <li>Analisador de força de senhas</li>
+                        <li>Gerador de senhas seguras</li>
+                        <li>Cálculo de entropia</li>
+                        <li>Detecção de senhas comuns</li>
+                        <li>Feedback detalhado</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>🚪 Port Scanner</h3>
+                    <ul>
+                        <li>Scanner multi-thread</li>
+                        <li>Detecção de serviços</li>
+                        <li>Scan rápido e eficiente</li>
+                        <li>Configuração flexível</li>
+                        <li>Relatórios em JSON</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>📊 Header Analyzer</h3>
+                    <ul>
+                        <li>Análise de headers de segurança</li>
+                        <li>Verificação de HSTS, CSP</li>
+                        <li>Nota de segurança (A+ a F)</li>
+                        <li>Recomendações detalhadas</li>
+                        <li>Relatórios profissionais</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="features">
+            <h2>✨ Benefícios</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>💻 Código-Fonte Completo</h3>
+                    <p>Todas as ferramentas com código aberto e personalizável</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📚 Documentação Detalhada</h3>
+                    <p>Guias completos de uso e exemplos práticos</p>
+                </div>
+                <div class="feature-card">
+                    <h3>💬 Suporte por 60 Dias</h3>
+                    <p>Suporte por email incluído após a compra</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔄 Atualizações Gratuitas</h3>
+                    <p>Receba atualizações por 1 ano sem custo adicional</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🏢 Licença Comercial</h3>
+                    <p>Use em projetos pessoais e comerciais</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🎯 Ideal para Bug Bounty</h3>
+                    <p>Ferramentas perfeitas para hunting profissional</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="contact">
+            <h2>📧 Como Comprar</h2>
+            <p style="font-size: 1.2em; margin: 20px 0;">
+                Envie um email para <strong>vendas@cybertoolkit.pro</strong><br>
+                com o assunto "Compra Cybersecurity Toolkit Pro"
+            </p>
+            <p style="margin: 20px 0;">
+                Você receberá instruções de pagamento e acesso imediato às ferramentas.
+            </p>
+            <p style="color: #666; font-size: 0.9em;">
+                Pagamento via PayPal, Stripe ou transferência bancária
+            </p>
+        </div>
+        
+        <footer>
+            <p>&copy; 2024 Cybersecurity Toolkit Pro. Todos os direitos reservados.</p>
+            <p>Use com responsabilidade e apenas em sistemas que você tem permissão para testar.</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Toolkit Pro - Ferramentas Profissionais de Segurança</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+        }
+        
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+        
+        .price-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px auto;
+            max-width: 500px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .price {
+            font-size: 3.5em;
+            font-weight: bold;
+            color: #ffd93d;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #4caf50;
+            color: white;
+            padding: 20px 50px;
+            font-size: 1.3em;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            font-weight: bold;
+            margin-top: 20px;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            background: #45a049;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+        
+        .features {
+            background: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .features h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            color: #667eea;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .feature-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .feature-card li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .feature-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4caf50;
+            font-weight: bold;
+        }
+        
+        .bonus {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+        }
+        
+        .bonus h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+        }
+        
+        .bonus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .bonus-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .bonus-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .guarantee {
+            background: #fff3cd;
+            border: 3px solid #ffc107;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .guarantee h3 {
+            color: #856404;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        
+        .contact {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .contact h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info {
+            font-size: 1.2em;
+            margin: 20px 0;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: white;
+            margin-top: 40px;
+        }
+        
+        .warning {
+            background: #f8d7da;
+            border: 2px solid #f5c6cb;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            color: #721c24;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            .price { font-size: 2.5em; }
+            .features, .bonus { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛡️ Cybersecurity Toolkit Pro</h1>
+            <p class="subtitle">Conjunto completo de ferramentas profissionais para testes de segurança em aplicações web e APIs</p>
+            
+            <div class="price-box">
+                <p style="font-size: 1.2em;">Pacote Completo com 6 Ferramentas + Bônus</p>
+                <div class="price">€79.99</div>
+                <p>Pagamento único • Atualizações gratuitas • Suporte incluído</p>
+                <a href="mailto:vendas@cybertoolkit.pro?subject=Compra%20Cybersecurity%20Toolkit%20Pro" class="cta-button">
+                    Comprar Agora
+                </a>
+            </div>
+        </header>
+        
+        <div class="features">
+            <h2>🛠️ 6 Ferramentas Profissionais Incluídas</h2>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>🌐 Web Security Scanner</h3>
+                    <ul>
+                        <li>Detecção de XSS (Cross-Site Scripting)</li>
+                        <li>Testes de SQL Injection</li>
+                        <li>Verificação de Open Redirect</li>
+                        <li>Análise de arquivos sensíveis</li>
+                        <li>Scanner de diretórios</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>🔌 API Security Toolkit</h3>
+                    <ul>
+                        <li>Testes de bypass de autenticação</li>
+                        <li>Detecção de IDOR</li>
+                        <li>Testes de rate limiting</li>
+                        <li>Verificação de exposição de dados</li>
+                        <li>Análise de CORS</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>🔍 Recon Tool</h3>
+                    <ul>
+                        <li>Descoberta de subdomínios</li>
+                        <li>Detecção de tecnologias</li>
+                        <li>Identificação de endpoints</li>
+                        <li>Verificação de headers</li>
+                        <li>Análise de WAF</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>🔑 Password Tool</h3>
+                    <ul>
+                        <li>Analisador de força de senhas</li>
+                        <li>Gerador de senhas seguras</li>
+                        <li>Cálculo de entropia</li>
+                        <li>Detecção de senhas comuns</li>
+                        <li>Feedback detalhado</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>🚪 Port Scanner</h3>
+                    <ul>
+                        <li>Scanner multi-thread</li>
+                        <li>Detecção de serviços</li>
+                        <li>Scan rápido e eficiente</li>
+                        <li>Configuração flexível</li>
+                        <li>Relatórios em JSON</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>📊 Header Analyzer</h3>
+                    <ul>
+                        <li>Análise de headers de segurança</li>
+                        <li>Verificação de HSTS, CSP</li>
+                        <li>Nota de segurança (A+ a F)</li>
+                        <li>Recomendações detalhadas</li>
+                        <li>Relatórios profissionais</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bonus">
+            <h2>🎁 Bônus Incluídos</h2>
+            
+            <div class="bonus-grid">
+                <div class="bonus-item">
+                    <div class="bonus-icon">🔧</div>
+                    <h3>Security Audit Service</h3>
+                    <p>Serviço automatizado de auditoria completa com relatórios profissionais</p>
+                </div>
+                
+                <div class="bonus-item">
+                    <div class="bonus-icon">📄</div>
+                    <h3>Landing Pages Profissionais</h3>
+                    <p>Páginas de vendas prontas para usar com seu sistema de pagamento</p>
+                </div>
+                
+                <div class="bonus-item">
+                    <div class="bonus-icon">⚡</div>
+                    <h3>Instalador Automatizado</h3>
+                    <p>Instalação em um comando com configuração automática</p>
+                </div>
+                
+                <div class="bonus-item">
+                    <div class="bonus-icon">💼</div>
+                    <h3>Licença Comercial</h3>
+                    <p>Use em projetos pessoais e comerciais sem restrições</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="features">
+            <h2>✨ Benefícios</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>💻 Código-Fonte Completo</h3>
+                    <p>Todas as ferramentas com código aberto e personalizável</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📚 Documentação Detalhada</h3>
+                    <p>Guias completos de uso e exemplos práticos</p>
+                </div>
+                <div class="feature-card">
+                    <h3>💬 Suporte por 60 Dias</h3>
+                    <p>Suporte por email incluído após a compra</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔄 Atualizações Gratuitas</h3>
+                    <p>Receba atualizações por 1 ano sem custo adicional</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🎯 Ideal para Bug Bounty</h3>
+                    <p>Ferramentas perfeitas para hunting profissional</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🚀 Pronto para Usar</h3>
+                    <p>Instalação rápida e configuração automática</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="guarantee">
+            <h3>🎁 Garantia de 30 Dias</h3>
+            <p style="font-size: 1.2em; color: #856404;">
+                Se não ficar satisfeito, devolvemos seu dinheiro. Sem perguntas.
+            </p>
+        </div>
+        
+        <div class="contact">
+            <h2>📧 Como Comprar</h2>
+            <div class="contact-info">
+                <p><strong>Envie um email para:</strong></p>
+                <p style="font-size: 1.5em; color: #667eea; margin: 20px 0;">
+                    vendas@cybertoolkit.pro
+                </p>
+                <p>com o assunto: <strong>"Compra Cybersecurity Toolkit Pro"</strong></p>
+            </div>
+            <p style="margin: 20px 0;">
+                Você receberá instruções de pagamento e acesso imediato às ferramentas.
+            </p>
+            <p style="color: #666; font-size: 0.9em;">
+                Pagamento via PayPal, Stripe ou transferência bancária
+            </p>
+        </div>
+        
+        <div class="warning">
+            <h3>⚠️ Aviso Legal</h3>
+            <p>
+                Estas ferramentas devem ser usadas APENAS em sistemas que você tem permissão explícita para testar. 
+                O uso não autorizado é ilegal. O autor não se responsabiliza por uso indevido.
+            </p>
+        </div>
+        
+        <footer>
+            <p>&copy; 2024 Cybersecurity Toolkit Pro. Todos os direitos reservados.</p>
+            <p>Use com responsabilidade e apenas em sistemas autorizados.</p>
+        </footer>
+    </div>
+</body>
+</html>

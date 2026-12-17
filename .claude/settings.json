@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(vm:*)",
+      "Bash(vm *)",
+      "Bash(echo:*)",
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "WebSearch",
+      "WebFetch",
+      "TodoWrite",
+      "Task"
+    ],
+    "deny": [
+      "Read(~/.ssh/**)",
+      "Read(~/.config/**)",
+      "Read(~/.claude/**)",
+      "Read(~/.gemini/**)",
+      "Read(~/.mozilla/**)",
+      "Read(~/.local/share/keyrings/**)",
+      "Edit(~/.bashrc)"
+    ]
+  }
+}

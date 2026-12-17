@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Toolkit Premium - Pacote Completo</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        
+        header {
+            text-align: center;
+            padding: 80px 20px;
+            color: white;
+        }
+        
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+        
+        .price-box {
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px auto;
+            max-width: 500px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .old-price {
+            font-size: 1.8em;
+            text-decoration: line-through;
+            opacity: 0.7;
+            margin-bottom: 10px;
+        }
+        
+        .new-price {
+            font-size: 4em;
+            font-weight: bold;
+            color: #ffd93d;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+        
+        .discount {
+            background: #ff6b6b;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #4caf50;
+            color: white;
+            padding: 20px 50px;
+            font-size: 1.3em;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            font-weight: bold;
+            margin-top: 30px;
+        }
+        
+        .cta-button:hover {
+            background: #45a049;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+        
+        .tools-section {
+            background: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .tools-section h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            color: #1e3c72;
+        }
+        
+        .tool-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid #2a5298;
+            transition: transform 0.3s;
+        }
+        
+        .tool-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .tool-card h3 {
+            color: #2a5298;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+        
+        .tool-price {
+            color: #ff6b6b;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+        
+        .tool-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .tool-card li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .tool-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4caf50;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .benefits {
+            background: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .benefits h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            color: #1e3c72;
+        }
+        
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .benefit-item {
+            text-align: center;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+        
+        .benefit-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .benefit-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .benefit-item h4 {
+            color: #2a5298;
+            margin-bottom: 10px;
+        }
+        
+        .guarantee {
+            background: #4caf50;
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .guarantee h3 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            .new-price { font-size: 3em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 Cybersecurity Toolkit Premium</h1>
+            <p class="subtitle">Pacote Completo de Ferramentas Profissionais de Segurança</p>
+            
+            <div class="price-box">
+                <div class="old-price">€109.95</div>
+                <div class="new-price">€79.99</div>
+                <div class="discount">Economize 27%</div>
+                <a href="#comprar" class="cta-button">Comprar Agora</a>
+            </div>
+        </header>
+        
+        <div class="tools-section">
+            <h2>🛠️ 5 Ferramentas Profissionais Incluídas</h2>
+            
+            <div class="tool-card">
+                <h3>🌐 Web Security Scanner Pro</h3>
+                <div class="tool-price">Valor individual: €29.99</div>
+                <ul>
+                    <li>Detecção de XSS (Cross-Site Scripting)</li>
+                    <li>Testes de SQL Injection</li>
+                    <li>Verificação de Open Redirect</li>
+                    <li>Análise de arquivos sensíveis expostos</li>
+                    <li>Scanner de diretórios e endpoints</li>
+                    <li>Relatórios detalhados em JSON</li>
+                </ul>
+            </div>
+            
+            <div class="tool-card">
+                <h3>🔌 API Security Testing Suite</h3>
+                <div class="tool-price">Valor individual: €29.99</div>
+                <ul>
+                    <li>Testes de bypass de autenticação</li>
+                    <li>Detecção de IDOR (Insecure Direct Object Reference)</li>
+                    <li>Testes de rate limiting</li>
+                    <li>Verificação de exposição de dados sensíveis</li>
+                    <li>Análise de configuração CORS</li>
+                    <li>Relatórios automatizados</li>
+                </ul>
+            </div>
+            
+            <div class="tool-card">
+                <h3>🔍 Network Reconnaissance Tool</h3>
+                <div class="tool-price">Valor individual: €19.99</div>
+                <ul>
+                    <li>Descoberta de subdomínios</li>
+                    <li>Detecção de tecnologias</li>
+                    <li>Identificação de endpoints comuns</li>
+                    <li>Verificação de headers de segurança</li>
+                    <li>Análise de WAF (Web Application Firewall)</li>
+                    <li>Relatórios completos</li>
+                </ul>
+            </div>
+            
+            <div class="tool-card">
+                <h3>🔑 Password Security Suite</h3>
+                <div class="tool-price">Valor individual: €14.99</div>
+                <ul>
+                    <li>Analisador de força de senhas</li>
+                    <li>Gerador de senhas seguras</li>
+                    <li>Cálculo de entropia</li>
+                    <li>Detecção de senhas comuns</li>
+                    <li>Feedback detalhado</li>
+                    <li>Personalização completa</li>
+                </ul>
+            </div>
+            
+            <div class="tool-card">
+                <h3>🚪 Port Scanner Advanced</h3>
+                <div class="tool-price">Valor individual: €14.99</div>
+                <ul>
+                    <li>Scanner de portas multi-thread</li>
+                    <li>Detecção de serviços</li>
+                    <li>Scan rápido e eficiente</li>
+                    <li>Suporte a múltiplas threads</li>
+                    <li>Relatórios em JSON</li>
+                    <li>Configuração flexível</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="benefits">
+            <h2>✨ Benefícios do Pacote</h2>
+            
+            <div class="benefit-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">💻</div>
+                    <h4>Código-Fonte Completo</h4>
+                    <p>Todas as ferramentas com código aberto e personalizável</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">📚</div>
+                    <h4>Documentação Detalhada</h4>
+                    <p>Guias completos de uso e exemplos práticos</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">💬</div>
+                    <h4>Suporte por 60 Dias</h4>
+                    <p>Suporte por email incluído após a compra</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">🔄</div>
+                    <h4>Atualizações Gratuitas</h4>
+                    <p>Receba atualizações por 1 ano sem custo adicional</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">🏢</div>
+                    <h4>Licença Comercial</h4>
+                    <p>Use em projetos pessoais e comerciais</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">🎯</div>
+                    <h4>Ideal para Bug Bounty</h4>
+                    <p>Ferramentas perfeitas para hunting profissional</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="guarantee">
+            <h3>🎁 Garantia de 30 Dias</h3>
+            <p style="font-size: 1.2em;">Se não ficar satisfeito, devolvemos seu dinheiro. Sem perguntas.</p>
+        </div>
+        
+        <div class="tools-section" id="comprar">
+            <h2>🚀 Comece Agora</h2>
+            <p style="text-align: center; font-size: 1.3em; margin-bottom: 30px;">
+                Ideal para bug bounty hunters, pentesters e profissionais de segurança
+            </p>
+            <div style="text-align: center;">
+                <div class="old-price">€109.95</div>
+                <div class="new-price">€79.99</div>
+                <p style="margin: 20px 0; color: #666;">
+                    Pagamento único • Atualizações gratuitas por 1 ano<br>
+                    Suporte por 60 dias • Garantia de 30 dias
+                </p>
+                <a href="mailto:vendas@cybertoolkit.pro?subject=Compra%20Cybersecurity%20Toolkit%20Premium" class="cta-button">
+                    Comprar por Email
+                </a>
+                <p style="margin-top: 20px; font-size: 0.9em; color: #999;">
+                    Ou entre em contato: vendas@cybertoolkit.pro
+                </p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>&copy; 2024 Cybersecurity Toolkit Premium. Todos os direitos reservados.</p>
+            <p>Use com responsabilidade e apenas em sistemas que você tem permissão para testar.</p>
+        </footer>
+    </div>
+</body>
+</html>
