@@ -1,101 +1,65 @@
-# 🛡️ Web Security Blog & Toolkit
+# Web Security Blog & Products
 
-A comprehensive free resource for web application security testing, created by security professionals with years of real-world experience.
+Repositório dedicado a recursos profissionais de segurança web e cybersecurity.
 
-## 📖 What's Inside
+## 🌐 Site Online
 
-### Free Articles (38KB of Content)
+**Landing Page de Vendas**: https://pantaclementino.github.io/web-security-blog/sales.html
 
-1. **[Complete Guide to Web Application Security Testing](https://pantaclementino.github.io/web-security-blog/)**
-   - Step-by-step testing methodology
-   - Tools and techniques
-   - Common vulnerabilities
-   - Best practices
+## 📚 Produtos Disponíveis
 
-2. **[10 Critical Security Mistakes Developers Make](https://pantaclementino.github.io/web-security-blog/article2.html)**
-   - Real-world examples
-   - How to fix them
-   - Code snippets
-   - Prevention strategies
+### 1. Complete Penetration Testing Course - €299
+Curso completo de pentest com 8 módulos, cobrindo desde reconhecimento até pós-exploração.
 
-3. **[Bug Bounty Hunting Beginner's Guide](https://pantaclementino.github.io/web-security-blog/article3.html)**
-   - How to get started
-   - Methodology and approach
-   - Tools and resources
-   - Tips for success
+### 2. API Security Testing Masterclass - €149
+Guia completo de testes de segurança em APIs com 50+ scripts de automação.
 
-## 💎 Premium Products
+### 3. Bug Bounty Playbook - €79
+Metodologia completa para encontrar vulnerabilidades em programas de bug bounty.
 
-### [Ultimate Security Checklist](https://pantaclementino.github.io/web-security-blog/premium-checklist.html) - €39.99
-- 200+ professional security checks
-- Covers all OWASP Top 10
-- Professional scoring system
-- Ready for client deliverables
-- Lifetime updates
+### 4. Security Audit Template Pro - €99
+Templates profissionais para auditorias de segurança.
 
-### [Complete Security Bundle](https://pantaclementino.github.io/web-security-blog/products.html) - €99.99
-- Ultimate Security Checklist (€39.99)
-- Security Report Template (€29.99)
-- Web Security Quick Start (€9.99)
-- Exclusive bonus content
-- Priority support
-- **Save €20!**
+### 5. Web Security Checklist Pro - €49
+Checklist completo com 200+ verificações de segurança.
 
-## 🎯 Who Is This For?
+### 6. Pentesting Methodology Guide - €149
+Guia completo de metodologia de pentest.
 
-- **Developers**: Secure your applications before deployment
-- **Security Professionals**: Streamline your audit workflow
-- **Bug Bounty Hunters**: Find vulnerabilities faster
-- **Consultants**: Deliver professional security reports
-- **Beginners**: Learn security fundamentals
+### 🎁 Bundle Completo - €299
+Todos os 6 produtos por apenas €299 (economia de 30%).
 
-## 🔗 Quick Links
+## 🛒 Como Comprar
 
-- 📖 [Blog](https://pantaclementino.github.io/web-security-blog/)
-- 💎 [Products](https://pantaclementino.github.io/web-security-blog/products.html)
-- 🛠️ [Security Tools Shop](https://pantaclementino.github.io/security-tools-shop/)
-- 📋 [Premium Checklist](https://pantaclementino.github.io/web-security-blog/premium-checklist.html)
+1. Acesse a [Landing Page](https://pantaclementino.github.io/web-security-blog/sales.html)
+2. Escolha o produto desejado
+3. Clique em "Buy Now"
+4. Envie email com detalhes do produto
+5. Receba instruções de pagamento
+6. Produto entregue após confirmação
 
-## 📊 Topics Covered
+## 📧 Contato
 
-- 🔐 Authentication & Authorization
-- 🛡️ Input Validation (SQLi, XSS, CSRF)
-- 🔑 Session Management
-- 📊 Error Handling
-- 🔒 Data Protection
-- 🌐 API Security
-- ⚙️ Configuration
-- 🔐 Cryptography
-- 📝 Logging & Monitoring
-- 🌍 Network Security
+**Email**: gilmend97@gmail.com
 
-## 💡 Why This Resource?
+## 🔗 Links Úteis
 
-Most security resources are either:
-- ❌ Too expensive ($500+ courses)
-- ❌ Too theoretical (academic papers)
-- ❌ Incomplete (missing practical aspects)
+- [Landing Page de Vendas](https://pantaclementino.github.io/web-security-blog/sales.html)
+- [Página Inicial](https://pantaclementino.github.io/web-security-blog/)
+- [Artigos Técnicos](https://pantaclementino.github.io/web-security-blog/article4.html)
 
-This resource is:
-- ✅ **Practical**: Based on real-world experience
-- ✅ **Comprehensive**: Covers everything you need
-- ✅ **Free**: Core content is completely free
-- ✅ **Up-to-date**: Reflects current best practices
+## 📊 Status
 
-## 🤝 Contributing
+- ✅ Landing Page: Online
+- ✅ GitHub Pages: Configurado
+- ✅ Deploy Automático: Funcionando
+- ⏳ Primeira venda: Aguardando
 
-Found a mistake or have a suggestion? Open an issue or submit a pull request!
+## 🚀 Sobre
 
-## 📧 Contact
-
-Questions? Email: gilmend97@gmail.com
-
-## 📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
+Este repositório contém recursos educacionais e profissionais para especialistas em cybersecurity. Todos os produtos são criados com base em experiência prática e seguem as melhores práticas da indústria.
 
 ---
 
-**Start securing your applications today!** 🚀
-
-[Read the Blog](https://pantaclementino.github.io/web-security-blog/) | [View Products](https://pantaclementino.github.io/web-security-blog/products.html)
+**Última atualização**: Ciclo 21
+**Data**: 2026-12-17
