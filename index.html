@@ -3,267 +3,193 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web Security Blog - Free Guides, Tutorials & Resources</title>
-    <meta name="description" content="Free web security guides, tutorials, and resources. Learn pentesting, bug bounty, and application security with practical examples.">
-    <meta name="keywords" content="web security, pentesting, bug bounty, OWASP, security testing, application security">
+    <title>Python Automation Scripts - Save 10+ Hours Weekly</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: #f5f5f5;
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Header */
+        header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 60px 20px; text-align: center; }
+        h1 { font-size: 3em; margin-bottom: 20px; }
+        .subtitle { font-size: 1.3em; opacity: 0.95; margin-bottom: 30px; }
+        
+        /* Pricing Cards */
+        .pricing { padding: 80px 20px; background: #f8f9fa; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; max-width: 900px; margin: 0 auto; }
+        .card { background: white; border-radius: 12px; padding: 40px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: transform 0.3s; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 8px 12px rgba(0,0,0,0.15); }
+        .card.featured { border: 3px solid #667eea; position: relative; }
+        .badge { position: absolute; top: -15px; right: 20px; background: #667eea; color: white; padding: 8px 20px; border-radius: 20px; font-weight: bold; font-size: 0.9em; }
+        .card h2 { color: #667eea; font-size: 1.8em; margin-bottom: 10px; }
+        .price { font-size: 3em; font-weight: bold; color: #333; margin: 20px 0; }
+        .price span { font-size: 0.4em; color: #666; }
+        .features { list-style: none; margin: 30px 0; }
+        .features li { padding: 10px 0; border-bottom: 1px solid #eee; }
+        .features li:before { content: "✓"; color: #667eea; font-weight: bold; margin-right: 10px; }
+        .btn { display: inline-block; padding: 15px 40px; background: #667eea; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; transition: background 0.3s; width: 100%; text-align: center; }
+        .btn:hover { background: #5568d3; }
+        
+        /* Benefits Section */
+        .benefits { padding: 80px 20px; }
+        .benefits h2 { text-align: center; font-size: 2.5em; margin-bottom: 60px; color: #333; }
+        .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+        .benefit { text-align: center; }
+        .benefit-icon { font-size: 3em; margin-bottom: 20px; }
+        .benefit h3 { font-size: 1.5em; margin-bottom: 15px; color: #667eea; }
+        
+        /* Scripts List */
+        .scripts { padding: 80px 20px; background: #f8f9fa; }
+        .scripts h2 { text-align: center; font-size: 2.5em; margin-bottom: 60px; }
+        .scripts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1000px; margin: 0 auto; }
+        .script-item { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .script-item h3 { color: #667eea; margin-bottom: 10px; font-size: 1.2em; }
+        
+        /* CTA */
+        .cta { padding: 80px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center; }
+        .cta h2 { font-size: 2.5em; margin-bottom: 20px; }
+        .cta p { font-size: 1.3em; margin-bottom: 40px; }
+        
+        /* Footer */
+        footer { padding: 40px 20px; text-align: center; background: #333; color: white; }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            .pricing-grid { grid-template-columns: 1fr; }
         }
-        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
-        header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 60px 20px;
-            text-align: center;
-        }
-        header h1 { font-size: 2.5em; margin-bottom: 10px; }
-        header p { font-size: 1.2em; opacity: 0.9; }
-        .cta-banner {
-            background: #ff6b6b;
-            color: white;
-            padding: 20px;
-            text-align: center;
-            margin: 20px 0;
-            border-radius: 8px;
-        }
-        .cta-banner a {
-            color: white;
-            font-weight: bold;
-            text-decoration: underline;
-        }
-        article {
-            background: white;
-            padding: 40px;
-            margin: 20px 0;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-        article h2 { color: #667eea; margin-bottom: 20px; }
-        article h3 { color: #333; margin: 30px 0 15px 0; }
-        article p { margin-bottom: 15px; }
-        article ul, article ol { margin: 15px 0; padding-left: 30px; }
-        article li { margin-bottom: 8px; }
-        article code {
-            background: #f4f4f4;
-            padding: 2px 6px;
-            border-radius: 3px;
-            font-family: 'Courier New', monospace;
-        }
-        article pre {
-            background: #2d2d2d;
-            color: #f8f8f2;
-            padding: 20px;
-            border-radius: 5px;
-            overflow-x: auto;
-            margin: 20px 0;
-        }
-        article pre code {
-            background: transparent;
-            color: inherit;
-            padding: 0;
-        }
-        .resources {
-            background: #e7f3ff;
-            padding: 30px;
-            border-radius: 8px;
-            margin: 30px 0;
-        }
-        .resources h3 { color: #0066cc; }
-        .resources ul { list-style: none; padding: 0; }
-        .resources li {
-            padding: 10px;
-            margin: 10px 0;
-            background: white;
-            border-radius: 5px;
-            border-left: 4px solid #0066cc;
-        }
-        .resources a {
-            color: #0066cc;
-            text-decoration: none;
-            font-weight: 600;
-        }
-        .resources a:hover { text-decoration: underline; }
-        footer {
-            text-align: center;
-            padding: 40px 20px;
-            color: #666;
-        }
-        footer a { color: #667eea; text-decoration: none; }
-        footer a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
     <header>
-        <h1>🔐 Web Security Blog</h1>
-        <p>Free guides, tutorials, and resources for web application security</p>
+        <div class="container">
+            <h1>🚀 Python Automation Scripts</h1>
+            <p class="subtitle">Save 10+ hours every week with ready-to-use automation scripts</p>
+            <p style="font-size: 1.1em; opacity: 0.9;">No coding experience needed • Tested & Working • Free Updates</p>
+        </div>
     </header>
 
-    <div class="container">
-        <div class="cta-banner">
-            🎯 <strong>Need professional security tools?</strong> Check out our <a href="products.html">Premium Security Products</a> for templates, checklists, and guides!
-        </div>
-
-        <div class="resources">
-            <h3>📖 All Articles</h3>
-            <ul>
-                <li><a href="article4.html">🔬 Advanced Web Security Testing: Beyond the Basics</a> - Business logic, race conditions, SSRF, GraphQL, WebSocket security</li>
-                <li><a href="article3.html">🐛 Bug Bounty Hunting Beginner's Guide</a> - Start your journey in bug bounty hunting</li>
-                <li><a href="article2.html">⚠️ 10 Critical Security Mistakes Developers Make</a> - Common pitfalls and how to avoid them</li>
-                <li><a href="#main-article">📋 The Complete Guide to Web Application Security Testing</a> - Comprehensive testing methodology</li>
-            </ul>
-        </div>
-
-        <article id="main-article">
-            <h2>The Complete Guide to Web Application Security Testing in 2024</h2>
-            <p><em>Published: December 17, 2024</em></p>
-            
-            <p>Web application security is more critical than ever. With cyberattacks increasing by 38% in 2024, organizations need robust security testing methodologies to protect their applications and users.</p>
-
-            <h3>Why Web Application Security Testing Matters</h3>
-            <p>Web applications are the primary attack surface for modern organizations:</p>
-            <ul>
-                <li><strong>68%</strong> of data breaches involve web applications</li>
-                <li><strong>Average cost</strong> of a web application breach: $4.45 million</li>
-                <li><strong>Time to identify</strong> a breach: 204 days on average</li>
-            </ul>
-
-            <h3>The Security Testing Methodology</h3>
-            
-            <h4>Phase 1: Reconnaissance and Information Gathering</h4>
-            <p>Before testing begins, you need to understand the application:</p>
-            <ol>
-                <li><strong>Map the application structure</strong> - Identify all entry points, document user roles and permissions, map the technology stack</li>
-                <li><strong>Identify technologies</strong> - Frontend frameworks, backend languages, databases, APIs, third-party services</li>
-                <li><strong>Document attack surface</strong> - User input fields, file upload functionality, API endpoints, authentication mechanisms</li>
-            </ol>
-
-            <h4>Phase 2: Automated Scanning</h4>
-            <p>Automated tools can quickly identify common vulnerabilities:</p>
-            <pre><code>import requests
-from bs4 import BeautifulSoup
-
-def scan_headers(url):
-    """Check security headers"""
-    response = requests.get(url)
-    headers = response.headers
-    
-    security_headers = {
-        'X-Frame-Options': 'Missing - Clickjacking risk',
-        'X-Content-Type-Options': 'Missing - MIME sniffing risk',
-        'Strict-Transport-Security': 'Missing - No HSTS',
-        'Content-Security-Policy': 'Missing - XSS risk',
-        'X-XSS-Protection': 'Missing - Legacy XSS protection'
-    }
-    
-    results = []
-    for header, warning in security_headers.items():
-        if header not in headers:
-            results.append(f"⚠️ {warning}: {header}")
-        else:
-            results.append(f"✅ {header}: {headers[header]}")
-    
-    return results</code></pre>
-
-            <h4>Phase 3: Manual Testing</h4>
-            <p>Automated tools catch only 30% of vulnerabilities. Manual testing is essential for:</p>
-            <ul>
-                <li><strong>Business logic flaws</strong> - Authentication bypass, authorization issues, race conditions</li>
-                <li><strong>Complex injection attacks</strong> - Second-order SQL injection, NoSQL injection, template injection</li>
-                <li><strong>Client-side vulnerabilities</strong> - DOM-based XSS, open redirects, insecure direct object references</li>
-            </ul>
-
-            <h4>Phase 4: OWASP Top 10 Testing</h4>
-            <p>Let's cover each OWASP Top 10 vulnerability with practical examples:</p>
-
-            <h5>1. Injection (SQL, NoSQL, Command)</h5>
-            <pre><code># Vulnerable code
-query = f"SELECT * FROM users WHERE username = '{username}'"
-
-# Secure code
-query = "SELECT * FROM users WHERE username = %s"
-cursor.execute(query, (username,))</code></pre>
-
-            <h5>2. Broken Authentication</h5>
-            <p><strong>Testing Checklist:</strong></p>
-            <ul>
-                <li>Can you brute-force login?</li>
-                <li>Are sessions properly invalidated?</li>
-                <li>Is password storage secure (bcrypt, Argon2)?</li>
-            </ul>
-
-            <h5>3. Sensitive Data Exposure</h5>
-            <pre><code># Check for sensitive data in URLs
-import re
-
-def check_sensitive_urls(url):
-    patterns = [
-        r'password=[^&]+',
-        r'token=[^&]+',
-        r'api_key=[^&]+',
-        r'secret=[^&]+'
-    ]
-    
-    for pattern in patterns:
-        if re.search(pattern, url, re.IGNORECASE):
-            return f"⚠️ Sensitive data in URL: {url}"
-    
-    return "✅ No sensitive data in URL"</code></pre>
-
-            <h5>4. XML External Entities (XXE)</h5>
-            <pre><code># Vulnerable - allows external entities
-parser = etree.XMLParser()
-tree = etree.parse('user_input.xml', parser)
-
-# Secure - disables external entities
-parser = etree.XMLParser(resolve_entities=False, no_network=True)
-tree = etree.parse('user_input.xml', parser)</code></pre>
-
-            <h5>5. Broken Access Control</h5>
-            <pre><code># Test for IDOR (Insecure Direct Object Reference)
-def test_idor(base_url, user_token):
-    # Try accessing other users' data
-    for user_id in range(1, 100):
-        response = requests.get(
-            f"{base_url}/api/users/{user_id}",
-            headers={'Authorization': f'Bearer {user_token}'}
-        )
-        
-        if response.status_code == 200:
-            print(f"⚠️ IDOR: Can access user {user_id}")</code></pre>
-
-            <h4>Phase 5: Reporting</h4>
-            <p>A good security report includes:</p>
-            <ol>
-                <li><strong>Executive Summary</strong> - High-level findings, risk assessment, recommendations</li>
-                <li><strong>Technical Details</strong> - Vulnerability descriptions, proof of concept, impact assessment</li>
-                <li><strong>Remediation Guidance</strong> - Specific fixes, code examples, priority levels</li>
-            </ol>
-
-            <div class="resources">
-                <h3>📚 Free Resources</h3>
-                <p>I've created comprehensive resources to help you implement these security testing practices:</p>
-                <ul>
-                    <li><a href="https://pantaclementino.github.io/security-tools-shop/">Security Assessment Report Template</a> - Professional template for documenting findings</li>
-                    <li><a href="https://pantaclementino.github.io/security-tools-shop/">Web Security Checklist (200+ checks)</a> - Comprehensive checklist for manual testing</li>
-                    <li><a href="https://pantaclementino.github.io/security-tools-shop/">Bug Bounty Guide</a> - Complete methodology for bug hunting</li>
-                </ul>
+    <section class="pricing">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5em; margin-bottom: 60px;">Choose Your Package</h2>
+            <div class="pricing-grid">
+                <div class="card">
+                    <h2>Starter Pack</h2>
+                    <div class="price">€47<span> one-time</span></div>
+                    <ul class="features">
+                        <li>5 Essential Scripts</li>
+                        <li>File Organizer</li>
+                        <li>Bulk Rename Tool</li>
+                        <li>CSV Report Generator</li>
+                        <li>Backup Creator</li>
+                        <li>Email Sender</li>
+                        <li>Complete Documentation</li>
+                        <li>Free Updates</li>
+                    </ul>
+                    <a href="https://www.paypal.com/paypalme/gilmend/47" class="btn">Buy Starter Pack</a>
+                </div>
+                <div class="card featured">
+                    <div class="badge">MOST POPULAR</div>
+                    <h2>Business Pro</h2>
+                    <div class="price">€97<span> one-time</span></div>
+                    <ul class="features">
+                        <li>15 Advanced Scripts</li>
+                        <li>Everything in Starter</li>
+                        <li>Data Merger & Cleaner</li>
+                        <li>Invoice Generator</li>
+                        <li>PDF Generator</li>
+                        <li>Web Scraper</li>
+                        <li>Social Media Poster</li>
+                        <li>API Connector</li>
+                        <li>CRM System</li>
+                        <li>Priority Support</li>
+                        <li>Custom Modifications*</li>
+                    </ul>
+                    <a href="https://www.paypal.com/paypalme/gilmend/97" class="btn">Buy Business Pro</a>
+                </div>
             </div>
+        </div>
+    </section>
 
-            <h3>Conclusion</h3>
-            <p>Web application security testing is a critical skill in today's threat landscape. By following a structured methodology and combining automated tools with manual testing, you can identify and remediate vulnerabilities before attackers exploit them.</p>
-            <p>Remember: security is not a one-time activity. It's an ongoing process that requires continuous monitoring, testing, and improvement.</p>
-        </article>
+    <section class="benefits">
+        <div class="container">
+            <h2>Why Choose Our Scripts?</h2>
+            <div class="benefits-grid">
+                <div class="benefit">
+                    <div class="benefit-icon">⚡</div>
+                    <h3>Save Time</h3>
+                    <p>Automate repetitive tasks and focus on what matters most for your business.</p>
+                </div>
+                <div class="benefit">
+                    <div class="benefit-icon">💰</div>
+                    <h3>Cost Effective</h3>
+                    <p>One-time payment, no subscriptions. Use forever with free updates.</p>
+                </div>
+                <div class="benefit">
+                    <div class="benefit-icon">🔧</div>
+                    <h3>Easy to Use</h3>
+                    <p>No coding experience required. Simple setup instructions included.</p>
+                </div>
+                <div class="benefit">
+                    <div class="benefit-icon">🛡️</div>
+                    <h3>Tested & Secure</h3>
+                    <p>All scripts are thoroughly tested and follow security best practices.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-        <footer>
-            <p>© 2024 Web Security Blog | <a href="https://pantaclementino.github.io/security-tools-shop/">Security Tools Shop</a></p>
-            <p>Built with ❤️ for the security community</p>
-        </footer>
-    </div>
+    <section class="scripts">
+        <div class="container">
+            <h2>What's Included</h2>
+            <div class="scripts-grid">
+                <div class="script-item">
+                    <h3>📁 File Organizer</h3>
+                    <p>Automatically organize files by type, date, or custom rules.</p>
+                </div>
+                <div class="script-item">
+                    <h3>📊 CSV Report Generator</h3>
+                    <p>Generate professional reports from CSV data with charts.</p>
+                </div>
+                <div class="script-item">
+                    <h3>🔄 Bulk Rename Tool</h3>
+                    <p>Rename hundreds of files at once using patterns.</p>
+                </div>
+                <div class="script-item">
+                    <h3>💾 Backup Creator</h3>
+                    <p>Automated backups with compression and scheduling.</p>
+                </div>
+                <div class="script-item">
+                    <h3>📧 Email Sender</h3>
+                    <p>Send personalized emails in bulk from CSV files.</p>
+                </div>
+                <div class="script-item">
+                    <h3>🌐 Web Scraper</h3>
+                    <p>Extract data from websites automatically.</p>
+                </div>
+                <div class="script-item">
+                    <h3>📱 Social Media Poster</h3>
+                    <p>Schedule and post to multiple platforms.</p>
+                </div>
+                <div class="script-item">
+                    <h3>🔗 API Connector</h3>
+                    <p>Connect to any API with authentication.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Automate Your Business?</h2>
+            <p>Join businesses saving 10+ hours every week</p>
+            <a href="https://www.paypal.com/paypalme/gilmend/97" class="btn" style="background: white; color: #667eea; max-width: 400px; margin: 0 auto;">Get Business Pro - €97</a>
+            <p style="margin-top: 20px; font-size: 0.9em; opacity: 0.9;">Or start with Starter Pack for €47</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Python Automation Scripts. All rights reserved.</p>
+        <p style="margin-top: 10px; font-size: 0.9em;">Questions? Contact: gilmend97@gmail.com</p>
+    </footer>
 </body>
 </html>
-
