@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 Critical Security Mistakes Developers Make (And How to Fix Them)</title>
+    <meta name="description" content="Learn about the most common security mistakes developers make and how to fix them. Practical examples and solutions for web application security.">
+    <meta name="keywords" content="web security, developer mistakes, security best practices, application security, OWASP">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        header p { font-size: 1.2em; opacity: 0.9; }
+        nav {
+            background: white;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        nav a {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 600;
+        }
+        nav a:hover { text-decoration: underline; }
+        article {
+            background: white;
+            padding: 40px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        article h2 { color: #667eea; margin-bottom: 20px; }
+        article h3 { color: #333; margin: 30px 0 15px 0; }
+        article p { margin-bottom: 15px; }
+        article ul, article ol { margin: 15px 0; padding-left: 30px; }
+        article li { margin-bottom: 8px; }
+        article code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        article pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        article pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+        }
+        .mistake {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .mistake h4 { color: #856404; margin-bottom: 10px; }
+        .solution {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .solution h4 { color: #155724; margin-bottom: 10px; }
+        .resources {
+            background: #e7f3ff;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+        .resources h3 { color: #0066cc; }
+        .resources ul { list-style: none; padding: 0; }
+        .resources li {
+            padding: 10px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 5px;
+            border-left: 4px solid #0066cc;
+        }
+        .resources a {
+            color: #0066cc;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .resources a:hover { text-decoration: underline; }
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+        footer a { color: #667eea; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🔐 Web Security Blog</h1>
+        <p>Free guides, tutorials, and resources for web application security</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="article2.html">10 Security Mistakes</a>
+        <a href="https://pantaclementino.github.io/security-tools-shop/">Security Tools</a>
+    </nav>
+
+    <div class="container">
+        <article>
+            <h2>10 Critical Security Mistakes Developers Make (And How to Fix Them)</h2>
+            <p><em>Published: December 17, 2024</em></p>
+            
+            <p>After reviewing hundreds of web applications, I've noticed the same security mistakes appearing over and over. These aren't obscure vulnerabilities—they're common errors that can have devastating consequences.</p>
+
+            <p>In this article, I'll share the top 10 security mistakes developers make and show you exactly how to fix them.</p>
+
+            <h3>1. Storing Passwords in Plain Text</h3>
+            
+            <div class="mistake">
+                <h4>❌ The Mistake</h4>
+                <pre><code># NEVER do this!
+user.password = "mypassword123"
+db.save(user)</code></pre>
+            </div>
+
+            <div class="solution">
+                <h4>✅ The Solution</h4>
+                <pre><code>import bcrypt
+
+# Hash the password before storing
+hashed_password = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt())
+user.password_hash = hashed_password
+db.save(user)
+
+# Verify password during login
+if bcrypt.checkpw(input_password.encode('utf-8'), user.password_hash):
+    # Password is correct
+    pass</code></pre>
+                <p><strong>Why it matters:</strong> If your database is compromised, plain text passwords expose all your users. Hashing with bcrypt makes it computationally expensive for attackers to crack passwords.</p>
+            </div>
+
+            <h3>2. SQL Injection Vulnerabilities</h3>
+            
+            <div class="mistake">
+                <h4>❌ The Mistake</h4>
+                <pre><code># Vulnerable to SQL injection
+query = f"SELECT * FROM users WHERE username = '{username}' AND password = '{password}'"
+cursor.execute(query)</code></pre>
+            </div>
+
+            <div class="solution">
+                <h4>✅ The Solution</h4>
+                <pre><code># Use parameterized queries
+query = "SELECT * FROM users WHERE username = %s AND password_hash = %s"
+cursor.execute(query, (username, password_hash))</code></pre>
+                <p><strong>Why it matters:</strong> SQL injection allows attackers to read, modify, or delete your entire database. Parameterized queries prevent this by separating SQL code from data.</p>
+            </div>
+
+            <h3>3. Not Validating User Input</h3>
+            
+            <div class="mistake">
+                <h4>❌ The Mistake</h4>
+                <pre><code># No validation at all
+user_input = request.form['data']
+db.save(user_input)</code></pre>
+            </div>
+
+            <div class="solution">
+                <h4>✅ The Solution</h4>
+                <pre><code>from validate import validate_email, validate_length
+
+# Validate input
+email = request.form['email']
+if not validate_email(email):
+    return "Invalid email", 400
+
+username = request.form['username']
+if not validate_length(username, min=3, max=50):
+    return "Username must be 3-50 characters", 400
+
+# Sanitize before saving
+clean_username = sanitize(username)
+db.save(clean_username)</code></pre>
+                <p><strong>Why it matters:</strong> Unvalidated input can lead to XSS, SQL injection, and other attacks. Always validate and sanitize user input on both client and server side.</p>
+            </div>
+
+            <h3>4. Exposing Sensitive Data in URLs</h3>
+            
+            <div class="mistake">
+                <h4>❌ The Mistake</h4>
+                <pre><code># Sensitive data in URL
+redirect_url = f"https://example.com/reset?token={reset_token}&email={user.email}"</code></pre>
+            </div>
+
+            <div class="solution">
+                <h4>✅ The Solution</h4>
+                <pre><code># Use POST for sensitive data, or short-lived tokens
+redirect_url = f"https://example.com/reset?token={short_lived_token}"
+# Store email and other data in session or database</code></pre>
+                <p><strong>Why it matters:</strong> URLs are logged in browser history, server logs, and proxy logs. Sensitive data in URLs can be exposed to anyone with access to these logs.</p>
+            </div>
+
+            <h3>5. Missing Security Headers</h3>
+            
+            <div class="mistake">
+                <h4>❌ The Mistake</h4>
+                <pre><code># No security headers configured
+@app.route('/')
+def index():
+    return render_template('index.html')</code></pre>
+            </div>
+
+            <div class="solution">
+                <h4>✅ The Solution</h4>
+                <pre><code>from flask import Flask, make_response
+
+app = Flask(__name__)
+
+@app.after_request
+def add_security_headers(response):
+    response.headers['X-Frame-Options'] = 'DENY'
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    response.headers['X-XSS-Protection'] = '1; mode=block'
+    response.headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains'
+    response.headers['Content-Security-Policy'] = "default-src 'self'"
+    return response</code></pre>
+                <p><strong>Why it matters:</strong> Security headers protect against clickjacking, MIME sniffing, XSS, and other attacks. They're easy to implement and provide significant protection.</p>
+            </div>
+
+            <h3>6. Using Hardcoded Secrets</h3>
+            
+            <div class="mistake">
+                <h4>❌ The Mistake</h4>
+                <pre><code># Hardcoded API keys and secrets
+API_KEY = "sk-1234567890abcdef"
+DATABASE_PASSWORD = "mypassword123"
+SECRET_KEY = "mysecretkey"</code></pre>
+            </div>
+
+            <div class="solution">
+                <h4>✅ The Solution</h4>
+                <pre><code>import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+# Load from environment variables
+API_KEY = os.getenv('API_KEY')
+DATABASE_PASSWORD = os.getenv('DATABASE_PASSWORD')
+SECRET_KEY = os.getenv('SECRET_KEY')</code></pre>
+                <p><strong>Why it matters:</strong> Hardcoded secrets end up in version control, logs, and backups. Use environment variables or secret management services instead.</p>
+            </div>
+
+            <h3>7. Not Implementing Rate Limiting</h3>
+            
+            <div class="mistake">
+                <h4>❌ The Mistake</h4>
+                <pre><code># No rate limiting on login endpoint
+@app.route('/login', methods=['POST'])
+def login():
+    # Process login
+    pass</code></pre>
+            </div>
+
+            <div class="solution">
+                <h4>✅ The Solution</h4>
+                <pre><code>from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
+
+limiter = Limiter(
+    app=app,
+    key_func=get_remote_address,
+    default_limits=["200 per day", "50 per hour"]
+)
+
+@app.route('/login', methods=['POST'])
+@limiter.limit("5 per minute")
+def login():
+    # Process login
+    pass</code></pre>
+                <p><strong>Why it matters:</strong> Without rate limiting, attackers can brute-force passwords, spam your API, or perform denial-of-service attacks.</p>
+            </div>
+
+            <h3>8. Insecure Direct Object References (IDOR)</h3>
+            
+            <div class="mistake">
+                <h4>❌ The Mistake</h4>
+                <pre><code># No authorization check
+@app.route('/api/documents/<doc_id>')
+def get_document(doc_id):
+    doc = Document.query.get(doc_id)
+    return jsonify(doc.to_dict())</code></pre>
+            </div>
+
+            <div class="solution">
+                <h4>✅ The Solution</h4>
+                <pre><code>@app.route('/api/documents/<doc_id>')
+@login_required
+def get_document(doc_id):
+    doc = Document.query.get(doc_id)
+    
+    # Check if user owns the document
+    if doc.user_id != current_user.id:
+        return "Unauthorized", 403
+    
+    return jsonify(doc.to_dict())</code></pre>
+                <p><strong>Why it matters:</strong> IDOR allows attackers to access other users' data by simply changing IDs in URLs. Always verify ownership before returning data.</p>
+            </div>
+
+            <h3>9. Not Using HTTPS</h3>
+            
+            <div class="mistake">
+                <h4>❌ The Mistake</h4>
+                <pre><code># Running on HTTP only
+app.run(host='0.0.0.0', port=80)</code></pre>
+            </div>
+
+            <div class="solution">
+                <h4>✅ The Solution</h4>
+                <pre><code># Use HTTPS with Let's Encrypt
+from flask import Flask
+from flask_sslify import SSLify
+
+app = Flask(__name__)
+sslify = SSLify(app)  # Redirects HTTP to HTTPS
+
+# Or use a reverse proxy like Nginx with SSL
+app.run(host='0.0.0.0', port=443, ssl_context='adhoc')</code></pre>
+                <p><strong>Why it matters:</strong> HTTP transmits data in plain text, allowing attackers to intercept passwords, session tokens, and sensitive data. Always use HTTPS.</p>
+            </div>
+
+            <h3>10. Logging Sensitive Information</h3>
+            
+            <div class="mistake">
+                <h4>❌ The Mistake</h4>
+                <pre><code># Logging sensitive data
+logger.info(f"User login: {username}, password: {password}")
+logger.info(f"API request with token: {api_token}")</code></pre>
+            </div>
+
+            <div class="solution">
+                <h4>✅ The Solution</h4>
+                <pre><code># Log only necessary information
+logger.info(f"User login attempt: {username}")
+logger.info(f"API request from IP: {request.remote_addr}")
+
+# Never log passwords, tokens, or sensitive data
+# Use masking if you need to log partial data
+logger.info(f"API token: {api_token[:4]}...{api_token[-4:]}")</code></pre>
+                <p><strong>Why it matters:</strong> Logs are often accessible to many people and systems. Sensitive data in logs can be exposed through log files, monitoring tools, or log aggregation services.</p>
+            </div>
+
+            <h3>Conclusion</h3>
+            <p>These 10 mistakes are incredibly common, but they're also easily preventable. By following the solutions outlined above, you can significantly improve the security of your web applications.</p>
+            
+            <p>Remember: security is not a feature you add at the end—it's a mindset you need to adopt from the beginning of every project.</p>
+
+            <div class="resources">
+                <h3>📚 Want to Learn More?</h3>
+                <p>Check out these professional resources to deepen your security knowledge:</p>
+                <ul>
+                    <li><a href="https://pantaclementino.github.io/security-tools-shop/">Security Assessment Report Template</a> - Professional template for documenting security findings</li>
+                    <li><a href="https://pantaclementino.github.io/security-tools-shop/">Web Security Checklist (200+ checks)</a> - Comprehensive checklist to ensure you don't miss anything</li>
+                    <li><a href="https://pantaclementino.github.io/security-tools-shop/">Complete Security Bundle</a> - All tools and guides in one package</li>
+                </ul>
+            </div>
+        </article>
+
+        <footer>
+            <p>© 2024 Web Security Blog | <a href="index.html">Home</a> | <a href="https://pantaclementino.github.io/security-tools-shop/">Security Tools Shop</a></p>
+            <p>Built with ❤️ for the security community</p>
+        </footer>
+    </div>
+</body>
+</html>
