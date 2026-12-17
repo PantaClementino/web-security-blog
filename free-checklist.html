@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Web Security Checklist - 50 Essential Checks</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; line-height: 1.6; color: #333; background: #f5f5f5; }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        header { background: linear-gradient(135deg, #4caf50 0%, #45a049 100%); color: white; padding: 60px 20px; text-align: center; margin-bottom: 40px; }
+        h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .subtitle { font-size: 1.2em; opacity: 0.9; }
+        .content { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); margin-bottom: 30px; }
+        h2 { color: #4caf50; margin: 30px 0 15px 0; }
+        .checklist { list-style: none; }
+        .checklist li { padding: 12px 0; border-bottom: 1px solid #e0e0e0; padding-left: 30px; position: relative; }
+        .checklist li:before { content: "☐"; position: absolute; left: 0; font-size: 1.2em; }
+        .cta { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; border-radius: 15px; text-align: center; margin: 40px 0; }
+        .cta h2 { color: white; margin-bottom: 20px; }
+        .cta-button { display: inline-block; background: white; color: #667eea; padding: 15px 40px; font-size: 1.2em; text-decoration: none; border-radius: 50px; font-weight: bold; transition: all 0.3s; }
+        .cta-button:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(255,255,255,0.3); }
+        .footer { text-align: center; padding: 40px 20px; color: #666; }
+        .footer a { color: #4caf50; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>✅ Free Web Security Checklist</h1>
+        <p class="subtitle">50 Essential Security Checks Every Developer Should Know</p>
+    </header>
+
+    <div class="container">
+        <div class="content">
+            <p style="font-size: 1.1em; margin-bottom: 30px;">
+                This free checklist covers the 50 most critical security checks for web applications. 
+                For the complete 200+ item checklist with professional scoring, 
+                <a href="products.html" style="color: #4caf50; font-weight: bold;">check out our premium version</a>.
+            </p>
+
+            <h2>🔐 Authentication (10 checks)</h2>
+            <ul class="checklist">
+                <li>Passwords are hashed with bcrypt/Argon2</li>
+                <li>Minimum password length is 12+ characters</li>
+                <li>Account lockout after 5 failed attempts</li>
+                <li>MFA available for all users</li>
+                <li>Password reset tokens expire within 1 hour</li>
+                <li>No password hints or security questions</li>
+                <li>Session ID regenerated after authentication</li>
+                <li>Secure flag set on session cookies</li>
+                <li>HttpOnly flag set on session cookies</li>
+                <li>Session timeout after 30 minutes of inactivity</li>
+            </ul>
+
+            <h2>🛡️ Input Validation (10 checks)</h2>
+            <ul class="checklist">
+                <li>All user input validated on server-side</li>
+                <li>Parameterized queries for all database operations</li>
+                <li>Output encoding for all user-generated content</li>
+                <li>Content Security Policy (CSP) implemented</li>
+                <li>Anti-CSRF tokens on all state-changing operations</li>
+                <li>No direct command execution with user input</li>
+                <li>File type validation for uploads</li>
+                <li>File size limits enforced</li>
+                <li>Filename sanitization</li>
+                <li>No eval() or similar functions</li>
+            </ul>
+
+            <h2>🔒 Data Protection (10 checks)</h2>
+            <ul class="checklist">
+                <li>TLS 1.2+ for all connections</li>
+                <li>Valid SSL/TLS certificates</li>
+                <li>HSTS enabled</li>
+                <li>No mixed content (HTTP/HTTPS)</li>
+                <li>Sensitive data encrypted at rest</li>
+                <li>Strong encryption algorithms (AES-256)</li>
+                <li>Proper key management</li>
+                <li>PII identified and classified</li>
+                <li>Sensitive data not logged</li>
+                <li>Credit card data PCI DSS compliant</li>
+            </ul>
+
+            <h2>🌐 API Security (10 checks)</h2>
+            <ul class="checklist">
+                <li>API authentication implemented</li>
+                <li>OAuth 2.0 / OpenID Connect used</li>
+                <li>JWT tokens properly validated</li>
+                <li>Rate limiting implemented</li>
+                <li>Request body validation</li>
+                <li>Request size limits</li>
+                <li>Consistent error response format</li>
+                <li>No sensitive data in error responses</li>
+                <li>API versioning implemented</li>
+                <li>Deprecated API versions disabled</li>
+            </ul>
+
+            <h2>⚙️ Configuration (10 checks)</h2>
+            <ul class="checklist">
+                <li>Debug mode disabled in production</li>
+                <li>Stack traces disabled</li>
+                <li>Directory listing disabled</li>
+                <li>Default accounts removed</li>
+                <li>Default passwords changed</li>
+                <li>Server banners removed</li>
+                <li>Unnecessary services disabled</li>
+                <li>X-Frame-Options set (DENY or SAMEORIGIN)</li>
+                <li>X-Content-Type-Options set (nosniff)</li>
+                <li>Strict-Transport-Security set</li>
+            </ul>
+        </div>
+
+        <div class="cta">
+            <h2>🚀 Want the Complete Checklist?</h2>
+            <p style="margin-bottom: 20px;">Get the full 200+ item checklist with professional scoring system, 10 comprehensive categories, and lifetime updates.</p>
+            <a href="products.html" class="cta-button">Get Ultimate Checklist - €39.99</a>
+        </div>
+
+        <div class="content">
+            <h2>📚 More Free Resources</h2>
+            <ul style="list-style: none; padding: 0;">
+                <li style="padding: 15px 0; border-bottom: 1px solid #e0e0e0;">
+                    <a href="index.html" style="color: #4caf50; font-weight: bold; text-decoration: none;">📖 Complete Guide to Web Application Security Testing</a>
+                </li>
+                <li style="padding: 15px 0; border-bottom: 1px solid #e0e0e0;">
+                    <a href="article2.html" style="color: #4caf50; font-weight: bold; text-decoration: none;">📖 10 Critical Security Mistakes Developers Make</a>
+                </li>
+                <li style="padding: 15px 0; border-bottom: 1px solid #e0e0e0;">
+                    <a href="article3.html" style="color: #4caf50; font-weight: bold; text-decoration: none;">📖 Bug Bounty Hunting Beginner's Guide</a>
+                </li>
+                <li style="padding: 15px 0;">
+                    <a href="https://pantaclementino.github.io/security-tools-shop/" style="color: #4caf50; font-weight: bold; text-decoration: none;">🛠️ Security Tools Shop</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Questions? Email: gilmend97@gmail.com</p>
+        <p><a href="index.html">← Back to Blog</a> | <a href="products.html">View All Products</a></p>
+    </div>
+</body>
+</html>
