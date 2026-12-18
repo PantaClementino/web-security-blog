@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Automation Toolkit - 9 Scripts Python para Automatizar Planilhas</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        .hero { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); color: white; padding: 80px 20px; text-align: center; }
+        .hero h1 { font-size: 3em; margin-bottom: 20px; }
+        .hero p { font-size: 1.3em; margin-bottom: 30px; opacity: 0.95; }
+        .cta-button { display: inline-block; background: #ff6b6b; color: white; padding: 18px 40px; text-decoration: none; border-radius: 50px; font-size: 1.2em; font-weight: bold; transition: transform 0.3s; }
+        .cta-button:hover { transform: translateY(-3px); }
+        
+        .features { padding: 80px 20px; background: #f8f9fa; }
+        .features h2 { text-align: center; font-size: 2.5em; margin-bottom: 50px; color: #2c3e50; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .feature-card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .feature-card h3 { color: #11998e; margin-bottom: 15px; font-size: 1.5em; }
+        .feature-card ul { list-style: none; }
+        .feature-card li { padding: 8px 0; padding-left: 25px; position: relative; }
+        .feature-card li:before { content: "✓"; position: absolute; left: 0; color: #27ae60; font-weight: bold; }
+        
+        .scripts { padding: 80px 20px; }
+        .scripts h2 { text-align: center; font-size: 2.5em; margin-bottom: 50px; color: #2c3e50; }
+        .script-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; }
+        .script-item { background: #f8f9fa; padding: 20px; border-radius: 8px; border-left: 4px solid #11998e; }
+        .script-item h4 { color: #11998e; margin-bottom: 10px; }
+        
+        .pricing { padding: 80px 20px; background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); color: white; text-align: center; }
+        .pricing h2 { font-size: 2.5em; margin-bottom: 30px; }
+        .price-box { background: white; color: #333; padding: 50px; border-radius: 15px; max-width: 500px; margin: 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .price-old { text-decoration: line-through; color: #999; font-size: 1.5em; }
+        .price-new { font-size: 4em; color: #11998e; font-weight: bold; margin: 20px 0; }
+        .price-features { text-align: left; margin: 30px 0; }
+        .price-features li { padding: 10px 0; padding-left: 30px; position: relative; }
+        .price-features li:before { content: "✓"; position: absolute; left: 0; color: #27ae60; font-weight: bold; font-size: 1.3em; }
+        
+        footer { background: #2c3e50; color: white; text-align: center; padding: 40px 20px; }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="container">
+            <h1>📊 Excel Automation Toolkit</h1>
+            <p>9 Scripts Python Prontos para Automatizar Planilhas Excel e CSV</p>
+            <a href="#comprar" class="cta-button">Quero Automatizar Agora →</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2>O Que Você Vai Receber</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>📚 Guia Completo</h3>
+                    <ul>
+                        <li>9 scripts comentados linha por linha</li>
+                        <li>Instalação passo a passo</li>
+                        <li>Exemplos de uso práticos</li>
+                        <li>Troubleshooting e FAQ</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>💻 9 Scripts Prontos</h3>
+                    <ul>
+                        <li>Merge de arquivos CSV/Excel</li>
+                        <li>Limpeza de dados</li>
+                        <li>Conversão CSV para Excel</li>
+                        <li>Extração de dados de PDFs</li>
+                        <li>Análise estatística</li>
+                        <li>Geração de gráficos</li>
+                        <li>Validação de emails</li>
+                        <li>Extração de URLs</li>
+                        <li>Conversão JSON para CSV</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>🎁 Bônus Exclusivos</h3>
+                    <ul>
+                        <li>Acesso vitalício a atualizações</li>
+                        <li>Suporte por email por 3 meses</li>
+                        <li>Templates de automação</li>
+                        <li>Comunidade privada</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="scripts">
+        <div class="container">
+            <h2>Os 9 Scripts Incluídos</h2>
+            <div class="script-list">
+                <div class="script-item">
+                    <h4>1. Merge de Arquivos CSV/Excel</h4>
+                    <p>Junta múltiplos arquivos em um só automaticamente</p>
+                </div>
+                <div class="script-item">
+                    <h4>2. Limpeza de Dados</h4>
+                    <p>Remove duplicados, espaços, formata dados</p>
+                </div>
+                <div class="script-item">
+                    <h4>3. Conversão CSV para Excel</h4>
+                    <p>Converte arquivos CSV para formato Excel</p>
+                </div>
+                <div class="script-item">
+                    <h4>4. Extração de Dados de PDFs</h4>
+                    <p>Extrai tabelas e texto de arquivos PDF</p>
+                </div>
+                <div class="script-item">
+                    <h4>5. Análise Estatística</h4>
+                    <p>Gera estatísticas descritivas automaticamente</p>
+                </div>
+                <div class="script-item">
+                    <h4>6. Geração de Gráficos</h4>
+                    <p>Cria gráficos automáticos a partir de dados</p>
+                </div>
+                <div class="script-item">
+                    <h4>7. Validação de Emails</h4>
+                    <p>Verifica se emails em planilhas são válidos</p>
+                </div>
+                <div class="script-item">
+                    <h4>8. Extração de URLs</h4>
+                    <p>Extrai todas as URLs de uma planilha</p>
+                </div>
+                <div class="script-item">
+                    <h4>9. Conversão JSON para CSV</h4>
+                    <p>Converte arquivos JSON para formato CSV</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing" id="comprar">
+        <div class="container">
+            <h2>Oferta Especial de Lançamento</h2>
+            <div class="price-box">
+                <p class="price-old">De €49</p>
+                <p class="price-new">€9</p>
+                <p style="color: #666; margin-bottom: 20px;">Pagamento único - Acesso vitalício</p>
+                <ul class="price-features">
+                    <li>9 scripts Python prontos</li>
+                    <li>Guia completo de instalação</li>
+                    <li>Exemplos de uso práticos</li>
+                    <li>Acesso vitalício a atualizações</li>
+                    <li>Suporte por email por 3 meses</li>
+                    <li>Garantia de 30 dias</li>
+                </ul>
+                <a href="https://gilmend.gumroad.com/l/excel-automation" class="cta-button" style="background: #11998e;">Comprar Agora →</a>
+                <p style="margin-top: 20px; color: #999; font-size: 0.9em;">✓ Garantia de 30 dias - Satisfação ou dinheiro de volta</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Excel Automation Toolkit. Todos os direitos reservados.</p>
+            <p style="margin-top: 10px; opacity: 0.7;">Contato: suporte@automation.com</p>
+        </div>
+    </footer>
+</body>
+</html>
