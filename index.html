@@ -3,167 +3,203 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Python Automation & Web Security - Free Guides, Scripts & Tools</title>
-    <meta name="description" content="Free Python automation guides, web scraping tutorials, and security resources. Production-ready scripts, tools, and professional services.">
-    <meta name="keywords" content="python automation, web scraping, python scripts, file automation, web security, python tutorial">
+    <title>Python Automation Products - Complete Catalog</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; max-width: 1200px; margin: 0 auto; padding: 20px; }
-        header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 80px 20px; text-align: center; margin-bottom: 40px; border-radius: 10px; }
-        h1 { font-size: 3em; margin-bottom: 20px; }
-        .subtitle { font-size: 1.5em; opacity: 0.95; margin-bottom: 30px; }
-        h2 { color: #667eea; margin: 40px 0 20px; font-size: 2em; border-bottom: 3px solid #667eea; padding-bottom: 10px; }
-        .content-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; margin: 40px 0; }
-        .content-card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-top: 4px solid #667eea; transition: transform 0.3s; }
-        .content-card:hover { transform: translateY(-5px); }
-        .content-card h3 { color: #667eea; font-size: 1.5em; margin-bottom: 15px; }
-        .content-card p { margin-bottom: 20px; color: #666; }
-        .content-card a { display: inline-block; background: #667eea; color: white; padding: 10px 25px; text-decoration: none; border-radius: 5px; transition: background 0.3s; }
-        .content-card a:hover { background: #764ba2; }
-        .featured { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 60px 20px; border-radius: 10px; text-align: center; margin: 40px 0; }
-        .featured h2 { color: white; border: none; }
-        .cta-button { display: inline-block; background: white; color: #667eea; padding: 20px 50px; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 1.3em; margin-top: 20px; transition: transform 0.3s; }
-        .cta-button:hover { transform: scale(1.05); }
-        footer { text-align: center; margin-top: 60px; padding: 30px; background: #f4f4f4; border-radius: 10px; }
-        footer a { color: #667eea; text-decoration: none; margin: 0 10px; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; color: #333; background: #f5f5f5; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 60px 20px; text-align: center; }
+        .header h1 { font-size: 2.5em; margin-bottom: 15px; }
+        .header p { font-size: 1.2em; opacity: 0.9; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 40px 0; }
+        .stat { background: white; padding: 30px; border-radius: 10px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .stat-number { font-size: 3em; color: #667eea; font-weight: bold; }
+        .stat-label { color: #666; margin-top: 10px; }
+        .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
+        .product { background: white; border-radius: 10px; padding: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); transition: transform 0.3s; }
+        .product:hover { transform: translateY(-5px); box-shadow: 0 5px 20px rgba(0,0,0,0.15); }
+        .product h3 { color: #667eea; margin-bottom: 15px; font-size: 1.5em; }
+        .badge { background: #f39c12; color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.85em; display: inline-block; margin-bottom: 15px; }
+        .price { font-size: 2em; color: #27ae60; font-weight: bold; margin: 20px 0; }
+        .features { list-style: none; margin: 20px 0; }
+        .features li { padding: 8px 0; border-bottom: 1px solid #eee; }
+        .features li:before { content: "✓ "; color: #27ae60; font-weight: bold; }
+        .cta { display: inline-block; background: #667eea; color: white; padding: 15px 30px; text-decoration: none; border-radius: 5px; margin-top: 20px; transition: background 0.3s; }
+        .cta:hover { background: #764ba2; }
+        .footer { text-align: center; padding: 40px; background: #333; color: white; margin-top: 60px; }
     </style>
 </head>
 <body>
-    <header>
-        <h1>Python Automation & Web Security</h1>
-        <p class="subtitle">Free Guides, Production-Ready Scripts & Professional Services</p>
-    </header>
-
-    <section class="featured">
-        <h2>🚀 Python Automation Toolkit</h2>
-        <p style="font-size: 1.3em; margin: 20px 0;">9 battle-tested scripts that save 10+ hours weekly</p>
-        <p style="font-size: 1.1em; margin: 20px 0;">File management, web scraping, data processing, and more</p>
-        <a href="https://gilmend.gumroad.com/l/ijenps" class="cta-button">Get the Toolkit - €12 →</a>
-    </section>
-
-    <section>
-        <h2>📚 Free Guides & Tutorials</h2>
+    <div class="header">
+        <h1>🚀 Python Automation Products</h1>
+        <p>Complete Catalog - 7 Professional Products</p>
+    </div>
+    
+    <div class="container">
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-number">7</div>
+                <div class="stat-label">Products</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">115+</div>
+                <div class="stat-label">Scripts</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">5</div>
+                <div class="stat-label">Categories</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">30</div>
+                <div class="stat-label">Days Support</div>
+            </div>
+        </div>
         
-        <div class="content-grid">
-            <div class="content-card">
-                <h3>Python Automation Guide</h3>
-                <p>Complete guide to Python automation with production-ready patterns and real-world examples.</p>
-                <a href="python-automation-guide.html">Read Guide →</a>
+        <div class="products">
+            <div class="product">
+                <span class="badge">BESTSELLER</span>
+                <h3>Python Automation Masterclass</h3>
+                <p>50 Professional Scripts in 5 Modules</p>
+                <div class="price">€49</div>
+                <ul class="features">
+                    <li>50 Production-Ready Scripts</li>
+                    <li>File, Web, Data, Email, Reports</li>
+                    <li>Complete Documentation</li>
+                    <li>30 Days Support</li>
+                    <li>Free Updates for 1 Year</li>
+                </ul>
+                <a href="https://gilmend.gumroad.com/l/ijenps" class="cta">Get Masterclass →</a>
             </div>
-
-            <div class="content-card">
-                <h3>File Automation Scripts</h3>
-                <p>10 scripts to organize, rename, convert, and backup files automatically.</p>
-                <a href="python-file-automation.html">View Scripts →</a>
+            
+            <div class="product">
+                <span class="badge">BUNDLE - SAVE €26</span>
+                <h3>Ultimate Automation Bundle</h3>
+                <p>ALL 5 Products - 115 Scripts</p>
+                <div class="price">€149</div>
+                <p style="text-decoration: line-through; color: #999;">Value: €175</p>
+                <ul class="features">
+                    <li>All 5 Products Included</li>
+                    <li>115 Total Scripts</li>
+                    <li>Priority Support</li>
+                    <li>Lifetime Updates</li>
+                    <li>Best Value!</li>
+                </ul>
+                <a href="https://gilmend.gumroad.com/l/ijenps" class="cta">Get Bundle →</a>
             </div>
-
-            <div class="content-card">
-                <h3>Web Scraping Guide</h3>
-                <p>Master web scraping with 10 production-ready scripts for data extraction.</p>
-                <a href="web-scraping-guide.html">Learn Scraping →</a>
+            
+            <div class="product">
+                <h3>Excel Automation Toolkit</h3>
+                <p>15 Scripts for Excel Automation</p>
+                <div class="price">€29</div>
+                <ul class="features">
+                    <li>15 Excel Automation Scripts</li>
+                    <li>Data Cleaning & Reports</li>
+                    <li>Dashboard Creation</li>
+                    <li>Google Sheets Integration</li>
+                    <li>30 Days Support</li>
+                </ul>
+                <a href="https://gilmend.gumroad.com/l/ijenps" class="cta">Get Toolkit →</a>
             </div>
-
-            <div class="content-card">
-                <h3>API Testing Toolkit</h3>
-                <p>Complete toolkit for testing REST APIs with Python scripts and examples.</p>
-                <a href="api-testing-toolkit.html">Explore APIs →</a>
+            
+            <div class="product">
+                <h3>Web Scraping Pro</h3>
+                <p>20 Scripts for Data Extraction</p>
+                <div class="price">€39</div>
+                <ul class="features">
+                    <li>20 Web Scraping Scripts</li>
+                    <li>Extract Data from Any Site</li>
+                    <li>Image & Link Extraction</li>
+                    <li>Table Data Parser</li>
+                    <li>30 Days Support</li>
+                </ul>
+                <a href="https://gilmend.gumroad.com/l/ijenps" class="cta">Get Pro →</a>
+            </div>
+            
+            <div class="product">
+                <h3>Email Automation Kit</h3>
+                <p>12 Scripts for Email Marketing</p>
+                <div class="price">€24</div>
+                <ul class="features">
+                    <li>12 Email Automation Scripts</li>
+                    <li>Bulk Email Sender</li>
+                    <li>Email Templates</li>
+                    <li>Scheduling & Auto-Responders</li>
+                    <li>30 Days Support</li>
+                </ul>
+                <a href="https://gilmend.gumroad.com/l/ijenps" class="cta">Get Kit →</a>
+            </div>
+            
+            <div class="product">
+                <h3>Data Processing Suite</h3>
+                <p>18 Scripts for Data Analysis</p>
+                <div class="price">€34</div>
+                <ul class="features">
+                    <li>18 Data Processing Scripts</li>
+                    <li>Data Cleaning & Transformation</li>
+                    <li>Statistics & Analytics</li>
+                    <li>CSV/Excel/JSON Conversion</li>
+                    <li>30 Days Support</li>
+                </ul>
+                <a href="https://gilmend.gumroad.com/l/ijenps" class="cta">Get Suite →</a>
+            </div>
+            
+            <div class="product">
+                <span class="badge">NEW</span>
+                <h3>Social Media Kit</h3>
+                <p>10 Scripts for Social Automation</p>
+                <div class="price">€29</div>
+                <ul class="features">
+                    <li>10 Social Media Scripts</li>
+                    <li>Twitter, Instagram, Facebook</li>
+                    <li>Content Scheduler</li>
+                    <li>Analytics & Tracking</li>
+                    <li>30 Days Support</li>
+                </ul>
+                <a href="https://gilmend.gumroad.com/l/ijenps" class="cta">Get Kit →</a>
+            </div>
+            
+            <div class="product">
+                <span class="badge">NEW</span>
+                <h3>SEO Toolkit</h3>
+                <p>12 Scripts for SEO Optimization</p>
+                <div class="price">€34</div>
+                <ul class="features">
+                    <li>12 SEO Scripts</li>
+                    <li>Keyword Analysis</li>
+                    <li>Site Audit & Optimization</li>
+                    <li>Rank Tracking</li>
+                    <li>30 Days Support</li>
+                </ul>
+                <a href="https://gilmend.gumroad.com/l/ijenps" class="cta">Get Toolkit →</a>
             </div>
         </div>
-    </section>
-
-    <section>
-        <h2>💼 Professional Services</h2>
         
-        <div class="content-grid">
-            <div class="content-card">
-                <h3>Custom Automation</h3>
-                <p>Need a custom Python script? I build automation solutions for businesses.</p>
-                <p><strong>Starting at €50</strong></p>
-                <a href="automation-service.html">Hire Me →</a>
-            </div>
-
-            <div class="content-card">
-                <h3>Web Scraping Service</h3>
-                <p>Professional web scraping for data collection, price monitoring, and lead generation.</p>
-                <p><strong>Starting at €80</strong></p>
-                <a href="automation-service.html">Get Quote →</a>
-            </div>
-
-            <div class="content-card">
-                <h3>Report Automation</h3>
-                <p>Automate your weekly reports with Python. Data collection, processing, and delivery.</p>
-                <p><strong>Starting at €70</strong></p>
-                <a href="automation-service.html">Learn More →</a>
-            </div>
-        </div>
-    </section>
-
-    <section>
-        <h2>🎯 What You'll Learn</h2>
-        <div class="content-grid">
-            <div class="content-card">
-                <h3>File Management</h3>
-                <ul style="margin-left: 20px; color: #666;">
-                    <li>Organize files automatically</li>
-                    <li>Bulk rename with patterns</li>
-                    <li>Find and remove duplicates</li>
-                    <li>Create automated backups</li>
-                </ul>
-            </div>
-
-            <div class="content-card">
-                <h3>Web Scraping</h3>
-                <ul style="margin-left: 20px; color: #666;">
-                    <li>Extract data from websites</li>
-                    <li>Monitor price changes</li>
-                    <li>Download images in bulk</li>
-                    <li>Handle pagination and JavaScript</li>
-                </ul>
-            </div>
-
-            <div class="content-card">
-                <h3>Data Processing</h3>
-                <ul style="margin-left: 20px; color: #666;">
-                    <li>Convert CSV ↔ JSON ↔ Excel</li>
-                    <li>Clean and validate data</li>
-                    <li>Generate reports automatically</li>
-                    <li>Create data visualizations</li>
-                </ul>
-            </div>
-
-            <div class="content-card">
-                <h3>Automation Patterns</h3>
-                <ul style="margin-left: 20px; color: #666;">
-                    <li>Error handling best practices</li>
-                    <li>Rate limiting and retries</li>
-                    <li>Configuration management</li>
-                    <li>Logging and monitoring</li>
-                </ul>
+        <div style="text-align: center; margin-top: 60px; padding: 40px; background: white; border-radius: 10px;">
+            <h2>Why Choose Our Products?</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-top: 30px;">
+                <div>
+                    <h3 style="color: #27ae60;">✓ Production-Ready</h3>
+                    <p>All scripts tested and working</p>
+                </div>
+                <div>
+                    <h3 style="color: #27ae60;">✓ Well-Documented</h3>
+                    <p>Clear comments and examples</p>
+                </div>
+                <div>
+                    <h3 style="color: #27ae60;">✓ 30-Day Guarantee</h3>
+                    <p>Money-back if not satisfied</p>
+                </div>
+                <div>
+                    <h3 style="color: #27ae60;">✓ Instant Access</h3>
+                    <p>Download and start immediately</p>
+                </div>
             </div>
         </div>
-    </section>
-
-    <section class="featured">
-        <h2>💡 Why Choose These Resources?</h2>
-        <p style="font-size: 1.2em; margin: 20px 0;">✓ Production-tested code used in real projects</p>
-        <p style="font-size: 1.2em; margin: 20px 0;">✓ Complete documentation with examples</p>
-        <p style="font-size: 1.2em; margin: 20px 0;">✓ Error handling and best practices</p>
-        <p style="font-size: 1.2em; margin: 20px 0;">✓ Regular updates and improvements</p>
-        <a href="https://gilmend.gumroad.com/l/ijenps" class="cta-button">Get Started Now →</a>
-    </section>
-
-    <footer>
-        <p><strong>Python Automation & Web Security Resources</strong></p>
-        <p style="margin-top: 15px;">
-            <a href="python-automation-guide.html">Automation Guide</a> | 
-            <a href="python-file-automation.html">File Scripts</a> | 
-            <a href="web-scraping-guide.html">Web Scraping</a> | 
-            <a href="automation-service.html">Services</a>
-        </p>
-        <p style="margin-top: 15px;">
-            <a href="https://gilmend.gumroad.com/l/ijenps" style="background: #667eea; color: white; padding: 10px 25px; border-radius: 5px;">Get the Toolkit - €12</a>
-        </p>
-        <p style="margin-top: 20px; color: #999;">© 2024 Python Automation. All rights reserved.</p>
-    </footer>
+    </div>
+    
+    <div class="footer">
+        <p>&copy; 2026 Python Automation Products. All rights reserved.</p>
+        <p style="margin-top: 10px; opacity: 0.7;">Save 10+ hours every week with professional automation scripts.</p>
+    </div>
 </body>
 </html>
