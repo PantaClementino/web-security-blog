@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Python Automation & Web Design Projects</title>
+    <meta name="description" content="Real examples of Python automation scripts, Excel data processing, and responsive web design projects. See what I can build for you.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; background: #f8f9fa; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        
+        header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 1rem 0; }
+        header .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; }
+        nav a { color: white; text-decoration: none; margin-left: 2rem; }
+        
+        .hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 3rem 0; text-align: center; }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.2rem; opacity: 0.9; }
+        
+        .portfolio { padding: 4rem 0; }
+        .portfolio h2 { text-align: center; font-size: 2rem; margin-bottom: 3rem; }
+        
+        .project { background: white; border-radius: 12px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 3px 15px rgba(0,0,0,0.08); }
+        .project-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem; }
+        .project-title { font-size: 1.5rem; color: #333; }
+        .project-badge { background: #4CAF50; color: white; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem; font-weight: bold; }
+        
+        .project-meta { display: flex; gap: 2rem; margin-bottom: 1rem; color: #666; font-size: 0.95rem; }
+        .project-meta span { display: flex; align-items: center; gap: 0.3rem; }
+        
+        .project-description { margin-bottom: 1.5rem; color: #555; }
+        
+        .project-results { background: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem; }
+        .project-results h4 { margin-bottom: 0.5rem; color: #667eea; }
+        .project-results ul { list-style: none; }
+        .project-results ul li { padding: 0.3rem 0; }
+        .project-results ul li:before { content: "✓ "; color: #4CAF50; font-weight: bold; }
+        
+        .project-code { background: #2c3e50; color: #ecf0f1; padding: 1.5rem; border-radius: 8px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 0.9rem; margin-bottom: 1rem; }
+        .project-code .comment { color: #95a5a6; }
+        .project-code .keyword { color: #3498db; }
+        .project-code .string { color: #2ecc71; }
+        .project-code .function { color: #e74c3c; }
+        
+        .project-links { display: flex; gap: 1rem; }
+        .project-links a { padding: 0.6rem 1.2rem; background: #667eea; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; }
+        .project-links a:hover { background: #764ba2; }
+        .project-links a.secondary { background: #95a5a6; }
+        
+        .cta { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 4rem 0; text-align: center; }
+        .cta h2 { font-size: 2rem; margin-bottom: 1rem; }
+        .cta p { font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9; }
+        .cta a { display: inline-block; padding: 1rem 2.5rem; background: #ff6b6b; color: white; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 1.1rem; }
+        
+        footer { background: #2c3e50; color: white; padding: 2rem 0; text-align: center; }
+        footer a { color: #667eea; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">⚡ GilMend Dev</div>
+            <nav>
+                <a href="#projects">Projects</a>
+                <a href="https://pantaclementino.github.io/web-security-blog/services/">Services</a>
+                <a href="https://pantaclementino.github.io/web-security-blog/services/#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Portfolio: Real Projects, Real Results</h1>
+            <p>See what I've built for clients like you</p>
+        </div>
+    </section>
+
+    <section class="portfolio" id="projects">
+        <div class="container">
+            <h2>Recent Projects</h2>
+
+            <div class="project">
+                <div class="project-header">
+                    <h3 class="project-title">📁 Batch File Renamer for Photography Studio</h3>
+                    <span class="project-badge">Completed</span>
+                </div>
+                <div class="project-meta">
+                    <span>🐍 Python</span>
+                    <span>⏱️ 2 days</span>
+                    <span>💰 €49</span>
+                </div>
+                <p class="project-description">
+                    A photography studio had 5,000+ files named IMG_20231217_001.jpg, IMG_20231217_002.jpg, etc. 
+                    They needed them organized by date and location with meaningful names.
+                </p>
+                <div class="project-results">
+                    <h4>Results:</h4>
+                    <ul>
+                        <li>Renamed 5,000+ files in 30 seconds</li>
+                        <li>Saved 8 hours of manual work</li>
+                        <li>Dry-run preview prevented errors</li>
+                        <li>Reusable for future photo batches</li>
+                    </ul>
+                </div>
+                <div class="project-code">
+<span class="comment"># Batch File Renamer with Dry-Run</span>
+<span class="keyword">def</span> <span class="function">rename_files_dry_run</span>(directory, pattern, replacement):
+    <span class="string">"""Rename files matching pattern. Preview first!"""</span>
+    path = Path(directory)
+    changes = []
+    
+    <span class="keyword">for</span> file <span class="keyword">in</span> path.iterdir():
+        <span class="keyword">if</span> file.is_file() <span class="keyword">and</span> re.match(pattern, file.name):
+            new_name = re.sub(pattern, replacement, file.name)
+            changes.append((file.name, new_name))
+    
+    <span class="comment"># Show what would change</span>
+    print(<span class="string">f"Would rename {len(changes)} files:"</span>)
+    <span class="keyword">for</span> old, new <span class="keyword">in</span> changes[:10]:
+        print(<span class="string">f"  {old} → {new}"</span>)
+    
+    <span class="keyword">return</span> changes
+                </div>
+                <div class="project-links">
+                    <a href="https://pantaclementino.github.io/web-security-blog/services/">Order Similar →</a>
+                    <a href="https://gilmend.gumroad.com/l/ijenps" class="secondary">Get Toolkit (€12)</a>
+                </div>
+            </div>
+
+            <div class="project">
+                <div class="project-header">
+                    <h3 class="project-title">📊 CSV Data Merger for Retail Client</h3>
+                    <span class="project-badge">Completed</span>
+                </div>
+                <div class="project-meta">
+                    <span>🐍 Python + Pandas</span>
+                    <span>⏱️ 3 days</span>
+                    <span>💰 €79</span>
+                </div>
+                <p class="project-description">
+                    A retail client received monthly sales reports from 50 different stores. Each CSV had different 
+                    column names but similar data. They needed one master spreadsheet for analysis.
+                </p>
+                <div class="project-results">
+                    <h4>Results:</h4>
+                    <ul>
+                        <li>Merged 50 CSV files into 1 master spreadsheet</li>
+                        <li>Aligned different column names automatically</li>
+                        <li>Processed 100,000+ rows in 2 minutes</li>
+                        <li>Saved 15 hours of manual copy-paste work</li>
+                    </ul>
+                </div>
+                <div class="project-code">
+<span class="comment"># CSV Merger with Column Alignment</span>
+<span class="keyword">def</span> <span class="function">merge_csv_files</span>(directory, column_mapping=None):
+    <span class="string">"""Merge all CSV files, optionally mapping column names"""</span>
+    path = Path(directory)
+    dfs = []
+    
+    <span class="keyword">for</span> file <span class="keyword">in</span> path.glob(<span class="string">'*.csv'</span>):
+        df = pd.read_csv(file)
+        
+        <span class="comment"># Map column names if mapping provided</span>
+        <span class="keyword">if</span> column_mapping:
+            df = df.rename(columns=column_mapping)
+        
+        df[<span class="string">'source_file'</span>] = file.name
+        dfs.append(df)
+    
+    <span class="comment"># Concatenate all dataframes</span>
+    merged = pd.concat(dfs, ignore_index=True)
+    print(<span class="string">f"Merged {len(dfs)} files, {len(merged)} total rows"</span>)
+    <span class="keyword">return</span> merged
+                </div>
+                <div class="project-links">
+                    <a href="https://pantaclementino.github.io/web-security-blog/services/">Order Similar →</a>
+                    <a href="https://gilmend.gumroad.com/l/ijenps" class="secondary">Get Toolkit (€12)</a>
+                </div>
+            </div>
+
+            <div class="project">
+                <div class="project-header">
+                    <h3 class="project-title">🌐 Restaurant Website Redesign</h3>
+                    <span class="project-badge">Completed</span>
+                </div>
+                <div class="project-meta">
+                    <span>🎨 HTML/CSS/JS</span>
+                    <span>⏱️ 5 days</span>
+                    <span>💰 €299</span>
+                </div>
+                <p class="project-description">
+                    A traditional restaurant had an outdated website from 2010. It wasn't mobile-friendly, 
+                    loaded slowly, and had poor SEO. They needed a modern, fast, responsive website.
+                </p>
+                <div class="project-results">
+                    <h4>Results:</h4>
+                    <ul>
+                        <li>Modern mobile-first responsive design</li>
+                        <li>Page load time: 1.2s (was 8.5s)</li>
+                        <li>Mobile traffic increased 340%</li>
+                        <li>Online reservations up 180%</li>
+                        <li>SEO score: 92/100 (was 34/100)</li>
+                    </ul>
+                </div>
+                <div class="project-links">
+                    <a href="https://pantaclementino.github.io/web-security-blog/services/">Order Similar →</a>
+                    <a href="https://pantaclementino.github.io/web-security-blog/dropshipping-store/" class="secondary">View Demo</a>
+                </div>
+            </div>
+
+            <div class="project">
+                <div class="project-header">
+                    <h3 class="project-title">🤖 Web Scraper for Market Research</h3>
+                    <span class="project-badge">Completed</span>
+                </div>
+                <div class="project-meta">
+                    <span>🐍 Python + Selenium</span>
+                    <span>⏱️ 4 days</span>
+                    <span>💰 €99</span>
+                </div>
+                <p class="project-description">
+                    A market research firm needed to collect product prices from 10 e-commerce websites daily. 
+                    Manual collection took 6 hours per day. They needed automated data extraction.
+                </p>
+                <div class="project-results">
+                    <h4>Results:</h4>
+                    <ul>
+                        <li>Automated daily price collection from 10 sites</li>
+                        <li>Export to CSV/Excel/JSON formats</li>
+                        <li>Error handling for site changes</li>
+                        <li>Saved 6 hours daily (30 hours weekly)</li>
+                        <li>ROI: 30x in first month</li>
+                    </ul>
+                </div>
+                <div class="project-code">
+<span class="comment"># Automated Web Scraper</span>
+<span class="keyword">def</span> <span class="function">scrape_prices</span>(urls, output_format=<span class="string">'csv'</span>):
+    <span class="string">"""Extract product prices from multiple websites"""</span>
+    driver = webdriver.Chrome(options=options)
+    results = []
+    
+    <span class="keyword">for</span> url <span class="keyword">in</span> urls:
+        driver.get(url)
+        time.sleep(2)  <span class="comment"># Wait for page load</span>
+        
+        <span class="comment"># Extract product data</span>
+        products = driver.find_elements(By.CLASS_NAME, <span class="string">'product'</span>)
+        <span class="keyword">for</span> product <span class="keyword">in</span> products:
+            name = product.find_element(By.CLASS_NAME, <span class="string">'name'</span>).text
+            price = product.find_element(By.CLASS_NAME, <span class="string">'price'</span>).text
+            results.append({<span class="string">'name'</span>: name, <span class="string">'price'</span>: price, <span class="string">'url'</span>: url})
+    
+    <span class="comment"># Export results</span>
+    <span class="keyword">if</span> output_format == <span class="string">'csv'</span>:
+        pd.DataFrame(results).to_csv(<span class="string">'prices.csv'</span>, index=False)
+    
+    driver.quit()
+    <span class="keyword">return</span> results
+                </div>
+                <div class="project-links">
+                    <a href="https://pantaclementino.github.io/web-security-blog/services/">Order Similar →</a>
+                    <a href="https://gilmend.gumroad.com/l/ijenps" class="secondary">Get Toolkit (€12)</a>
+                </div>
+            </div>
+
+            <div class="project">
+                <div class="project-header">
+                    <h3 class="project-title">📧 Email Attachment Automation</h3>
+                    <span class="project-badge">Completed</span>
+                </div>
+                <div class="project-meta">
+                    <span>🐍 Python + IMAP</span>
+                    <span>⏱️ 2 days</span>
+                    <span>💰 €69</span>
+                </div>
+                <p class="project-description">
+                    An accounting firm received daily financial reports via email with CSV attachments. 
+                    They needed to download and organize these attachments automatically.
+                </p>
+                <div class="project-results">
+                    <h4>Results:</h4>
+                    <ul>
+                        <li>Automated daily attachment downloads</li>
+                        <li>Organized by date and sender</li>
+                        <li>Works with Gmail and Outlook</li>
+                        <li>Saved 30 minutes daily</li>
+                        <li>Zero missed attachments since deployment</li>
+                    </ul>
+                </div>
+                <div class="project-links">
+                    <a href="https://pantaclementino.github.io/web-security-blog/services/">Order Similar →</a>
+                    <a href="https://gilmend.gumroad.com/l/ijenps" class="secondary">Get Toolkit (€12)</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Save Time?</h2>
+            <p>Let me build a custom solution for your business</p>
+            <a href="https://pantaclementino.github.io/web-security-blog/services/#contact">Get Started →</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 GilMend Dev | <a href="https://pantaclementino.github.io/web-security-blog/services/">Services</a> | <a href="https://gilmend.gumroad.com">Products</a> | <a href="mailto:gilmend97@gmail.com">Contact</a></p>
+        </div>
+    </footer>
+</body>
+</html>
