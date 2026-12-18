@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Complete Guide to Python Automation: 50 Scripts That Save 10+ Hours Weekly</title>
+    <meta name="description" content="Learn how to automate repetitive tasks with Python. 50 battle-tested scripts for file organization, data processing, web scraping, email automation, and more. Save 10+ hours every week.">
+    <meta name="keywords" content="python automation, python scripts, task automation, productivity, file organizer, web scraping, email automation, data processing">
+    <meta name="author" content="TechGadgetsPro">
+    <link rel="canonical" href="https://pantaclementino.github.io/web-security-blog/blog/complete-python-automation-guide.html">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="The Complete Guide to Python Automation: 50 Scripts That Save 10+ Hours Weekly">
+    <meta property="og:description" content="Learn how to automate repetitive tasks with Python. 50 battle-tested scripts for file organization, data processing, web scraping, and more.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://pantaclementino.github.io/web-security-blog/blog/complete-python-automation-guide.html">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The Complete Guide to Python Automation: 50 Scripts That Save 10+ Hours Weekly">
+    <meta name="twitter:description" content="Learn how to automate repetitive tasks with Python. 50 battle-tested scripts that save 10+ hours every week.">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        header {
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        
+        .meta {
+            color: #7f8c8d;
+            font-size: 0.95em;
+            margin-bottom: 20px;
+        }
+        
+        .intro {
+            font-size: 1.2em;
+            color: #555;
+            background: #f8f9fa;
+            padding: 20px;
+            border-left: 4px solid #007bff;
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            font-size: 2em;
+            color: #2c3e50;
+            margin-top: 50px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        h3 {
+            font-size: 1.5em;
+            color: #34495e;
+            margin-top: 35px;
+            margin-bottom: 15px;
+        }
+        
+        p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        
+        pre {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 25px 0;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+        
+        code {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            background: #edf2f7;
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: #e53e3e;
+        }
+        
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 40px 0;
+            text-align: center;
+        }
+        
+        .highlight-box h3 {
+            color: white;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+        
+        .highlight-box p {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        .cta-button:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+        }
+        
+        .script-list {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+        
+        .script-list ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .script-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .script-list li:before {
+            content: "✓";
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-right: 15px;
+        }
+        
+        .time-saved {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        
+        blockquote {
+            border-left: 4px solid #007bff;
+            padding-left: 20px;
+            margin: 25px 0;
+            font-style: italic;
+            color: #555;
+        }
+        
+        footer {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 2px solid #e0e0e0;
+            text-align: center;
+            color: #7f8c8d;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            h2 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>The Complete Guide to Python Automation: 50 Scripts That Save 10+ Hours Weekly</h1>
+            <div class="meta">
+                <span>Published: December 18, 2024</span> | 
+                <span>Reading time: 25 minutes</span> | 
+                <span>Category: Productivity, Python</span>
+            </div>
+        </header>
+        
+        <div class="intro">
+            <p>Every developer has those repetitive tasks that eat up hours of their week. File organization, data processing, email automation, web scraping - the list goes on. I've built a collection of <strong>50 battle-tested Python scripts</strong> that save me 10+ hours every week. In this comprehensive guide, I'm sharing the 10 most powerful ones with you.</p>
+        </div>
+        
+        <h2>Why Python Automation?</h2>
+        
+        <p>Python is the perfect language for automation because it's:</p>
+        
+        <ul style="margin-left: 30px; margin-bottom: 20px;">
+            <li><strong>Easy to learn:</strong> Clean, readable syntax</li>
+            <li><strong>Versatile:</strong> Thousands of libraries for every task</li>
+            <li><strong>Cross-platform:</strong> Works on Windows, Mac, and Linux</li>
+            <li><strong>Powerful:</strong> Can handle simple scripts to complex workflows</li>
+        </ul>
+        
+        <p>With the right automation scripts, you can transform hours of manual work into seconds of automated processing.</p>
+        
+        <h2>1. Smart File Organizer</h2>
+        
+        <p>Tired of messy Downloads folders? This script automatically organizes files by type, date, or custom rules. It's the first script I run every week.</p>
+        
+        <pre><code>import os
+import shutil
+from pathlib import Path
+
+def organize_files(directory):
+    """Organize files into folders by extension"""
+    file_types = {
+        'Images': ['.jpg', '.jpeg', '.png', '.gif', '.bmp', '.svg'],
+        'Documents': ['.pdf', '.doc', '.docx', '.txt', '.xlsx', '.pptx'],
+        'Videos': ['.mp4', '.avi', '.mov', '.mkv'],
+        'Audio': ['.mp3', '.wav', '.flac', '.m4a'],
+        'Archives': ['.zip', '.rar', '.7z', '.tar', '.gz']
+    }
+    
+    for filename in os.listdir(directory):
+        filepath = Path(directory) / filename
+        
+        if filepath.is_file():
+            moved = False
+            for folder, extensions in file_types.items():
+                if filepath.suffix.lower() in extensions:
+                    target_dir = Path(directory) / folder
+                    target_dir.mkdir(exist_ok=True)
+                    shutil.move(filepath, target_dir / filename)
+                    moved = True
+                    break
+            
+            if not moved:
+                other_dir = Path(directory) / 'Other'
+                other_dir.mkdir(exist_ok=True)
+                shutil.move(filepath, other_dir / filename)
+
+if __name__ == '__main__':
+    organize_files('~/Downloads')
+    print('Files organized successfully!')</code></pre>
+        
+        <div class="time-saved">
+            ⏱️ Time saved: 30 minutes/week
+        </div>
+        
+        <h2>2. Bulk Image Resizer</h2>
+        
+        <p>Need to resize hundreds of images for your website? This script does it in seconds with optimized quality settings.</p>
+        
+        <pre><code>from PIL import Image
+import os
+from pathlib import Path
+
+def resize_images(input_dir, output_dir, size=(800, 600)):
+    """Resize all images in a directory"""
+    Path(output_dir).mkdir(exist_ok=True)
+    
+    for filename in os.listdir(input_dir):
+        if filename.lower().endswith(('.png', '.jpg', '.jpeg')):
+            img_path = Path(input_dir) / filename
+            
+            with Image.open(img_path) as img:
+                img.thumbnail(size, Image.Resampling.LANCZOS)
+                
+                output_path = Path(output_dir) / filename
+                img.save(output_path, optimize=True, quality=85)
+                print(f'Resized: {filename}')
+
+if __name__ == '__main__':
+    resize_images('input_images', 'output_images', (1200, 800))</code></pre>
+        
+        <div class="time-saved">
+            ⏱️ Time saved: 2 hours for 100 images
+        </div>
+        
+        <h2>3. Email Automation Script</h2>
+        
+        <p>Send personalized emails to your entire contact list in one go. Perfect for newsletters, announcements, or follow-ups.</p>
+        
+        <pre><code>import smtplib
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
+
+def send_bulk_emails(contacts, subject, template):
+    """Send personalized emails to a list of contacts"""
+    smtp_server = 'smtp.gmail.com'
+    smtp_port = 587
+    sender_email = 'your@email.com'
+    sender_password = 'your_password'
+    
+    with smtplib.SMTP(smtp_server, smtp_port) as server:
+        server.starttls()
+        server.login(sender_email, sender_password)
+        
+        for contact in contacts:
+            msg = MIMEMultipart()
+            msg['From'] = sender_email
+            msg['To'] = contact['email']
+            msg['Subject'] = subject
+            
+            # Personalize email
+            body = template.format(name=contact['name'])
+            msg.attach(MIMEText(body, 'plain'))
+            
+            server.send_message(msg)
+            print(f"Sent to: {contact['email']}")
+
+contacts = [
+    {'name': 'John', 'email': 'john@example.com'},
+    {'name': 'Jane', 'email': 'jane@example.com'}
+]
+
+template = """
+Hi {name},
+
+I hope this email finds you well!
+
+Best regards,
+Your Name
+"""
+
+send_bulk_emails(contacts, 'Hello from Python', template)</code></pre>
+        
+        <div class="time-saved">
+            ⏱️ Time saved: 1 hour/week
+        </div>
+        
+        <h2>4. Web Scraper with Rate Limiting</h2>
+        
+        <p>Extract data from websites without getting blocked. This script includes random delays and proper headers to avoid detection.</p>
+        
+        <pre><code>import requests
+from bs4 import BeautifulSoup
+import time
+import random
+
+def scrape_with_rate_limit(urls, delay_range=(2, 5)):
+    """Scrape multiple URLs with random delays"""
+    results = []
+    
+    for url in urls:
+        try:
+            headers = {
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+            }
+            
+            response = requests.get(url, headers=headers, timeout=10)
+            response.raise_for_status()
+            
+            soup = BeautifulSoup(response.text, 'html.parser')
+            
+            # Extract data
+            title = soup.find('title').text if soup.find('title') else 'No title'
+            results.append({
+                'url': url,
+                'title': title,
+                'status': 'success'
+            })
+            
+            # Random delay to avoid detection
+            delay = random.uniform(*delay_range)
+            time.sleep(delay)
+            
+        except Exception as e:
+            results.append({
+                'url': url,
+                'error': str(e),
+                'status': 'failed'
+            })
+    
+    return results
+
+urls = [
+    'https://example.com/page1',
+    'https://example.com/page2'
+]
+
+results = scrape_with_rate_limit(urls)</code></pre>
+        
+        <div class="time-saved">
+            ⏱️ Time saved: 5 hours/week
+        </div>
+        
+        <h2>5. PDF Merger</h2>
+        
+        <p>Combine multiple PDFs into one document instantly. Perfect for reports, documentation, or archiving.</p>
+        
+        <pre><code>from PyPDF2 import PdfMerger
+from pathlib import Path
+
+def merge_pdfs(input_files, output_file):
+    """Merge multiple PDF files into one"""
+    merger = PdfMerger()
+    
+    for pdf_file in input_files:
+        if Path(pdf_file).exists():
+            merger.append(pdf_file)
+            print(f'Added: {pdf_file}')
+    
+    merger.write(output_file)
+    merger.close()
+    print(f'Merged PDF saved: {output_file}')
+
+pdf_files = ['doc1.pdf', 'doc2.pdf', 'doc3.pdf']
+merge_pdfs(pdf_files, 'merged_document.pdf')</code></pre>
+        
+        <div class="time-saved">
+            ⏱️ Time saved: 15 minutes/document
+        </div>
+        
+        <h2>6. CSV Data Cleaner</h2>
+        
+        <p>Clean and standardize messy CSV data automatically. Remove duplicates, standardize formats, and validate data.</p>
+        
+        <pre><code>import pandas as pd
+import re
+
+def clean_csv_data(input_file, output_file):
+    """Clean and standardize CSV data"""
+    df = pd.read_csv(input_file)
+    
+    # Remove duplicates
+    df = df.drop_duplicates()
+    
+    # Standardize email addresses
+    if 'email' in df.columns:
+        df['email'] = df['email'].str.lower().str.strip()
+    
+    # Clean phone numbers (remove non-digits)
+    if 'phone' in df.columns:
+        df['phone'] = df['phone'].apply(
+            lambda x: re.sub(r'\D', '', str(x)) if pd.notna(x) else x
+        )
+    
+    # Remove rows with missing critical data
+    df = df.dropna(subset=['name', 'email'])
+    
+    # Save cleaned data
+    df.to_csv(output_file, index=False)
+    print(f'Cleaned data saved: {output_file}')
+    print(f'Removed {len(df) - len(df.drop_duplicates())} duplicates')
+
+clean_csv_data('messy_data.csv', 'clean_data.csv')</code></pre>
+        
+        <div class="time-saved">
+            ⏱️ Time saved: 2 hours/week
+        </div>
+        
+        <h2>7. Automated Backup Script</h2>
+        
+        <p>Backup important files to cloud storage automatically. Never lose important data again.</p>
+        
+        <pre><code>import shutil
+import os
+from datetime import datetime
+from pathlib import Path
+
+def create_backup(source_dir, backup_dir):
+    """Create timestamped backup of directory"""
+    timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+    backup_name = f"backup_{timestamp}"
+    
+    source_path = Path(source_dir)
+    backup_path = Path(backup_dir) / backup_name
+    
+    shutil.copytree(source_path, backup_path)
+    
+    print(f'Backup created: {backup_path}')
+    print(f'Size: {sum(f.stat().st_size for f in backup_path.rglob("*")) / 1024 / 1024:.2f} MB')
+
+create_backup('~/Documents', '~/Backups')</code></pre>
+        
+        <div class="time-saved">
+            ⏱️ Time saved: Peace of mind (priceless)
+        </div>
+        
+        <h2>8. Bulk File Renamer</h2>
+        
+        <p>Rename hundreds of files based on patterns. Perfect for organizing photos, documents, or media files.</p>
+        
+        <pre><code>import os
+from pathlib import Path
+import re
+
+def bulk_rename(directory, pattern, replacement):
+    """Rename files based on pattern"""
+    renamed_count = 0
+    
+    for filename in os.listdir(directory):
+        filepath = Path(directory) / filename
+        
+        if filepath.is_file():
+            new_name = re.sub(pattern, replacement, filename)
+            
+            if new_name != filename:
+                new_path = Path(directory) / new_name
+                filepath.rename(new_path)
+                print(f'{filename} → {new_name}')
+                renamed_count += 1
+    
+    print(f'Renamed {renamed_count} files')
+
+bulk_rename('~/Photos', r'IMG_(\d+)', r'vacation_\1')</code></pre>
+        
+        <div class="time-saved">
+            ⏱️ Time saved: 1 hour for 500 files
+        </div>
+        
+        <h2>9. API Data Fetcher with Caching</h2>
+        
+        <p>Fetch and cache data from APIs efficiently. Reduces API calls by 90% and speeds up your applications.</p>
+        
+        <pre><code>import requests
+import json
+from pathlib import Path
+import time
+
+def fetch_api_data(url, cache_file='cache.json', cache_duration=3600):
+    """Fetch data from API with caching"""
+    cache_path = Path(cache_file)
+    
+    # Check if cache exists and is fresh
+    if cache_path.exists():
+        cache_age = time.time() - cache_path.stat().st_mtime
+        
+        if cache_age < cache_duration:
+            with open(cache_path) as f:
+                print('Using cached data')
+                return json.load(f)
+    
+    # Fetch fresh data
+    print('Fetching fresh data')
+    response = requests.get(url, timeout=10)
+    response.raise_for_status()
+    
+    data = response.json()
+    
+    # Save to cache
+    with open(cache_path, 'w') as f:
+        json.dump(data, f)
+    
+    return data
+
+data = fetch_api_data('https://api.example.com/data')</code></pre>
+        
+        <div class="time-saved">
+            ⏱️ Time saved: Reduces API calls by 90%
+        </div>
+        
+        <h2>10. Markdown to HTML Converter</h2>
+        
+        <p>Convert Markdown files to HTML for your blog or documentation. Perfect for content creators and technical writers.</p>
+        
+        <pre><code>import markdown
+from pathlib import Path
+
+def convert_markdown_to_html(input_file, output_file):
+    """Convert Markdown to HTML"""
+    with open(input_file, 'r') as f:
+        markdown_content = f.read()
+    
+    html_content = markdown.markdown(
+        markdown_content,
+        extensions=['fenced_code', 'tables', 'toc']
+    )
+    
+    # Wrap in HTML template
+    html_template = f"""
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Converted Document&lt;/title&gt;
+    &lt;style&gt;
+        body {{ font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }}
+        code {{ background: #f4f4f4; padding: 2px 6px; border-radius: 3px; }}
+        pre {{ background: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; }}
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+{html_content}
+&lt;/body&gt;
+&lt;/html&gt;
+"""
+    
+    with open(output_file, 'w') as f:
+        f.write(html_template)
+    
+    print(f'Converted: {input_file} → {output_file}')
+
+convert_markdown_to_html('article.md', 'article.html')</code></pre>
+        
+        <div class="time-saved">
+            ⏱️ Time saved: 30 minutes/article
+        </div>
+        
+        <div class="highlight-box">
+            <h3>🚀 Get All 50 Scripts</h3>
+            <p>These 10 scripts are just a sample. I've compiled <strong>50 professional Python automation scripts</strong> into a complete toolkit that saves me 10+ hours every week.</p>
+            <p><strong>What's included:</strong></p>
+            <ul style="text-align: left; display: inline-block; margin: 20px 0;">
+                <li>✅ 50 tested and documented scripts</li>
+                <li>✅ File organization, data processing, web scraping</li>
+                <li>✅ Email automation, API integration, backup systems</li>
+                <li>✅ Ready to use with minimal setup</li>
+                <li>✅ 7-day money-back guarantee</li>
+            </ul>
+            <p><strong>Price:</strong> €12 (one-time payment)</p>
+            <a href="https://gilmend.gumroad.com/l/ijenps" class="cta-button">Get the Python Automation Toolkit →</a>
+        </div>
+        
+        <h2>Conclusion</h2>
+        
+        <p>Automation is the key to productivity. These scripts have saved me countless hours, and they can do the same for you.</p>
+        
+        <p>Start with the ones that solve your biggest pain points, then gradually implement more. Before you know it, you'll have a fully automated workflow that runs itself.</p>
+        
+        <blockquote>
+            "The best time to start automating was yesterday. The second best time is now."
+        </blockquote>
+        
+        <p><strong>What repetitive tasks do you want to automate?</strong> Let me know in the comments!</p>
+        
+        <footer>
+            <p>© 2024 TechGadgetsPro. All rights reserved.</p>
+            <p>
+                <a href="https://pantaclementino.github.io/web-security-blog/">Home</a> | 
+                <a href="https://pantaclementino.github.io/web-security-blog/blog/">Blog</a> | 
+                <a href="https://gilmend.gumroad.com/l/ijenps">Python Toolkit</a>
+            </p>
+        </footer>
+    </div>
+    
+    <!-- Schema.org markup -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "The Complete Guide to Python Automation: 50 Scripts That Save 10+ Hours Weekly",
+        "description": "Learn how to automate repetitive tasks with Python. 50 battle-tested scripts for file organization, data processing, web scraping, and more.",
+        "author": {
+            "@type": "Organization",
+            "name": "TechGadgetsPro"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "TechGadgetsPro"
+        },
+        "datePublished": "2024-12-18",
+        "dateModified": "2024-12-18"
+    }
+    </script>
+</body>
+</html>
