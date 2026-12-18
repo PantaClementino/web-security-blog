@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Automation with Python - Generate, Merge, Split PDFs</title>
+    <meta name="description" content="Learn PDF automation with Python. Generate PDFs from templates, merge multiple PDFs, split PDFs, add watermarks. Complete tutorial with examples.">
+    <meta name="keywords" content="pdf automation python, generate pdf python, merge pdf, split pdf, reportlab, pypdf2, pdf watermark">
+    <meta property="og:title" content="PDF Automation with Python - Complete Guide">
+    <meta property="og:description" content="Master PDF automation. Generate, merge, split, and watermark PDFs with Python.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.8; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; }
+        h1 { font-size: 2.5em; margin: 40px 0 20px; color: #2c3e50; }
+        h2 { font-size: 2em; margin: 40px 0 15px; color: #34495e; }
+        h3 { font-size: 1.5em; margin: 30px 0 10px; color: #7f8c8d; }
+        p { margin: 15px 0; }
+        code { background: #2c3e50; color: #ecf0f1; padding: 2px 8px; border-radius: 3px; font-family: 'Courier New', monospace; }
+        pre { background: #2c3e50; color: #ecf0f1; padding: 20px; border-radius: 8px; overflow-x: auto; margin: 20px 0; }
+        .tip { background: #d1ecf1; border-left: 4px solid #17a2b8; padding: 20px; margin: 30px 0; }
+        ul, ol { margin: 20px 0; padding-left: 30px; }
+        li { margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <article>
+        <h1>PDF Automation with Python: Generate, Merge, Split PDFs</h1>
+        
+        <p>PDF manipulation is a common task in business automation. Whether you need to generate invoices, merge reports, split documents, or add watermarks, Python has powerful libraries to handle all of these tasks automatically.</p>
+
+        <h2>What You'll Learn</h2>
+        <ul>
+            <li>Generate PDFs from templates using ReportLab</li>
+            <li>Merge multiple PDFs into one</li>
+            <li>Split PDFs into separate files</li>
+            <li>Add watermarks to PDFs</li>
+            <li>Extract text and images from PDFs</li>
+        </ul>
+
+        <h2>Getting Started</h2>
+        
+        <h3>Installation</h3>
+        <pre><code>pip install reportlab PyPDF2 pikepdf pdf2image</code></pre>
+
+        <h2>Script #1: Generate PDF from Template</h2>
+        
+        <pre><code>from reportlab.lib.pagesizes import letter, A4
+from reportlab.pdfgen import canvas
+from reportlab.lib.units import inch
+from reportlab.lib import colors
+
+def create_invoice(invoice_data, output_file):
+    """Generate a professional invoice PDF."""
+    c = canvas.Canvas(output_file, pagesize=letter)
+    width, height = letter
+    
+    # Header
+    c.setFont("Helvetica-Bold", 24)
+    c.drawString(50, height - 50, "INVOICE")
+    
+    # Company info
+    c.setFont("Helvetica", 12)
+    c.drawString(50, height - 80, "Your Company Name")
+    c.drawString(50, height - 95, "123 Business Street")
+    c.drawString(50, height - 110, "City, State 12345")
+    
+    # Invoice details
+    c.drawString(400, height - 80, f"Invoice #: {invoice_data['number']}")
+    c.drawString(400, height - 95, f"Date: {invoice_data['date']}")
+    c.drawString(400, height - 110, f"Due: {invoice_data['due_date']}")
+    
+    # Client info
+    c.setFont("Helvetica-Bold", 14)
+    c.drawString(50, height - 160, "Bill To:")
+    c.setFont("Helvetica", 12)
+    c.drawString(50, height - 180, invoice_data['client_name'])
+    c.drawString(50, height - 195, invoice_data['client_address'])
+    
+    # Items table
+    y_position = height - 250
+    c.setFont("Helvetica-Bold", 12)
+    c.drawString(50, y_position, "Description")
+    c.drawString(300, y_position, "Qty")
+    c.drawString(380, y_position, "Price")
+    c.drawString(460, y_position, "Total")
+    
+    y_position -= 20
+    c.line(50, y_position + 5, 550, y_position + 5)
+    
+    c.setFont("Helvetica", 11)
+    for item in invoice_data['items']:
+        y_position -= 20
+        c.drawString(50, y_position, item['description'])
+        c.drawString(300, y_position, str(item['qty']))
+        c.drawString(380, y_position, f"${item['price']:.2f}")
+        c.drawString(460, y_position, f"${item['total']:.2f}")
+    
+    # Total
+    y_position -= 30
+    c.setFont("Helvetica-Bold", 14)
+    c.drawString(380, y_position, "TOTAL:")
+    c.drawString(460, y_position, f"${invoice_data['total']:.2f}")
+    
+    c.save()
+    print(f'Invoice created: {output_file}')
+
+# Usage
+invoice_data = {
+    'number': 'INV-001',
+    'date': '2024-01-15',
+    'due_date': '2024-02-15',
+    'client_name': 'John Doe',
+    'client_address': '456 Client Street, City',
+    'items': [
+        {'description': 'Web Design', 'qty': 1, 'price': 1000, 'total': 1000},
+        {'description': 'SEO Optimization', 'qty': 1, 'price': 500, 'total': 500},
+    ],
+    'total': 1500
+}
+
+create_invoice(invoice_data, 'invoice.pdf')</code></pre>
+
+        <h2>Script #2: Merge Multiple PDFs</h2>
+        
+        <pre><code>from PyPDF2 import PdfMerger
+
+def merge_pdfs(pdf_files, output_file):
+    """Merge multiple PDF files into one."""
+    merger = PdfMerger()
+    
+    for pdf_file in pdf_files:
+        merger.append(pdf_file)
+    
+    merger.write(output_file)
+    merger.close()
+    print(f'Merged {len(pdf_files)} PDFs into {output_file}')
+
+# Usage
+pdf_files = ['report1.pdf', 'report2.pdf', 'report3.pdf']
+merge_pdfs(pdf_files, 'combined_report.pdf')</code></pre>
+
+        <h2>Script #3: Split PDF</h2>
+        
+        <pre><code>from PyPDF2 import PdfReader, PdfWriter
+
+def split_pdf(input_file, output_dir):
+    """Split a PDF into individual pages."""
+    reader = PdfReader(input_file)
+    
+    for i, page in enumerate(reader.pages):
+        writer = PdfWriter()
+        writer.add_page(page)
+        
+        output_file = f'{output_dir}/page_{i+1}.pdf'
+        with open(output_file, 'wb') as f:
+            writer.write(f)
+        print(f'Created: {output_file}')
+
+# Usage
+split_pdf('large_document.pdf', 'split_pages')</code></pre>
+
+        <h2>Script #4: Add Watermark</h2>
+        
+        <pre><code>from PyPDF2 import PdfReader, PdfWriter
+from reportlab.pdfgen import canvas
+from reportlab.lib.pagesizes import letter
+
+def create_watermark(watermark_text, output_file):
+    """Create a watermark PDF."""
+    c = canvas.Canvas(output_file, pagesize=letter)
+    width, height = letter
+    
+    c.setFont("Helvetica-Bold", 50)
+    c.setFillAlpha(0.3)
+    c.saveState()
+    c.translate(width/2, height/2)
+    c.rotate(45)
+    c.drawCentredString(0, 0, watermark_text)
+    c.restoreState()
+    c.save()
+
+def add_watermark_to_pdf(input_pdf, watermark_pdf, output_pdf):
+    """Add watermark to all pages of a PDF."""
+    reader = PdfReader(input_pdf)
+    watermark_reader = PdfReader(watermark_pdf)
+    watermark_page = watermark_reader.pages[0]
+    
+    writer = PdfWriter()
+    
+    for page in reader.pages:
+        page.merge_page(watermark_page)
+        writer.add_page(page)
+    
+    with open(output_pdf, 'wb') as f:
+        writer.write(f)
+    print(f'Watermarked PDF created: {output_pdf}')
+
+# Usage
+create_watermark('CONFIDENTIAL', 'watermark.pdf')
+add_watermark_to_pdf('document.pdf', 'watermark.pdf', 'watermarked_document.pdf')</code></pre>
+
+        <h2>Script #5: Extract Text from PDF</h2>
+        
+        <pre><code>from PyPDF2 import PdfReader
+
+def extract_text_from_pdf(pdf_file):
+    """Extract all text from a PDF."""
+    reader = PdfReader(pdf_file)
+    text = ''
+    
+    for page in reader.pages:
+        text += page.extract_text()
+    
+    return text
+
+# Usage
+text = extract_text_from_pdf('document.pdf')
+print(text[:500])  # Print first 500 characters</code></pre>
+
+        <h2>Script #6: PDF to Images</h2>
+        
+        <pre><code>from pdf2image import convert_from_path
+
+def pdf_to_images(pdf_file, output_dir, dpi=200):
+    """Convert PDF pages to images."""
+    images = convert_from_path(pdf_file, dpi=dpi)
+    
+    for i, image in enumerate(images):
+        output_file = f'{output_dir}/page_{i+1}.png'
+        image.save(output_file, 'PNG')
+        print(f'Created: {output_file}')
+
+# Usage
+pdf_to_images('document.pdf', 'pdf_images', dpi=300)</code></pre>
+
+        <div class="tip">
+            <strong>💡 Pro Tip:</strong> For PDF to image conversion, you need poppler installed:
+            <pre><code># Ubuntu/Debian
+sudo apt-get install poppler-utils
+
+# macOS
+brew install poppler</code></pre>
+        </div>
+
+        <h2>Real-World Example: Batch Invoice Generator</h2>
+        
+        <pre><code>import csv
+from reportlab.lib.pagesizes import letter
+from reportlab.pdfgen import canvas
+
+def generate_invoices_from_csv(csv_file, output_dir):
+    """Generate invoices from CSV data."""
+    with open(csv_file, 'r') as f:
+        reader = csv.DictReader(f)
+        
+        for row in reader:
+            invoice_data = {
+                'number': row['invoice_number'],
+                'date': row['date'],
+                'due_date': row['due_date'],
+                'client_name': row['client_name'],
+                'client_address': row['client_address'],
+                'items': [
+                    {
+                        'description': row['service'],
+                        'qty': int(row['quantity']),
+                        'price': float(row['price']),
+                        'total': float(row['total'])
+                    }
+                ],
+                'total': float(row['total'])
+            }
+            
+            output_file = f"{output_dir}/invoice_{row['invoice_number']}.pdf"
+            create_invoice(invoice_data, output_file)
+    
+    print(f'Generated {len(list(reader))} invoices')
+
+# Usage
+generate_invoices_from_csv('clients.csv', 'invoices')</code></pre>
+
+        <h2>Conclusion</h2>
+        
+        <p>PDF automation with Python can save you hours of manual work. Whether you need to generate invoices, merge reports, split documents, or add watermarks, these scripts provide a solid foundation for your automation projects.</p>
+    </article>
+</body>
+</html>
