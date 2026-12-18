@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Toolkit - Proteja Seus Dados com Ferramentas Profissionais</title>
+    <meta name="description" content="Kit completo de segurança cibernética com 25 scripts Python, ferramentas de auditoria, guias práticos e templates. Proteja seus dados como um profissional.">
+    <meta name="keywords" content="segurança cibernética, toolkit, scripts python, auditoria de segurança, proteção de dados">
+    
+    <meta property="og:title" content="Cybersecurity Toolkit - 25 Scripts Profissionais">
+    <meta property="og:description" content="Kit completo de segurança com 25 scripts Python, ferramentas de auditoria e guias práticos.">
+    <meta property="og:type" content="product">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+        
+        .hero {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        
+        .price-box {
+            background: white;
+            border: 3px solid #e74c3c;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            margin: 40px auto;
+            max-width: 500px;
+            box-shadow: 0 10px 40px rgba(231, 76, 60, 0.3);
+        }
+        
+        .price {
+            font-size: 4em;
+            color: #e74c3c;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 20px 50px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.3em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        .cta-button:hover {
+            background: #ff5252;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(255, 107, 107, 0.6);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+        
+        .feature {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .feature h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        
+        .scripts-list {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 10px;
+            margin: 40px 0;
+        }
+        
+        .scripts-list h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+        
+        .script-item {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+        }
+        
+        .script-number {
+            background: #e74c3c;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .testimonial {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #28a745;
+        }
+        
+        .testimonial p {
+            font-style: italic;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+            color: #7f8c8d;
+        }
+        
+        .guarantee {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2em; }
+            .price { font-size: 3em; }
+            .features { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>🛡️ Cybersecurity Toolkit</h1>
+        <p>25 Scripts Profissionais para Proteger Seus Dados e Sistemas</p>
+        <a href="https://gilmend.gumroad.com/l/ijenps" class="cta-button">Obter Toolkit Completo - €29</a>
+    </div>
+    
+    <div class="container">
+        <div class="price-box">
+            <h2>Acesso Vitalício</h2>
+            <div class="price">€29</div>
+            <p style="color: #7f8c8d; margin-bottom: 30px;">Pagamento único. Sem assinaturas.</p>
+            <a href="https://gilmend.gumroad.com/l/ijenps" class="cta-button">Comprar Agora →</a>
+            <p style="margin-top: 20px; color: #7f8c8d; font-size: 0.9em;">
+                ✓ Download instantâneo<br>
+                ✓ Garantia de 7 dias<br>
+                ✓ Atualizações gratuitas
+            </p>
+        </div>
+        
+        <h2 style="text-align: center; margin: 60px 0 40px; font-size: 2.5em; color: #2c3e50;">
+            O Que Está Incluído?
+        </h2>
+        
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🔐</div>
+                <h3>Auditoria de Senhas</h3>
+                <p>Scripts para verificar força de senhas, detectar vazamentos e gerar senhas seguras automaticamente.</p>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">🔍</div>
+                <h3>Scanner de Vulnerabilidades</h3>
+                <p>Ferramentas para identificar vulnerabilidades em sistemas, redes e aplicações web.</p>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">🛡️</div>
+                <h3>Proteção de Dados</h3>
+                <p>Scripts de criptografia, backup seguro e exclusão segura de dados sensíveis.</p>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">📊</div>
+                <h3>Monitoramento</h3>
+                <p>Ferramentas para monitorar logs, detectar intrusões e alertas de segurança em tempo real.</p>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">🌐</div>
+                <h3>Segurança de Rede</h3>
+                <p>Scripts para análise de tráfego, detecção de ataques e proteção de rede Wi-Fi.</p>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">📋</div>
+                <h3>Templates e Guias</h3>
+                <p>Políticas de segurança, checklists de auditoria e guias de implementação completos.</p>
+            </div>
+        </div>
+        
+        <div class="scripts-list">
+            <h2>25 Scripts Profissionais Incluídos</h2>
+            
+            <div class="script-item">
+                <div class="script-number">1</div>
+                <div>
+                    <strong>Password Strength Analyzer</strong>
+                    <p style="margin: 5px 0 0; color: #7f8c8d;">Analisa força de senhas e sugere melhorias</p>
+                </div>
+            </div>
+            
+            <div class="script-item">
+                <div class="script-number">2</div>
+                <div>
+                    <strong>Have I Been Pwned Checker</strong>
+                    <p style="margin: 5px 0 0; color: #7f8c8d;">Verifica se emails foram comprometidos em vazamentos</p>
+                </div>
+            </div>
+            
+            <div class="script-item">
+                <div class="script-number">3</div>
+                <div>
+                    <strong>Secure Password Generator</strong>
+                    <p style="margin: 5px 0 0; color: #7f8c8d;">Gera senhas criptograficamente seguras</p>
+                </div>
+            </div>
+            
+            <div class="script-item">
+                <div class="script-number">4</div>
+                <div>
+                    <strong>Port Scanner</strong>
+                    <p style="margin: 5px 0 0; color: #7f8c8d;">Escaneia portas abertas em servidores</p>
+                </div>
+            </div>
+            
+            <div class="script-item">
+                <div class="script-number">5</div>
+                <div>
+                    <strong>SSL Certificate Checker</strong>
+                    <p style="margin: 5px 0 0; color: #7f8c8d;">Verifica validade e configuração de certificados SSL</p>
+                </div>
+            </div>
+            
+            <div class="script-item">
+                <div class="script-number">6</div>
+                <div>
+                    <strong>File Integrity Monitor</strong>
+                    <p style="margin: 5px 0 0; color: #7f8c8d;">Monitora alterações em arquivos críticos</p>
+                </div>
+            </div>
+            
+            <div class="script-item">
+                <div class="script-number">7</div>
+                <div>
+                    <strong>Log Analyzer</strong>
+                    <p style="margin: 5px 0 0; color: #7f8c8d;">Analisa logs do sistema em busca de atividades suspeitas</p>
+                </div>
+            </div>
+            
+            <div class="script-item">
+                <div class="script-number">8</div>
+                <div>
+                    <strong>Network Traffic Monitor</strong>
+                    <p style="margin: 5px 0 0; color: #7f8c8d;">Monitora tráfego de rede em tempo real</p>
+                </div>
+            </div>
+            
+            <div class="script-item">
+                <div class="script-number">9</div>
+                <div>
+                    <strong>File Encryption Tool</strong>
+                    <p style="margin: 5px 0 0; color: #7f8c8d;">Criptografa arquivos com AES-256</p>
+                </div>
+            </div>
+            
+            <div class="script-item">
+                <div class="script-number">10</div>
+                <div>
+                    <strong>Secure File Deleter</strong>
+                    <p style="margin: 5px 0 0; color: #7f8c8d;">Exclui arquivos de forma segura e irrecoverável</p>
+                </div>
+            </div>
+            
+            <p style="text-align: center; margin-top: 30px; color: #7f8c8d; font-style: italic;">
+                ... e mais 15 scripts profissionais!
+            </p>
+        </div>
+        
+        <h2 style="text-align: center; margin: 60px 0 40px; font-size: 2.5em; color: #2c3e50;">
+            O Que Dizem Nossos Clientes
+        </h2>
+        
+        <div class="testimonial">
+            <p>"Este toolkit economizou horas de trabalho manual. Os scripts de auditoria são incrivelmente úteis para minha equipe de segurança."</p>
+            <div class="testimonial-author">— Carlos M., Analista de Segurança</div>
+        </div>
+        
+        <div class="testimonial">
+            <p>"Finalmente encontrei um conjunto completo de ferramentas de segurança. Tudo bem documentado e fácil de usar. Vale cada centavo!"</p>
+            <div class="testimonial-author">— Ana S., Administradora de Sistemas</div>
+        </div>
+        
+        <div class="testimonial">
+            <p>"Os scripts de monitoramento me ajudaram a detectar uma tentativa de intrusão antes que causasse danos. Investimento que se paga sozinho."</p>
+            <div class="testimonial-author">— Roberto L., CTO</div>
+        </div>
+        
+        <div class="guarantee">
+            <h3>🛡️ Garantia de 7 Dias</h3>
+            <p>Teste o toolkit por 7 dias. Se não ficar satisfeito, devolvemos 100% do seu dinheiro. Sem perguntas.</p>
+        </div>
+        
+        <div class="price-box">
+            <h2>Proteja Seus Dados Agora</h2>
+            <div class="price">€29</div>
+            <p style="color: #7f8c8d; margin-bottom: 30px;">Acesso vitalício. Atualizações gratuitas.</p>
+            <a href="https://gilmend.gumroad.com/l/ijenps" class="cta-button">Obter Toolkit Completo →</a>
+            <p style="margin-top: 20px; color: #7f8c8d; font-size: 0.9em;">
+                Junte-se a 200+ profissionais de segurança
+            </p>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2024 TechGadgetsPro. Todos os direitos reservados.</p>
+        <p style="margin-top: 10px;">
+            <a href="https://pantaclementino.github.io/web-security-blog/" style="color: white;">Home</a> | 
+            <a href="https://pantaclementino.github.io/web-security-blog/blog/" style="color: white;">Blog</a>
+        </p>
+    </footer>
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Cybersecurity Toolkit",
+        "description": "25 scripts Python profissionais para auditoria e proteção de segurança",
+        "brand": {
+            "@type": "Organization",
+            "name": "TechGadgetsPro"
+        },
+        "offers": {
+            "@type": "Offer",
+            "price": "29.00",
+            "priceCurrency": "EUR",
+            "availability": "https://schema.org/InStock"
+        }
+    }
+    </script>
+</body>
+</html>
