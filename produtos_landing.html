@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Automation Toolkits - 3 Pacotes Profissionais</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 60px 20px; text-align: center; }
+        header h1 { font-size: 2.5em; margin-bottom: 20px; }
+        header p { font-size: 1.3em; opacity: 0.95; }
+        .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin: 60px 0; }
+        .product { background: white; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); padding: 30px; transition: transform 0.3s; }
+        .product:hover { transform: translateY(-5px); box-shadow: 0 8px 12px rgba(0,0,0,0.15); }
+        .product h2 { color: #667eea; margin-bottom: 15px; font-size: 1.8em; }
+        .product .price { font-size: 2.5em; color: #764ba2; font-weight: bold; margin: 20px 0; }
+        .product ul { list-style: none; margin: 20px 0; }
+        .product li { padding: 8px 0; border-bottom: 1px solid #eee; }
+        .product li:before { content: "✓ "; color: #667eea; font-weight: bold; margin-right: 10px; }
+        .btn { display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px 40px; text-decoration: none; border-radius: 8px; font-weight: bold; transition: opacity 0.3s; margin-top: 20px; }
+        .btn:hover { opacity: 0.9; }
+        .features { background: #f8f9fa; padding: 60px 20px; margin: 60px 0; }
+        .features h2 { text-align: center; font-size: 2em; margin-bottom: 40px; color: #667eea; }
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .feature { text-align: center; padding: 20px; }
+        .feature h3 { color: #764ba2; margin-bottom: 15px; }
+        footer { background: #333; color: white; text-align: center; padding: 30px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🚀 Python Automation Toolkits</h1>
+        <p>3 Pacotes Profissionais com 27 Scripts Prontos para Uso</p>
+    </header>
+
+    <div class="container">
+        <div class="products">
+            <div class="product">
+                <h2>🌐 Web Automation Masterclass</h2>
+                <div class="price">€29</div>
+                <p>10 scripts profissionais para automação web com Selenium</p>
+                <ul>
+                    <li>Scraping básico e avançado</li>
+                    <li>Preenchimento automático de formulários</li>
+                    <li>Captura de screenshots</li>
+                    <li>Navegação em múltiplas páginas</li>
+                    <li>Automação de login</li>
+                    <li>Download automático de arquivos</li>
+                    <li>Extração de tabelas HTML</li>
+                    <li>Scroll infinito</li>
+                    <li>Geração de PDF</li>
+                    <li>Monitoramento de mudanças</li>
+                </ul>
+                <a href="https://gilmend.gumroad.com/l/web-automation" class="btn">Comprar Agora</a>
+            </div>
+
+            <div class="product">
+                <h2>📊 Data Science Starter Kit</h2>
+                <div class="price">€19</div>
+                <p>8 scripts essenciais para análise de dados com Python</p>
+                <ul>
+                    <li>Análise básica de CSV</li>
+                    <li>Limpeza de dados</li>
+                    <li>Visualização com matplotlib</li>
+                    <li>Análise estatística</li>
+                    <li>Análise de correlação</li>
+                    <li>Detecção de outliers</li>
+                    <li>Análise de agrupamento</li>
+                    <li>Exportação em múltiplos formatos</li>
+                </ul>
+                <a href="https://gilmend.gumroad.com/l/data-science" class="btn">Comprar Agora</a>
+            </div>
+
+            <div class="product">
+                <h2>🔍 SEO Automation Toolkit</h2>
+                <div class="price">€24</div>
+                <p>9 scripts para automatizar tarefas de SEO</p>
+                <ul>
+                    <li>Pesquisa de palavras-chave</li>
+                    <li>Extração de meta tags</li>
+                    <li>Geração de sitemap XML</li>
+                    <li>Análise de robots.txt</li>
+                    <li>Verificação de backlinks</li>
+                    <li>Análise de velocidade de página</li>
+                    <li>Análise de conteúdo SEO</li>
+                    <li>Geração de Schema.org markup</li>
+                    <li>Verificação de redirects</li>
+                </ul>
+                <a href="https://gilmend.gumroad.com/l/seo-toolkit" class="btn">Comprar Agora</a>
+            </div>
+        </div>
+
+        <div class="features">
+            <h2>Por Que Escolher Nossos Toolkits?</h2>
+            <div class="feature-grid">
+                <div class="feature">
+                    <h3>✅ Código Testado</h3>
+                    <p>Todos os scripts foram testados e documentados</p>
+                </div>
+                <div class="feature">
+                    <h3>📚 Documentação Completa</h3>
+                    <p>Cada script inclui comentários e exemplos de uso</p>
+                </div>
+                <div class="feature">
+                    <h3>🚀 Pronto para Uso</h3>
+                    <p>Basta baixar, instalar dependências e executar</p>
+                </div>
+                <div class="feature">
+                    <h3>💰 Economia de Tempo</h3>
+                    <p>Economize 10+ horas por semana com automação</p>
+                </div>
+                <div class="feature">
+                    <h3>🎓 Aprenda na Prática</h3>
+                    <p>Código real de projetos profissionais</p>
+                </div>
+                <div class="feature">
+                    <h3>🔄 Atualizações Grátis</h3>
+                    <p>Receba atualizações futuras sem custo adicional</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Python Automation Toolkits. Todos os direitos reservados.</p>
+        <p>Contato: gilmend97@gmail.com</p>
+    </footer>
+</body>
+</html>
