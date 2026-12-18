@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask Web Development - Build Production-Ready APIs in 2024</title>
+    <meta name="description" content="Master Flask web development with this complete guide. Learn to build REST APIs, handle authentication, and deploy production-ready applications.">
+    <meta name="keywords" content="flask tutorial, flask api, flask web development, python flask, rest api flask">
+    <meta property="og:title" content="Flask Web Development - Build Production-Ready APIs">
+    <meta property="og:description" content="Complete guide to building production-ready Flask APIs with authentication and deployment.">
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px; color: #333; }
+        h1 { color: #2c3e50; border-bottom: 3px solid #e74c3c; padding-bottom: 10px; }
+        h2 { color: #34495e; margin-top: 30px; }
+        h3 { color: #7f8c8d; }
+        code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; }
+        pre { background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 5px; overflow-x: auto; }
+        pre code { background: none; color: inherit; }
+        .cta { background: #e74c3c; color: white; padding: 20px; border-radius: 8px; text-align: center; margin: 30px 0; }
+        .cta a { color: white; font-weight: bold; text-decoration: none; }
+        .highlight { background: #d4edda; padding: 15px; border-left: 4px solid #28a745; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <h1>Flask Web Development - Build Production-Ready APIs in 2024</h1>
+    
+    <div class="highlight">
+        <strong>🎯 Quick Start:</strong> Get 50+ Flask automation scripts in our <a href="https://gilmend.gumroad.com/l/ijenps" target="_blank">Python Automation Toolkit</a>.
+    </div>
+
+    <h2>Introduction</h2>
+    <p>Flask is a lightweight Python web framework perfect for building APIs and web applications. In this guide, you'll learn how to build production-ready Flask applications with authentication, error handling, and deployment strategies.</p>
+
+    <h2>1. Project Structure</h2>
+    <p>A well-organized Flask project structure is crucial for maintainability:</p>
+
+    <pre><code>my_flask_app/
+├── app/
+│   ├── __init__.py
+│   ├── models/
+│   │   ├── __init__.py
+│   │   └── user.py
+│   ├── routes/
+│   │   ├── __init__.py
+│   │   ├── auth.py
+│   │   └── api.py
+│   ├── services/
+│   │   ├── __init__.py
+│   │   └── user_service.py
+│   ├── utils/
+│   │   ├── __init__.py
+│   │   └── decorators.py
+│   └── config.py
+├── tests/
+│   ├── __init__.py
+│   └── test_api.py
+├── requirements.txt
+├── run.py
+└── .env</code></pre>
+
+    <h2>2. Basic Flask Application</h2>
+    <p>Start with a simple Flask application:</p>
+
+    <pre><code># app/__init__.py
+from flask import Flask
+from flask_sqlalchemy import SQLAlchemy
+from flask_migrate import Migrate
+from flask_jwt_extended import JWTManager
+from flask_cors import CORS
+from config import Config
+
+db = SQLAlchemy()
+migrate = Migrate()
+jwt = JWTManager()
+
+def create_app(config_class=Config):
+    app = Flask(__name__)
+    app.config.from_object(config_class)
+    
+    # Initialize extensions
+    db.init_app(app)
+    migrate.init_app(app, db)
+    jwt.init_app(app)
+    CORS(app)
+    
+    # Register blueprints
+    from app.routes.auth import auth_bp
+    from app.routes.api import api_bp
+    
+    app.register_blueprint(auth_bp, url_prefix='/auth')
+    app.register_blueprint(api_bp, url_prefix='/api')
+    
+    return app</code></pre>
+
+    <h2>3. User Model with Authentication</h2>
+    <p>Implement user authentication with JWT:</p>
+
+    <pre><code># app/models/user.py
+from app import db
+from werkzeug.security import generate_password_hash, check_password_hash
+from flask_jwt_extended import create_access_token
+from datetime import timedelta
+
+class User(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(80), unique=True, nullable=False)
+    email = db.Column(db.String(120), unique=True, nullable=False)
+    password_hash = db.Column(db.String(256), nullable=False)
+    created_at = db.Column(db.DateTime, default=db.func.current_timestamp())
+    
+    def set_password(self, password):
+        self.password_hash = generate_password_hash(password)
+    
+    def check_password(self, password):
+        return check_password_hash(self.password_hash, password)
+    
+    def generate_token(self):
+        access_token = create_access_token(
+            identity=self.id,
+            expires_delta=timedelta(hours=24)
+        )
+        return access_token
+    
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'username': self.username,
+            'email': self.email,
+            'created_at': self.created_at.isoformat()
+        }</code></pre>
+
+    <h2>4. Authentication Routes</h2>
+    <p>Create authentication endpoints:</p>
+
+    <pre><code># app/routes/auth.py
+from flask import Blueprint, request, jsonify
+from app.models.user import User
+from app import db
+from flask_jwt_extended import jwt_required, get_jwt_identity
+
+auth_bp = Blueprint('auth', __name__)
+
+@auth_bp.route('/register', methods=['POST'])
+def register():
+    data = request.get_json()
+    
+    # Validate input
+    if not data or not data.get('username') or not data.get('email') or not data.get('password'):
+        return jsonify({'error': 'Missing required fields'}), 400
+    
+    # Check if user exists
+    if User.query.filter_by(email=data['email']).first():
+        return jsonify({'error': 'Email already registered'}), 409
+    
+    if User.query.filter_by(username=data['username']).first():
+        return jsonify({'error': 'Username already taken'}), 409
+    
+    # Create user
+    user = User(
+        username=data['username'],
+        email=data['email']
+    )
+    user.set_password(data['password'])
+    
+    db.session.add(user)
+    db.session.commit()
+    
+    return jsonify({
+        'message': 'User created successfully',
+        'user': user.to_dict()
+    }), 201
+
+@auth_bp.route('/login', methods=['POST'])
+def login():
+    data = request.get_json()
+    
+    if not data or not data.get('email') or not data.get('password'):
+        return jsonify({'error': 'Missing credentials'}), 400
+    
+    user = User.query.filter_by(email=data['email']).first()
+    
+    if not user or not user.check_password(data['password']):
+        return jsonify({'error': 'Invalid credentials'}), 401
+    
+    token = user.generate_token()
+    
+    return jsonify({
+        'message': 'Login successful',
+        'token': token,
+        'user': user.to_dict()
+    }), 200
+
+@auth_bp.route('/profile', methods=['GET'])
+@jwt_required()
+def profile():
+    user_id = get_jwt_identity()
+    user = User.query.get(user_id)
+    
+    if not user:
+        return jsonify({'error': 'User not found'}), 404
+    
+    return jsonify({'user': user.to_dict()}), 200</code></pre>
+
+    <h2>5. API Routes with CRUD Operations</h2>
+    <p>Implement RESTful API endpoints:</p>
+
+    <pre><code># app/routes/api.py
+from flask import Blueprint, request, jsonify
+from app import db
+from app.models.user import User
+from flask_jwt_extended import jwt_required, get_jwt_identity
+
+api_bp = Blueprint('api', __name__)
+
+@api_bp.route('/users', methods=['GET'])
+@jwt_required()
+def get_users():
+    users = User.query.all()
+    return jsonify({
+        'users': [user.to_dict() for user in users]
+    }), 200
+
+@api_bp.route('/users/<int:id>', methods=['GET'])
+@jwt_required()
+def get_user(id):
+    user = User.query.get_or_404(id)
+    return jsonify({'user': user.to_dict()}), 200
+
+@api_bp.route('/users/<int:id>', methods=['PUT'])
+@jwt_required()
+def update_user(id):
+    current_user_id = get_jwt_identity()
+    
+    if current_user_id != id:
+        return jsonify({'error': 'Unauthorized'}), 403
+    
+    user = User.query.get_or_404(id)
+    data = request.get_json()
+    
+    if 'username' in data:
+        user.username = data['username']
+    if 'email' in data:
+        user.email = data['email']
+    if 'password' in data:
+        user.set_password(data['password'])
+    
+    db.session.commit()
+    
+    return jsonify({
+        'message': 'User updated successfully',
+        'user': user.to_dict()
+    }), 200
+
+@api_bp.route('/users/<int:id>', methods=['DELETE'])
+@jwt_required()
+def delete_user(id):
+    current_user_id = get_jwt_identity()
+    
+    if current_user_id != id:
+        return jsonify({'error': 'Unauthorized'}), 403
+    
+    user = User.query.get_or_404(id)
+    db.session.delete(user)
+    db.session.commit()
+    
+    return jsonify({'message': 'User deleted successfully'}), 200</code></pre>
+
+    <h2>6. Error Handling</h2>
+    <p>Implement global error handlers:</p>
+
+    <pre><code># app/utils/error_handlers.py
+from flask import jsonify
+
+def register_error_handlers(app):
+    @app.errorhandler(400)
+    def bad_request(error):
+        return jsonify({'error': 'Bad request', 'message': str(error)}), 400
+    
+    @app.errorhandler(401)
+    def unauthorized(error):
+        return jsonify({'error': 'Unauthorized', 'message': 'Authentication required'}), 401
+    
+    @app.errorhandler(403)
+    def forbidden(error):
+        return jsonify({'error': 'Forbidden', 'message': 'Access denied'}), 403
+    
+    @app.errorhandler(404)
+    def not_found(error):
+        return jsonify({'error': 'Not found', 'message': 'Resource not found'}), 404
+    
+    @app.errorhandler(500)
+    def internal_error(error):
+        return jsonify({'error': 'Internal server error', 'message': 'An unexpected error occurred'}), 500</code></pre>
+
+    <h2>7. Configuration Management</h2>
+    <p>Use environment-based configuration:</p>
+
+    <pre><code># config.py
+import os
+from datetime import timedelta
+
+class Config:
+    SECRET_KEY = os.environ.get('SECRET_KEY') or 'dev-secret-key-change-in-production'
+    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL') or 'sqlite:///app.db'
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+    JWT_SECRET_KEY = os.environ.get('JWT_SECRET_KEY') or 'jwt-secret-key-change-in-production'
+    JWT_ACCESS_TOKEN_EXPIRES = timedelta(hours=24)
+
+class DevelopmentConfig(Config):
+    DEBUG = True
+
+class ProductionConfig(Config):
+    DEBUG = False
+    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL')
+
+class TestingConfig(Config):
+    TESTING = True
+    SQLALCHEMY_DATABASE_URI = 'sqlite:///test.db'
+
+config = {
+    'development': DevelopmentConfig,
+    'production': ProductionConfig,
+    'testing': TestingConfig,
+    'default': DevelopmentConfig
+}</code></pre>
+
+    <h2>8. Running the Application</h2>
+    <p>Create the entry point:</p>
+
+    <pre><code># run.py
+from app import create_app
+
+app = create_app()
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5000)</code></pre>
+
+    <div class="cta">
+        <h3>🚀 Get the Complete Flask Automation Toolkit</h3>
+        <p>50+ production-ready Flask scripts with authentication, CRUD operations, and deployment configurations.</p>
+        <p><a href="https://gilmend.gumroad.com/l/ijenps" target="_blank">Get Instant Access - €12</a></p>
+    </div>
+
+    <h2>Conclusion</h2>
+    <p>You now have a solid foundation for building production-ready Flask applications. The key is to follow best practices: proper project structure, authentication, error handling, and configuration management.</p>
+
+    <h2>Next Steps</h2>
+    <ul>
+        <li>Download the <a href="https://gilmend.gumroad.com/l/ijenps" target="_blank">Python Automation Toolkit</a></li>
+        <li>Check out our <a href="https://pantaclementino.github.io/web-security-blog/python-automation-guide.html">Python Automation Guide</a></li>
+        <li>Learn about <a href="https://pantaclementino.github.io/web-security-blog/data_analysis_guide.html">Data Analysis</a></li>
+    </ul>
+</body>
+</html>
