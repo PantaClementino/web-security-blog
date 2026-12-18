@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receba 10% OFF - Gadgets Inteligentes | TechGadgetsPro</title>
+    <meta name="description" content="Cadastre-se e receba 10% de desconto na sua primeira compra. Gadgets inteligentes com entrega rápida.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .discount-badge {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 40px 30px;
+        }
+        
+        .benefits {
+            margin-bottom: 30px;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .benefit-icon {
+            font-size: 2rem;
+            margin-right: 15px;
+        }
+        
+        .benefit-text h3 {
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .benefit-text p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .form-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .privacy-note {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #666;
+        }
+        
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .success-message.show {
+            display: block;
+        }
+        
+        .success-icon {
+            font-size: 4rem;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+        
+        .success-message h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .success-message p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        .discount-code {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px dashed #667eea;
+            margin: 20px 0;
+        }
+        
+        .discount-code strong {
+            display: block;
+            font-size: 1.5rem;
+            color: #667eea;
+            margin-top: 10px;
+        }
+        
+        .shop-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #ff6b6b;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .shop-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .discount-badge {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="discount-badge">10% OFF</div>
+            <h1>Ganhe 10% de Desconto!</h1>
+            <p>Cadastre-se e receba seu cupom exclusivo</p>
+        </div>
+        
+        <div class="content">
+            <div class="benefits">
+                <div class="benefit-item">
+                    <div class="benefit-icon">🎁</div>
+                    <div class="benefit-text">
+                        <h3>Cupom de 10% OFF</h3>
+                        <p>Desconto válido em toda a loja</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">🚀</div>
+                    <div class="benefit-text">
+                        <h3>Acesso Antecipado</h3>
+                        <p>Seja o primeiro a saber de novos produtos</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">💎</div>
+                    <div class="benefit-text">
+                        <h3>Ofertas Exclusivas</h3>
+                        <p>Promoções especiais apenas para assinantes</p>
+                    </div>
+                </div>
+            </div>
+            
+            <form id="emailForm" class="form-section">
+                <div class="form-group">
+                    <label for="name">Nome</label>
+                    <input type="text" id="name" name="name" placeholder="Seu nome" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+                </div>
+                
+                <button type="submit" class="submit-btn">Quero Meu Cupom de 10% OFF</button>
+                
+                <p class="privacy-note">🔒 Seus dados estão seguros. Não enviamos spam.</p>
+            </form>
+            
+            <div id="successMessage" class="success-message">
+                <div class="success-icon">✓</div>
+                <h2>Parabéns! Você está na lista!</h2>
+                <p>Enviamos seu cupom de desconto para o email cadastrado.</p>
+                
+                <div class="discount-code">
+                    <p>Use este código na sua próxima compra:</p>
+                    <strong id="discountCode">WELCOME10</strong>
+                </div>
+                
+                <a href="https://pantaclementino.github.io/web-security-blog/dropshipping-store/" class="shop-btn">
+                    Comprar Agora →
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Gerar código de desconto único
+        function generateDiscountCode() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let code = 'WELCOME10-';
+            for (let i = 0; i < 5; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return code;
+        }
+        
+        // Salar lead no localStorage (substituir por integração com serviço de email)
+        function saveLead(name, email) {
+            const leads = JSON.parse(localStorage.getItem('emailLeads') || '[]');
+            const newLead = {
+                name: name,
+                email: email,
+                discountCode: generateDiscountCode(),
+                date: new Date().toISOString()
+            };
+            leads.push(newLead);
+            localStorage.setItem('emailLeads', JSON.stringify(leads));
+            return newLead.discountCode;
+        }
+        
+        // Enviar dados para backend (quando configurado)
+        async function sendToBackend(data) {
+            // TODO: Implementar integração com serviço de email marketing
+            // Exemplos: Mailchimp, ConvertKit, SendGrid, etc.
+            console.log('Lead capturado:', data);
+        }
+        
+        // Handler do formulário
+        document.getElementById('emailForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            
+            // Validar email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Por favor, insira um email válido.');
+                return;
+            }
+            
+            // Salvar lead
+            const discountCode = saveLead(name, email);
+            
+            // Enviar para backend
+            await sendToBackend({ name, email, discountCode });
+            
+            // Mostrar mensagem de sucesso
+            document.getElementById('emailForm').style.display = 'none';
+            document.querySelector('.benefits').style.display = 'none';
+            document.getElementById('successMessage').classList.add('show');
+            document.getElementById('discountCode').textContent = discountCode;
+            
+            // Scroll para o topo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
