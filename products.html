@@ -1,179 +1,169 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Security Products & Tools - Professional Resources</title>
+    <title>Produtos de Automação e Data Science - Python Scripts Prontos</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; line-height: 1.6; color: #333; background: #f5f5f5; }
-        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
-        header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 60px 20px; text-align: center; margin-bottom: 40px; }
-        h1 { font-size: 2.5em; margin-bottom: 10px; }
-        .subtitle { font-size: 1.2em; opacity: 0.9; }
-        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 40px; }
-        .product-card { background: white; border-radius: 15px; padding: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); transition: transform 0.3s; }
-        .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
-        .product-icon { font-size: 3em; margin-bottom: 15px; }
-        .product-title { font-size: 1.5em; color: #667eea; margin-bottom: 10px; }
-        .product-description { color: #666; margin-bottom: 20px; }
-        .product-features { list-style: none; margin-bottom: 20px; }
-        .product-features li { padding: 5px 0; padding-left: 25px; position: relative; }
-        .product-features li:before { content: "✓"; position: absolute; left: 0; color: #4caf50; font-weight: bold; }
-        .price-tag { display: inline-block; background: #667eea; color: white; padding: 10px 20px; border-radius: 25px; font-size: 1.3em; font-weight: bold; margin-bottom: 15px; }
-        .buy-button { display: block; background: #4caf50; color: white; text-align: center; padding: 15px; border-radius: 10px; text-decoration: none; font-weight: bold; transition: background 0.3s; }
-        .buy-button:hover { background: #45a049; }
-        .free-badge { background: #ff9800; }
-        .bundle-card { grid-column: 1 / -1; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
-        .bundle-card .product-title { color: white; }
-        .bundle-card .product-description { color: rgba(255,255,255,0.9); }
-        .bundle-card .price-tag { background: white; color: #667eea; }
-        .bundle-card .buy-button { background: white; color: #667eea; }
-        .bundle-card .buy-button:hover { background: #f5f5f5; }
-        .footer { text-align: center; padding: 40px 20px; color: #666; }
-        .footer a { color: #667eea; text-decoration: none; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: #f8f9fa; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        .hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 60px 20px; text-align: center; }
+        .hero h1 { font-size: 2.5em; margin-bottom: 15px; }
+        .hero p { font-size: 1.2em; opacity: 0.95; }
+        
+        .products { padding: 60px 20px; }
+        .products h2 { text-align: center; font-size: 2.5em; margin-bottom: 50px; color: #2c3e50; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        
+        .product-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: transform 0.3s; }
+        .product-card:hover { transform: translateY(-5px); }
+        
+        .product-header { padding: 30px; color: white; text-align: center; }
+        .product-header h3 { font-size: 1.8em; margin-bottom: 10px; }
+        .product-header p { font-size: 1.1em; opacity: 0.95; }
+        
+        .product-body { padding: 30px; }
+        .product-body ul { list-style: none; margin-bottom: 25px; }
+        .product-body li { padding: 8px 0; padding-left: 25px; position: relative; }
+        .product-body li:before { content: "✓"; position: absolute; left: 0; color: #27ae60; font-weight: bold; }
+        
+        .product-price { text-align: center; margin-bottom: 20px; }
+        .price-old { text-decoration: line-through; color: #999; font-size: 1.2em; }
+        .price-new { font-size: 2.5em; font-weight: bold; margin: 10px 0; }
+        
+        .product-button { display: block; text-align: center; padding: 15px; text-decoration: none; color: white; border-radius: 50px; font-weight: bold; transition: opacity 0.3s; }
+        .product-button:hover { opacity: 0.9; }
+        
+        .web-automation .product-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .web-automation .price-new { color: #667eea; }
+        .web-automation .product-button { background: #667eea; }
+        
+        .excel-toolkit .product-header { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+        .excel-toolkit .price-new { color: #11998e; }
+        .excel-toolkit .product-button { background: #11998e; }
+        
+        .data-science .product-header { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .data-science .price-new { color: #f5576c; }
+        .data-science .product-button { background: #f5576c; }
+        
+        .guarantee { background: white; padding: 40px 20px; text-align: center; margin-top: 40px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .guarantee h3 { color: #27ae60; font-size: 2em; margin-bottom: 15px; }
+        .guarantee p { font-size: 1.1em; color: #666; }
+        
+        footer { background: #2c3e50; color: white; text-align: center; padding: 40px 20px; margin-top: 60px; }
     </style>
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Security Products & Tools - Professional Resources">
-    <meta property="og:description" content="Free web security guides and tutorials">
-    <meta property="og:image" content="https://pantaclementino.github.io/web-security-blog/og-image.png">
-    
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:title" content="Security Products & Tools - Professional Resources">
-    <meta property="twitter:description" content="Free web security guides and tutorials">
-    <meta property="twitter:image" content="https://pantaclementino.github.io/web-security-blog/og-image.png">
-    
-    <!-- Schema.org for Google -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Security Products & Tools - Professional Resources",
-      "description": "Free web security guides and tutorials",
-      "url": "https://pantaclementino.github.io/web-security-blog/"
-    }
-    </script>
-    <link rel="canonical" href="https://pantaclementino.github.io/web-security-blog/products.html">
 </head>
 <body>
-    <header>
-        <h1>🛡️ Security Products & Tools</h1>
-        <p class="subtitle">Professional Resources for Web Application Security</p>
-    </header>
+    <section class="hero">
+        <div class="container">
+            <h1>🚀 Produtos de Automação e Data Science</h1>
+            <p>Scripts Python prontos para economizar horas no seu trabalho</p>
+        </div>
+    </section>
 
-    <div class="container">
-        <div class="products-grid">
-            <div class="product-card">
-                <div class="product-icon">📋</div>
-                <h2 class="product-title">Ultimate Security Checklist</h2>
-                <p class="product-description">The most comprehensive security audit checklist with 200+ professional checks.</p>
-                <ul class="product-features">
-                    <li>200+ security checks</li>
-                    <li>Professional scoring system</li>
-                    <li>10 comprehensive categories</li>
-                    <li>Ready for client deliverables</li>
-                    <li>Lifetime updates</li>
-                </ul>
-                <div class="price-tag">€39.99</div>
-                <a href="https://gilmend.gumroad.com/l/xlrfit" class="buy-button">Get Instant Access</a>
+    <section class="products">
+        <div class="container">
+            <h2>Nossos Produtos</h2>
+            <div class="product-grid">
+                <!-- Web Automation Masterclass -->
+                <div class="product-card web-automation">
+                    <div class="product-header">
+                        <h3>🌐 Web Automation Masterclass</h3>
+                        <p>25 Scripts para Automatizar Tarefas Web</p>
+                    </div>
+                    <div class="product-body">
+                        <ul>
+                            <li>Login automático em sites</li>
+                            <li>Monitoramento de preços</li>
+                            <li>Extração de dados de tabelas</li>
+                            <li>Preenchimento de formulários</li>
+                            <li>Download de imagens em massa</li>
+                            <li>Verificação de links quebrados</li>
+                            <li>Extração de metadados SEO</li>
+                            <li>Monitoramento de mudanças</li>
+                            <li>Automação de redes sociais</li>
+                            <li>Ebook de 540+ páginas</li>
+                        </ul>
+                        <div class="product-price">
+                            <p class="price-old">De $149</p>
+                            <p class="price-new">$49</p>
+                            <p style="color: #666; font-size: 0.9em;">Pagamento único</p>
+                        </div>
+                        <a href="web-automation-masterclass.html" class="product-button">Ver Detalhes →</a>
+                    </div>
+                </div>
+
+                <!-- Excel Automation Toolkit -->
+                <div class="product-card excel-toolkit">
+                    <div class="product-header">
+                        <h3>📊 Excel Automation Toolkit</h3>
+                        <p>9 Scripts para Automatizar Planilhas</p>
+                    </div>
+                    <div class="product-body">
+                        <ul>
+                            <li>Merge de arquivos CSV/Excel</li>
+                            <li>Limpeza de dados automática</li>
+                            <li>Conversão CSV para Excel</li>
+                            <li>Extração de dados de PDFs</li>
+                            <li>Análise estatística</li>
+                            <li>Geração de gráficos</li>
+                            <li>Validação de emails</li>
+                            <li>Extração de URLs</li>
+                            <li>Conversão JSON para CSV</li>
+                            <li>Guia completo de instalação</li>
+                        </ul>
+                        <div class="product-price">
+                            <p class="price-old">De €49</p>
+                            <p class="price-new">€9</p>
+                            <p style="color: #666; font-size: 0.9em;">Pagamento único</p>
+                        </div>
+                        <a href="excel-automation-toolkit.html" class="product-button">Ver Detalhes →</a>
+                    </div>
+                </div>
+
+                <!-- Data Science Starter Kit -->
+                <div class="product-card data-science">
+                    <div class="product-header">
+                        <h3>📈 Data Science Starter Kit</h3>
+                        <p>15 Scripts para Análise de Dados</p>
+                    </div>
+                    <div class="product-body">
+                        <ul>
+                            <li>Análise estatística descritiva</li>
+                            <li>Correlação e regressão</li>
+                            <li>Testes de hipótese</li>
+                            <li>Visualização de dados</li>
+                            <li>Machine learning básico</li>
+                            <li>Clustering (K-means)</li>
+                            <li>PCA e redução de dimensionalidade</li>
+                            <li>Séries temporais</li>
+                            <li>Feature engineering</li>
+                            <li>5 datasets para prática</li>
+                        </ul>
+                        <div class="product-price">
+                            <p class="price-old">De €79</p>
+                            <p class="price-new">€19</p>
+                            <p style="color: #666; font-size: 0.9em;">Pagamento único</p>
+                        </div>
+                        <a href="data-science-starter-kit.html" class="product-button">Ver Detalhes →</a>
+                    </div>
+                </div>
             </div>
 
-            <div class="product-card">
-                <div class="product-icon">📊</div>
-                <h2 class="product-title">Security Report Template</h2>
-                <p class="product-description">Professional security assessment report template for consultants and auditors.</p>
-                <ul class="product-features">
-                    <li>Executive summary template</li>
-                    <li>Technical findings format</li>
-                    <li>Risk assessment matrix</li>
-                    <li>Remediation recommendations</li>
-                    <li>Supporting evidence section</li>
-                </ul>
-                <div class="price-tag">€29.99</div>
-                <a href="https://gilmend.gumroad.com/l/xlrfit" class="buy-button">Get Instant Access</a>
-            </div>
-
-            <div class="product-card">
-                <div class="product-icon">📚</div>
-                <h2 class="product-title">Web Security Quick Start</h2>
-                <p class="product-description">Beginner-friendly guide to web application security fundamentals.</p>
-                <ul class="product-features">
-                    <li>Security basics explained</li>
-                    <li>Common vulnerabilities</li>
-                    <li>Best practices guide</li>
-                    <li>Hands-on examples</li>
-                    <li>Perfect for beginners</li>
-                </ul>
-                <div class="price-tag">€9.99</div>
-                <a href="https://gilmend.gumroad.com/l/xlrfit" class="buy-button">Get Instant Access</a>
-            </div>
-
-            <div class="product-card">
-                <div class="product-icon">📖</div>
-                <h2 class="product-title">Complete Security Blog</h2>
-                <p class="product-description">3 in-depth articles covering web security testing, common mistakes, and bug bounty hunting.</p>
-                <ul class="product-features">
-                    <li>Complete testing guide</li>
-                    <li>10 critical mistakes</li>
-                    <li>Bug bounty beginner's guide</li>
-                    <li>38KB of content</li>
-                    <li>Regularly updated</li>
-                </ul>
-                <div class="price-tag free-badge">FREE</div>
-                <a href="index.html" class="buy-button">Read Now</a>
-            </div>
-
-            <div class="product-card bundle-card">
-                <div class="product-icon">💎</div>
-                <h2 class="product-title">Complete Security Bundle</h2>
-                <p class="product-description">Everything you need for professional web application security testing. Save 40% with this bundle!</p>
-                <ul class="product-features">
-                    <li>Ultimate Security Checklist (€39.99)</li>
-                    <li>Security Report Template (€29.99)</li>
-                    <li>Web Security Quick Start (€9.99)</li>
-                    <li>Exclusive bonus content</li>
-                    <li>Priority email support</li>
-                    <li>Lifetime updates for all products</li>
-                </ul>
-                <div class="price-tag">€99.99 <span style="font-size: 0.7em; opacity: 0.8;">(Save €20!)</span></div>
-                <a href="https://gilmend.gumroad.com/l/xlrfit" class="buy-button">Get Complete Bundle</a>
+            <div class="guarantee">
+                <h3>✓ Garantia de 30 Dias</h3>
+                <p>Se não ficar satisfeito, devolvemos 100% do seu dinheiro. Sem perguntas.</p>
             </div>
         </div>
+    </section>
 
-        <div style="background: white; padding: 40px; border-radius: 15px; text-align: center; margin-bottom: 40px;">
-            <h2 style="color: #667eea; margin-bottom: 20px;">💯 100% Satisfaction Guarantee</h2>
-            <p style="color: #666; font-size: 1.1em;">If you're not completely satisfied with any product, contact us within 30 days for a full refund. No questions asked.</p>
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Automação e Data Science. Todos os direitos reservados.</p>
+            <p style="margin-top: 10px; opacity: 0.7;">Contato: suporte@automation.com</p>
         </div>
-
-        <div style="background: white; padding: 40px; border-radius: 15px; text-align: center;">
-            <h2 style="color: #667eea; margin-bottom: 20px;">🎯 Who Are These Products For?</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: left;">
-                <div>
-                    <h3 style="color: #667eea; margin-bottom: 10px;">🔒 Security Professionals</h3>
-                    <p style="color: #666;">Streamline your audit process and deliver professional reports to clients.</p>
-                </div>
-                <div>
-                    <h3 style="color: #667eea; margin-bottom: 10px;">💻 Developers</h3>
-                    <p style="color: #666;">Secure your applications before deployment with comprehensive checks.</p>
-                </div>
-                <div>
-                    <h3 style="color: #667eea; margin-bottom: 10px;">🏢 Consultants</h3>
-                    <p style="color: #666;">Impress clients with thorough, professional security audits.</p>
-                </div>
-                <div>
-                    <h3 style="color: #667eea; margin-bottom: 10px;">🐛 Bug Bounty Hunters</h3>
-                    <p style="color: #666;">Systematic vulnerability discovery with comprehensive coverage.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="footer">
-        <p>Questions? Email: gilmend97@gmail.com</p>
-        <p><a href="index.html">← Back to Blog</a> | <a href="https://pantaclementino.github.io/security-tools-shop/">Security Tools Shop</a></p>
-    </div>
+    </footer>
 </body>
 </html>
