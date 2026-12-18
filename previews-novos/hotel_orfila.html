@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Orfila - Propuesta de Rediseño Web</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+        }
+        .content {
+            padding: 40px;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+        .feature {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+        .feature h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .feature ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .feature li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        .feature li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        .price-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        .price {
+            font-size: 4em;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .cta {
+            background: #28a745;
+            color: white;
+            padding: 20px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin: 20px 0;
+            transition: all 0.3s;
+        }
+        .cta:hover {
+            background: #218838;
+            transform: scale(1.05);
+        }
+        .contact {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        .contact h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Hotel Orfila</h1>
+            <p>hotel boutique 5 estrellas en Madrid</p>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h2>Propuesta de Rediseño Web Profesional</h2>
+                <p style="font-size: 1.2em; margin-bottom: 20px;">
+                    Estimados señores de Hotel Orfila,
+                </p>
+                <p style="font-size: 1.1em; margin-bottom: 20px;">
+                    He preparado esta propuesta personalizada para modernizar la presencia online de su hotel boutique 5 estrellas en Madrid.
+                </p>
+            </div>
+            
+            <div class="features">
+                <div class="feature">
+                    <h3>🎨 Diseño Moderno</h3>
+                    <ul>
+                        <li>Diseño responsive (móvil, tablet, desktop)</li>
+                        <li>Interfaz intuitiva y atractiva</li>
+                        <li>Imágenes profesionales de alta calidad</li>
+                        <li>Colores y tipografía alineados con su marca</li>
+                    </ul>
+                </div>
+                
+                <div class="feature">
+                    <h3>🚀 Rendimiento</h3>
+                    <ul>
+                        <li>Velocidad de carga optimizada</li>
+                        <li>SEO avanzado para Google</li>
+                        <li>Compatible con todos los navegadores</li>
+                        <li>Certificado SSL incluido</li>
+                    </ul>
+                </div>
+                
+                <div class="feature">
+                    <h3>📱 Funcionalidades</h3>
+                    <ul>
+                        <li>Sistema de reservas online</li>
+                        <li>Integración con redes sociales</li>
+                        <li>Galería de fotos interactiva</li>
+                        <li>Mapa e información de contacto</li>
+                    </ul>
+                </div>
+                
+                <div class="feature">
+                    <h3>💼 Especializado</h3>
+                    <ul>
+                        <li>Enfoque en alojamiento de lujo</li>
+                        <li>Destacado de su propuesta única</li>
+                        <li>Contenido optimizado para conversión</li>
+                        <li>Integración con plataformas de reservas</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="price-box">
+                <h2>Inversión</h2>
+                <div class="price">299€</div>
+                <p>Pago único • Sin mensualidades</p>
+                <p style="margin-top: 20px; font-size: 1.1em;">
+                    Incluye: Diseño completo + Desarrollo + SEO + 3 meses de soporte
+                </p>
+            </div>
+            
+            <div class="contact">
+                <h3>¿Hablamos?</h3>
+                <p style="font-size: 1.1em; margin-bottom: 20px;">
+                    Estoy disponible para una llamada gratuita de 15 minutos.
+                </p>
+                <a href="mailto:gilsonpanta@gmail.com" class="cta">Agendar Llamada Gratuita</a>
+                <div style="margin-top: 30px; font-size: 1.1em;">
+                    <p><strong>Gilson Panta</strong></p>
+                    <p>Especialista en Diseño Web</p>
+                    <p>📧 gilsonpanta@gmail.com</p>
+                    <p>📱 +34 655 72 51 79</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
