@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portefólio - Web Design Profissional | 80+ Previews</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f5f5f5; color: #333; }
+        
+        .hero {
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .hero h1 { font-size: 2.5em; margin-bottom: 15px; }
+        .hero p { font-size: 1.2em; opacity: 0.9; max-width: 600px; margin: 0 auto 20px; }
+        .hero .stats { display: flex; justify-content: center; gap: 40px; margin-top: 30px; }
+        .hero .stat { text-align: center; }
+        .hero .stat .num { font-size: 2.5em; font-weight: bold; color: #00d2ff; }
+        .hero .stat .label { font-size: 0.9em; opacity: 0.8; }
+        
+        .filters {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .filters button {
+            padding: 8px 20px;
+            margin: 5px;
+            border: 2px solid #0f3460;
+            background: white;
+            color: #0f3460;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.95em;
+            transition: all 0.3s;
+        }
+        .filters button:hover, .filters button.active {
+            background: #0f3460;
+            color: white;
+        }
+        
+        .grid {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .card-header {
+            padding: 20px;
+            color: white;
+            text-align: center;
+        }
+        .card-header h3 { font-size: 1.1em; margin-bottom: 5px; }
+        .card-header .city { font-size: 0.85em; opacity: 0.9; }
+        .card-body { padding: 15px 20px; }
+        .card-body .sector { 
+            display: inline-block; 
+            padding: 3px 10px; 
+            background: #e8f4f8; 
+            color: #0f3460; 
+            border-radius: 12px; 
+            font-size: 0.8em; 
+            margin-bottom: 10px;
+        }
+        .card-body .lang {
+            display: inline-block;
+            padding: 3px 10px;
+            background: #f0f0f0;
+            border-radius: 12px;
+            font-size: 0.8em;
+            margin-left: 5px;
+        }
+        .card-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #eee;
+            text-align: center;
+        }
+        .card-footer a {
+            display: inline-block;
+            padding: 8px 25px;
+            background: #0f3460;
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.9em;
+            transition: background 0.3s;
+        }
+        .card-footer a:hover { background: #1a5276; }
+        
+        .cta-section {
+            background: linear-gradient(135deg, #0f3460, #1a5276);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        .cta-section h2 { font-size: 2em; margin-bottom: 15px; }
+        .cta-section p { font-size: 1.1em; opacity: 0.9; max-width: 600px; margin: 0 auto 25px; }
+        .cta-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: white;
+            color: #0f3460;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: transform 0.3s;
+        }
+        .cta-btn:hover { transform: scale(1.05); }
+        
+        .prices {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .price-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .price-card.featured {
+            border: 3px solid #0f3460;
+            transform: scale(1.05);
+        }
+        .price-card h3 { color: #0f3460; margin-bottom: 10px; }
+        .price-card .price { font-size: 2.5em; font-weight: bold; color: #333; margin: 15px 0; }
+        .price-card .price span { font-size: 0.4em; color: #666; }
+        .price-card ul { list-style: none; text-align: left; margin: 20px 0; }
+        .price-card li { padding: 8px 0; border-bottom: 1px solid #f0f0f0; }
+        .price-card li:before { content: "✓ "; color: #27ae60; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <h1>🎨 Portefólio de Web Design</h1>
+        <p>80+ previews personalizados para empresas reais. Cada site é único, feito à medida do seu negócio.</p>
+        <div class="stats">
+            <div class="stat">
+                <div class="num">80+</div>
+                <div class="label">Previews Criados</div>
+            </div>
+            <div class="stat">
+                <div class="num">12</div>
+                <div class="label">Setores</div>
+            </div>
+            <div class="stat">
+                <div class="num">4</div>
+                <div class="label">Idiomas</div>
+            </div>
+        </div>
+    </section>
+    
+    <div class="filters">
+        <button class="active" onclick="filterCards('all')">Todos</button>
+        <button onclick="filterCards('restaurante')">🍽️ Restaurantes</button>
+        <button onclick="filterCards('hotel')">🏨 Hotéis</button>
+        <button onclick="filterCards('clinica')">🏥 Clínicas</button>
+        <button onclick="filterCards('loja')">🛍️ Lojas</button>
+        <button onclick="filterCards('turismo')">🌍 Turismo</button>
+        <button onclick="filterCards('educacao')">📚 Educação</button>
+        <button onclick="filterCards('fitness')">💪 Fitness</button>
+        <button onclick="filterCards('beleza')">💇 Beleza</button>
+        <button onclick="filterCards('servico')">⚖️ Serviços</button>
+    </div>
+    
+    <div class="grid" id="cardGrid">
+        <!-- Restaurantes -->
+        <div class="card" data-sector="restaurante">
+            <div class="card-header" style="background: linear-gradient(135deg, #8B4513, #D2691E);">
+                <h3>Restaurante Típico Português</h3>
+                <div class="city">📍 Lisboa, PT</div>
+            </div>
+            <div class="card-body">
+                <span class="sector">Restaurante</span>
+                <span class="lang">🇵🇹 PT</span>
+            </div>
+            <div class="card-footer">
+                <a href="preview-restaurante-t-pico-portugu-s.html" target="_blank">Ver Preview</a>
+            </div>
+        </div>
+        
+        <div class="card" data-sector="restaurante">
+            <div class="card-header" style="background: linear-gradient(135deg, #006994, #0099cc);">
+                <h3>O Pescador</h3>
+                <div class="city">📍 Nazaré, PT</div>
+            </div>
+            <div class="card-body">
+                <span class="sector">Seafood</span>
+                <span class="lang">🇵🇹 PT</span>
+            </div>
+            <div class="card-footer">
+                <a href="preview-restaurante-o-pescador.html" target="_blank">Ver Preview</a>
+            </div>
+        </div>
+        
+        <div class="card" data-sector="restaurante">
+            <div class="card-header" style="background: linear-gradient(135deg, #8B4513, #D2691E);">
+                <h3>Tasca do Zé</h3>
+                <div class="city">📍 Lisboa, PT</div>
+            </div>
+            <div class="card-body">
+                <span class="sector">Tradicional</span>
+                <span class="lang">🇵🇹 PT</span>
+            </div>
+            <div class="card-footer">
+                <a href="preview-tasca-do-z.html" target="_blank">Ver Preview</a>
+            </div>
+        </div>
+        
+        <div class="card" data-sector="restaurante">
+            <div class="card-header" style="background: linear-gradient(135deg, #FF4500, #FF6347);">
+                <h3>Pizzaria Bella Italia</h3>
+                <div class="city">📍 Coimbra, PT</div>
+            </div>
+            <div class="card-body">
+                <span class="sector">Pizza</span>
+                <span class="lang">🇵🇹 PT</span>
+            </div>
+            <div class="card-footer">
+                <a href="preview-pizzaria-bella-italia.html" target="_blank">Ver Preview</a>
+            </div>
+        </div>
+        
+        <div class="card" data-sector="restaurante">
+            <div class="card-header" style="background: linear-gradient(135deg, #DC143C, #FF4500);">
+                <h3>Taberna Andaluza</h3>
+                <div class="city">📍 Sevilla, ES</div>
+            </div>
+            <div class="card-body">
+                <span class="sector">Tapas</span>
+                <span class="lang">🇪🇸 ES</span>
+            </div>
+            <div class="card-footer">
+                <a href="preview-taberna-andaluza.html" target="_blank">Ver Preview</a>
+            </div>
+        </div>
+        
+        <div class="card" data-sector="restaurante">
+            <div class="card-header" style="background: linear-gradient(135deg, #006994, #0099cc);">
+                <h3>Marisquería El Puerto</h3>
+                <div class="city">📍 Vigo, ES</div>
+            </div>
+            <div class="card-body">
+                <span class="sector">Seafood</span>
+                <span class="lang">🇪🇸 ES</span>
+            </div>
+            <div class="card-footer">
+                <a href="preview-marisquer-a-el-puerto.html" target="_blank">Ver Preview</a>
+            </div>
+        </div>
+        
+        <!-- Hotéis -->
+        <div class="card" data-sector="hotel">
+            <div class="card-header" style="background: linear-gradient(135deg, #1a5276, #2980b9);">
+                <h3>Hotel Santa Isabel</h3>
+                <div class="city">📍 Coimbra, PT</div>
+            </div>
+            <div class="card-body">
+                <span class="sector">Hotel</span>
+                <span class="lang">🇵🇹 PT</span>
+            </div>
+            <div class="card-footer">
+                <a href="preview-hotel-santa-isabel.html" target="_blank">Ver Preview</a>
+            </div>
+        </div>
+        
+        <div class="card" data-sector="hotel">
+            <div class="card-header" style="background: linear-gradient(135deg, #1a5276, #2980b9);">
+                <h3>Pousada do Castelo</h3>
+                <div class="city">📍 Óbidos, PT</div>
+            </div>
+            <div class="card-body">
+                <span class="sector">Pousada</span>
+                <span class="lang">🇵🇹 PT</span>
+            </div>
+            <div class="card-footer">
+                <a href="preview-pousada-do-castelo.html" target="_blank">Ver Preview</a>
+            </div>
+        </div>
+        
+        <div class="card" data-sector="hotel">
+            <div class="card-header" style="background: linear-gradient(135deg, #722f37, #a0522d);">
+                <h3>Hotel Rural La Viña</h3>
+                <div class="city">📍 La Rioja, ES</div>
+            </div>
+            <div class="card-body">
+                <span class="sector">Hotel Rural</span>
+                <span class="lang">🇪🇸 ES</span>
+            </div>
+            <div class="card-footer">
+                <a href="preview-hotel-rural-la-vi-a.html" target="_blank">Ver Preview</a>
+            </div>
+        </div>
+        
+        <!-- Turismo -->
+        <div class="card" data-sector="turismo">
+            <div class="card-header" style="background: linear-gradient(135deg, #0077be, #00a8e8);">
+                <h3>Surf School Algarve</h3>
+                <div class="city">📍 Lagos, PT</div>
+            </div>
+            <div class="card-body">
+                <span class="sector">Surf</span>
+                <span class="lang">🇵🇹 PT</span>
+            </div>
+            <div class="card-footer">
+                <a href="preview-surf-school-algarve.html" target="_blank">Ver Preview</a>
+            </div>
+        </div>
+        
+        <div class="card" data-sector="turismo">
+            <div class="card-header" style="background: linear-gradient(135deg, #722f37, #a0522d);">
+                <h3>Douro Wine Tours</h3>
+                <div class="city">📍 Porto, PT</div>
+            </div>
+            <div class="card-body">
+                <span class="sector">Wine Tours</span>
+                <span class="lang">🇵🇹 PT</span>
+            </div>
+            <div class="card-footer">
+                <a href="preview-douro-wine-tours.html" target="_blank">Ver Preview</a>
+            </div>
+        </div>
+        
+        <div class="card" data-sector="turismo">
+            <div class="card-header" style="background: linear-gradient(135deg, #228B22, #32CD32);">
+                <h3>Madeira Adventure</h3>
+                <div class="city">📍 Funchal, PT</div>
+            </div>
+            <div class="card-body">
+                <span class="sector">Aventura</span>
+                <span class="lang">🇵🇹 PT</span>
+            </div>
+            <div class="card-footer">
+                <a href="preview-madeira-adventure.html" target="_blank">Ver Preview</a>
+            </div>
+        </div>
+        
+        <!-- Educação -->
+        <div class="card" data-sector="educacao">
+            <div class="card-header" style="background: linear-gradient(135deg, #4169E1, #6495ED);">
+                <h3>Academia de Línguas Global</h3>
+                <div class="city">📍 Lisboa, PT</div>
+            </div>
+            <div class="card-body">
+                <span class="sector">Idiomas</span>
+                <span class="lang">🇵🇹 PT</span>
+            </div>
+            <div class="card-footer">
+                <a href="preview-academia-de-l-nguas-global.html" target="_blank">Ver Preview</a>
+            </div>
+        </div>
+        
+        <div class="card" data-sector="educacao">
+            <div class="card-header" style="background: linear-gradient(135deg, #2F4F4F, #708090);">
+                <h3>Centro de Explicações</h3>
+                <div class="city">📍 Coimbra, PT</div>
+            </div>
+            <div class="card-body">
+                <span class="sector">Tutoria</span>
+                <span class="lang">🇵🇹 PT</span>
+            </div>
+            <div class="card-footer">
+                <a href="preview-centro-de-explica-es-matem-tica.html" target="_blank">Ver Preview</a>
+            </div>
+        </div>
+        
+        <div class="card" data-sector="educacao">
+            <div class="card-header" style="background: linear-gradient(135deg, #8B008B, #DA70D6);">
+                <h3>Escola de Música Harmonia</h3>
+                <div class="city">📍 Braga, PT</div>
+            </div>
+            <div class="card-body">
+                <span class="sector">Música</span>
+                <span class="lang">🇵🇹 PT</span>
+            </div>
+            <div class="card-footer">
+                <a href="preview-escola-de-m-sica-harmonia.html" target="_blank">Ver Preview</a>
+            </div>
+        </div>
+        
+        <!-- Fitness -->
+        <div class="card" data-sector="fitness">
+            <div class="card-header" style="background: linear-gradient(135deg, #FF4500, #FF6347);">
+                <h3>Ginásio Fitness Total</h3>
+                <div class="city">📍 Lisboa, PT</div>
+            </div>
+            <div class="card-body">
+                <span class="sector">Ginásio</span>
+                <span class="lang">🇵🇹 PT</span>
+            </div>
+            <div class="card-footer">
+                <a href="preview-gin-sio-fitness-total.html" target="_blank">Ver Preview</a>
+            </div>
+        </div>
+        
+        <div class="card" data-sector="fitness">
+            <div class="card-header" style="background: linear-gradient(135deg, #9370DB, #BA55D3);">
+                <h3>Estúdio de Yoga Zen</h3>
+                <div class="city">📍 Porto, PT</div>
+            </div>
+            <div class="card-body">
+                <span class="sector">Yoga</span>
+                <span class="lang">🇵🇹 PT</span>
+            </div>
+            <div class="card-footer">
+                <a href="preview-est-dio-de-yoga-zen.html" target="_blank">Ver Preview</a>
+            </div>
+        </div>
+        
+        <div class="card" data-sector="fitness">
+            <div class="card-header" style="background: linear-gradient(135deg, #1C1C1C, #FF4500);">
+                <h3>CrossFit Porto</h3>
+                <div class="city">📍 Porto, PT</div>
+            </div>
+            <div class="card-body">
+                <span class="sector">CrossFit</span>
+                <span class="lang">🇵🇹 PT</span>
+            </div>
+            <div class="card-footer">
+                <a href="preview-crossfit-porto.html" target="_blank">Ver Preview</a>
+            </div>
+        </div>
+        
+        <!-- Beleza -->
+        <div class="card" data-sector="beleza">
+            <div class="card-header" style="background: linear-gradient(135deg, #FF69B4, #FFB6C1);">
+                <h3>Salão de Beleza Elegância</h3>
+                <div class="city">📍 Lisboa, PT</div>
+            </div>
+            <div class="card-body">
+                <span class="sector">Beleza</span>
+                <span class="lang">🇵🇹 PT</span>
+            </div>
+            <div class="card-footer">
+                <a href="preview-sal-o-de-beleza-eleg-ncia.html" target="_blank">Ver Preview</a>
+            </div>
+        </div>
+        
+        <div class="card" data-sector="beleza">
+            <div class="card-header" style="background: linear-gradient(135deg, #2C2C2C, #8B4513);">
+                <h3>Barbearia Vintage</h3>
+                <div class="city">📍 Porto, PT</div>
+            </div>
+            <div class="card-body">
+                <span class="sector">Barbearia</span>
+                <span class="lang">🇵🇹 PT</span>
+            </div>
+            <div class="card-footer">
+                <a href="preview-barbearia-vintage.html" target="_blank">Ver Preview</a>
+            </div>
+        </div>
+        
+        <div class="card" data-sector="beleza">
+            <div class="card-header" style="background: linear-gradient(135deg, #48D1CC, #40E0D0);">
+                <h3>Spa Relax & Beauty</h3>
+                <div class="city">📍 Faro, PT</div>
+            </div>
+            <div class="card-body">
+                <span class="sector">Spa</span>
+                <span class="lang">🇵🇹 PT</span>
+            </div>
+            <div class="card-footer">
+                <a href="preview-spa-relax-beauty.html" target="_blank">Ver Preview</a>
+            </div>
+        </div>
+        
+        <!-- Clínicas -->
+        <div class="card" data-sector="clinica">
+            <div class="card-header" style="background: linear-gradient(135deg, #27ae60, #2ecc71);">
+                <h3>Clínica Veterinária Amigo Fiel</h3>
+                <div class="city">📍 Aveiro, PT</div>
+            </div>
+            <div class="card-body">
+                <span class="sector">Veterinária</span>
+                <span class="lang">🇵🇹 PT</span>
+            </div>
+            <div class="card-footer">
+                <a href="preview-cl-nica-veterin-ria-amigo-fiel.html" target="_blank">Ver Preview</a>
+            </div>
+        </div>
+        
+        <div class="card" data-sector="clinica">
+            <div class="card-header" style="background: linear-gradient(135deg, #3498db, #2980b9);">
+                <h3>Centro de Fisioterapia</h3>
+                <div class="city">📍 Lisboa, PT</div>
+            </div>
+            <div class="card-body">
+                <span class="sector">Fisioterapia</span>
+                <span class="lang">🇵🇹 PT</span>
+            </div>
+            <div class="card-footer">
+                <a href="preview-centro-de-fisioterapia-movimento.html" target="_blank">Ver Preview</a>
+            </div>
+        </div>
+        
+        <div class="card" data-sector="clinica">
+            <div class="card-header" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">
+                <h3>Clínica Dental Sonrisa</h3>
+                <div class="city">📍 Málaga, ES</div>
+            </div>
+            <div class="card-body">
+                <span class="sector">Dental</span>
+                <span class="lang">🇪🇸 ES</span>
+            </div>
+            <div class="card-footer">
+                <a href="preview-cl-nica-dental-sonrisa.html" target="_blank">Ver Preview</a>
+            </div>
+        </div>
+        
+        <!-- Lojas -->
+        <div class="card" data-sector="loja">
+            <div class="card-header" style="background: linear-gradient(135deg, #e91e63, #f06292);">
+                <h3>Florista Jardim</h3>
+                <div class="city">📍 Braga, PT</div>
+            </div>
+            <div class="card-body">
+                <span class="sector">Florista</span>
+                <span class="lang">🇵🇹 PT</span>
+            </div>
+            <div class="card-footer">
+                <a href="preview-florista-jardim.html" target="_blank">Ver Preview</a>
+            </div>
+        </div>
+        
+        <div class="card" data-sector="loja">
+            <div class="card-header" style="background: linear-gradient(135deg, #795548, #a1887f);">
+                <h3>Loja de Chá Português</h3>
+                <div class="city">📍 Porto, PT</div>
+            </div>
+            <div class="card-body">
+                <span class="sector">Chá</span>
+                <span class="lang">🇵🇹 PT</span>
+            </div>
+            <div class="card-footer">
+                <a href="preview-loja-de-ch-portugu-s.html" target="_blank">Ver Preview</a>
+            </div>
+        </div>
+        
+        <!-- Serviços -->
+        <div class="card" data-sector="servico">
+            <div class="card-header" style="background: linear-gradient(135deg, #2c3e50, #34495e);">
+                <h3>Advocacia Silva & Associados</h3>
+                <div class="city">📍 Setúbal, PT</div>
+            </div>
+            <div class="card-body">
+                <span class="sector">Advocacia</span>
+                <span class="lang">🇵🇹 PT</span>
+            </div>
+            <div class="card-footer">
+                <a href="preview-advocacia-silva-associados.html" target="_blank">Ver Preview</a>
+            </div>
+        </div>
+        
+        <div class="card" data-sector="servico">
+            <div class="card-header" style="background: linear-gradient(135deg, #16a085, #1abc9c);">
+                <h3>Contabilidade Precisa</h3>
+                <div class="city">📍 Viseu, PT</div>
+            </div>
+            <div class="card-body">
+                <span class="sector">Contabilidade</span>
+                <span class="lang">🇵🇹 PT</span>
+            </div>
+            <div class="card-footer">
+                <a href="preview-contabilidade-precisa.html" target="_blank">Ver Preview</a>
+            </div>
+        </div>
+    </div>
+    
+    <section class="cta-section">
+        <h2>Quer um site como estes para o seu negócio?</h2>
+        <p>Design profissional, responsivo e otimizado para SEO. Desde €200. Prazo: 7-14 dias. Suporte 30 dias incluído.</p>
+        <a href="mailto:gilmend97@gmail.com" class="cta-btn">Contactar Agora</a>
+    </section>
+    
+    <script>
+        function filterCards(sector) {
+            const cards = document.querySelectorAll('.card');
+            const buttons = document.querySelectorAll('.filters button');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            cards.forEach(card => {
+                if (sector === 'all' || card.dataset.sector === sector) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
