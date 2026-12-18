@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Management Automation with Python - Complete Guide 2024</title>
+    <meta name="description" content="Learn file management automation with Python. Organize files, batch rename, find duplicates, backup automatically. Save hours of manual work.">
+    <meta name="keywords" content="file management python, automate files, batch rename, find duplicates, file organizer, python file automation">
+    <meta property="og:title" content="File Management Automation with Python - Complete Guide">
+    <meta property="og:description" content="Master file management automation. Organize, rename, deduplicate, and backup files automatically.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.8; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; }
+        h1 { font-size: 2.5em; margin: 40px 0 20px; color: #2c3e50; }
+        h2 { font-size: 2em; margin: 40px 0 15px; color: #34495e; }
+        h3 { font-size: 1.5em; margin: 30px 0 10px; color: #7f8c8d; }
+        p { margin: 15px 0; }
+        code { background: #2c3e50; color: #ecf0f1; padding: 2px 8px; border-radius: 3px; font-family: 'Courier New', monospace; }
+        pre { background: #2c3e50; color: #ecf0f1; padding: 20px; border-radius: 8px; overflow-x: auto; margin: 20px 0; }
+        .tip { background: #d1ecf1; border-left: 4px solid #17a2b8; padding: 20px; margin: 30px 0; }
+        ul, ol { margin: 20px 0; padding-left: 30px; }
+        li { margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <article>
+        <h1>File Management Automation with Python: Complete Guide 2024</h1>
+        
+        <p>File management is one of the most time-consuming tasks we do daily. Organizing downloads, renaming files, finding duplicates, and creating backups can eat up hours of your week. In this guide, you'll learn how to automate all of these tasks with Python.</p>
+
+        <h2>What You'll Learn</h2>
+        <ul>
+            <li>Organize files by type, date, or name pattern</li>
+            <li>Batch rename files with custom patterns</li>
+            <li>Find and remove duplicate files</li>
+            <li>Create automated backups with compression</li>
+            <li>Monitor folders and process new files automatically</li>
+        </ul>
+
+        <h2>Script #1: File Organizer</h2>
+        
+        <h3>Organize by File Type</h3>
+        <pre><code>import os
+import shutil
+from pathlib import Path
+
+def organize_by_type(directory):
+    """Organize files into folders by extension."""
+    file_types = {
+        'Images': ['.jpg', '.jpeg', '.png', '.gif', '.bmp', '.svg'],
+        'Documents': ['.pdf', '.doc', '.docx', '.txt', '.rtf'],
+        'Videos': ['.mp4', '.avi', '.mov', '.mkv', '.wmv'],
+        'Audio': ['.mp3', '.wav', '.flac', '.aac'],
+        'Archives': ['.zip', '.rar', '.7z', '.tar', '.gz'],
+        'Code': ['.py', '.js', '.html', '.css', '.java'],
+        'Spreadsheets': ['.xlsx', '.xls', '.csv']
+    }
+    
+    for filename in os.listdir(directory):
+        filepath = Path(directory) / filename
+        if filepath.is_file():
+            ext = filepath.suffix.lower()
+            for folder, extensions in file_types.items():
+                if ext in extensions:
+                    target_folder = Path(directory) / folder
+                    target_folder.mkdir(exist_ok=True)
+                    shutil.move(filepath, target_folder / filename)
+                    print(f'Moved {filename} to {folder}/')
+                    break
+
+# Usage
+organize_by_type('/path/to/downloads')</code></pre>
+
+        <h3>Organize by Date</h3>
+        <pre><code>import os
+from pathlib import Path
+from datetime import datetime
+import shutil
+
+def organize_by_date(directory):
+    """Organize files into folders by modification date."""
+    for filename in os.listdir(directory):
+        filepath = Path(directory) / filename
+        if filepath.is_file():
+            # Get modification date
+            mod_time = os.path.getmtime(filepath)
+            mod_date = datetime.fromtimestamp(mod_time)
+            
+            # Create folder structure: Year/Month
+            year_month = mod_date.strftime('%Y/%B')
+            target_folder = Path(directory) / year_month
+            target_folder.mkdir(parents=True, exist_ok=True)
+            
+            # Move file
+            shutil.move(filepath, target_folder / filename)
+            print(f'Moved {filename} to {year_month}/')
+
+# Usage
+organize_by_date('/path/to/files')</code></pre>
+
+        <h2>Script #2: Batch Rename Files</h2>
+        
+        <pre><code>import os
+from pathlib import Path
+
+def batch_rename(directory, pattern='file_{num:03d}'):
+    """Rename all files in a directory with a pattern."""
+    files = sorted([f for f in Path(directory).iterdir() if f.is_file()])
+    
+    for i, filepath in enumerate(files, start=1):
+        ext = filepath.suffix
+        new_name = pattern.format(num=i) + ext
+        new_path = filepath.parent / new_name
+        
+        filepath.rename(new_path)
+        print(f'{filepath.name} → {new_name}')
+
+# Usage: Rename files as file_001.jpg, file_002.jpg, etc.
+batch_rename('/path/to/photos', 'vacation_{num:03d}')</code></pre>
+
+        <h3>Rename with Date Prefix</h3>
+        <pre><code>import os
+from pathlib import Path
+from datetime import datetime
+
+def rename_with_date(directory):
+    """Add date prefix to all files."""
+    today = datetime.now().strftime('%Y%m%d')
+    
+    for filepath in Path(directory).iterdir():
+        if filepath.is_file():
+            new_name = f'{today}_{filepath.name}'
+            new_path = filepath.parent / new_name
+            filepath.rename(new_path)
+            print(f'{filepath.name} → {new_name}')
+
+# Usage
+rename_with_date('/path/to/documents')</code></pre>
+
+        <h2>Script #3: Find Duplicate Files</h2>
+        
+        <pre><code>import os
+import hashlib
+from pathlib import Path
+from collections import defaultdict
+
+def get_file_hash(filepath):
+    """Calculate MD5 hash of a file."""
+    hasher = hashlib.md5()
+    with open(filepath, 'rb') as f:
+        for chunk in iter(lambda: f.read(4096), b''):
+            hasher.update(chunk)
+    return hasher.hexdigest()
+
+def find_duplicates(directory):
+    """Find duplicate files in a directory."""
+    hashes = defaultdict(list)
+    
+    for filepath in Path(directory).rglob('*'):
+        if filepath.is_file():
+            file_hash = get_file_hash(filepath)
+            hashes[file_hash].append(filepath)
+    
+    # Show duplicates
+    duplicates = {k: v for k, v in hashes.items() if len(v) > 1}
+    
+    for file_hash, files in duplicates.items():
+        print(f'\nDuplicates (hash: {file_hash}):')
+        for f in files:
+            print(f'  {f}')
+    
+    return duplicates
+
+# Usage
+duplicates = find_duplicates('/path/to/folder')</code></pre>
+
+        <h3>Remove Duplicates</h3>
+        <pre><code>def remove_duplicates(directory, keep='first'):
+    """Remove duplicate files, keeping one copy."""
+    hashes = defaultdict(list)
+    
+    for filepath in Path(directory).rglob('*'):
+        if filepath.is_file():
+            file_hash = get_file_hash(filepath)
+            hashes[file_hash].append(filepath)
+    
+    removed = 0
+    for file_hash, files in hashes.items():
+        if len(files) > 1:
+            # Keep first or last file
+            if keep == 'first':
+                to_keep = files[0]
+                to_remove = files[1:]
+            else:
+                to_keep = files[-1]
+                to_remove = files[:-1]
+            
+            for filepath in to_remove:
+                filepath.unlink()
+                print(f'Removed: {filepath}')
+                removed += 1
+    
+    print(f'\nRemoved {removed} duplicate files')
+
+# Usage
+remove_duplicates('/path/to/folder', keep='first')</code></pre>
+
+        <h2>Script #4: Automated Backup</h2>
+        
+        <pre><code>import shutil
+import os
+from pathlib import Path
+from datetime import datetime
+
+def create_backup(source_dir, backup_dir):
+    """Create a compressed backup of a directory."""
+    # Create timestamp
+    timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+    
+    # Create backup filename
+    backup_name = f'backup_{timestamp}'
+    backup_path = Path(backup_dir) / backup_name
+    
+    # Create compressed archive
+    shutil.make_archive(backup_path, 'zip', source_dir)
+    
+    print(f'Backup created: {backup_path}.zip')
+    return backup_path
+
+# Usage
+create_backup('/path/to/important/files', '/path/to/backups')</code></pre>
+
+        <h3>Backup with Retention Policy</h3>
+        <pre><code>def backup_with_retention(source_dir, backup_dir, keep_days=30):
+    """Create backup and remove old backups."""
+    # Create new backup
+    create_backup(source_dir, backup_dir)
+    
+    # Remove old backups
+    cutoff = datetime.now().timestamp() - (keep_days * 86400)
+    
+    for filepath in Path(backup_dir).glob('backup_*.zip'):
+        if filepath.stat().st_mtime < cutoff:
+            filepath.unlink()
+            print(f'Removed old backup: {filepath.name}')
+
+# Usage: Keep backups for 30 days
+backup_with_retention('/source', '/backups', keep_days=30)</code></pre>
+
+        <h2>Script #5: Folder Monitor</h2>
+        
+        <pre><code>import time
+from watchdog.observers import Observer
+from watchdog.events import FileSystemEventHandler
+
+class NewFileHandler(FileSystemEventHandler):
+    """Handle new files created in a folder."""
+    
+    def on_created(self, event):
+        if not event.is_directory:
+            print(f'New file detected: {event.src_path}')
+            # Process the file here
+            # Example: move to another folder
+            # shutil.move(event.src_path, '/path/to/processed/')
+
+def monitor_folder(folder_path):
+    """Monitor a folder for new files."""
+    event_handler = NewFileHandler()
+    observer = Observer()
+    observer.schedule(event_handler, folder_path, recursive=False)
+    observer.start()
+    
+    print(f'Monitoring {folder_path}...')
+    
+    try:
+        while True:
+            time.sleep(1)
+    except KeyboardInterrupt:
+        observer.stop()
+    
+    observer.join()
+
+# Usage
+monitor_folder('/path/to/watch')</code></pre>
+
+        <div class="tip">
+            <strong>💡 Pro Tip:</strong> Install watchdog first:
+            <pre><code>pip install watchdog</code></pre>
+        </div>
+
+        <h2>Best Practices</h2>
+        
+        <ol>
+            <li><strong>Test first:</strong> Always test scripts on a small set of files</li>
+            <li><strong>Backup before batch operations:</strong> Create a backup before renaming or deleting</li>
+            <li><strong>Use absolute paths:</strong> Avoid confusion with relative paths</li>
+            <li><strong>Handle errors:</strong> Use try-except blocks for file operations</li>
+            <li><strong>Log operations:</strong> Keep a log of what was moved/deleted</li>
+        </ol>
+
+        <h2>Conclusion</h2>
+        
+        <p>File management automation can save you hours of manual work every week. With these Python scripts, you can organize files, batch rename, find duplicates, create backups, and monitor folders automatically.</p>
+        
+        <p>Start with simple tasks and gradually automate more complex workflows. The time you save will be invaluable.</p>
+    </article>
+</body>
+</html>
