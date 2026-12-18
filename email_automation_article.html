@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Automation with Python: Complete Guide | Python Automation Products</title>
+    <meta name="description" content="Complete guide to email automation with Python. Learn to send personalized emails, track opens, and build email campaigns.">
+    <meta name="keywords" content="python, email automation, smtp, bulk email, email marketing, automation">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; line-height: 1.6; color: #333; background: #f5f5f5; }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 60px 20px; text-align: center; }
+        header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        header p { font-size: 1.2em; opacity: 0.9; }
+        .content { background: white; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-top: 30px; }
+        h2 { color: #667eea; margin: 30px 0 15px; font-size: 1.8em; }
+        h3 { color: #764ba2; margin: 25px 0 10px; font-size: 1.4em; }
+        p { margin-bottom: 15px; }
+        ul, ol { margin: 15px 0 15px 30px; }
+        li { margin-bottom: 8px; }
+        pre { background: #2d2d2d; color: #f8f8f2; padding: 20px; border-radius: 6px; overflow-x: auto; margin: 20px 0; }
+        code { font-family: 'Courier New', monospace; font-size: 0.9em; }
+        .cta-box { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 8px; text-align: center; margin: 40px 0; }
+        .cta-box h3 { color: white; margin-top: 0; }
+        .cta-button { display: inline-block; background: white; color: #667eea; padding: 15px 30px; border-radius: 6px; text-decoration: none; font-weight: bold; margin-top: 15px; transition: transform 0.2s; }
+        .cta-button:hover { transform: translateY(-2px); }
+        .nav { background: white; padding: 15px 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .nav a { color: #667eea; text-decoration: none; margin-right: 20px; font-weight: 500; }
+        .nav a:hover { color: #764ba2; }
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.8em; }
+            .content { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <a href="index.html">← Back to Home</a>
+        <a href="articles.html">All Articles</a>
+        <a href="products.html">Products</a>
+    </nav>
+
+    <header>
+        <h1>Email Automation with Python</h1>
+        <p>Complete Guide to Send 1000s of Personalized Emails</p>
+    </header>
+
+    <div class="container">
+        <div class="content">
+            <p>Email automation is one of the most powerful tools for businesses and developers. In this comprehensive guide, I'll show you how to build a complete email automation system using Python.</p>
+
+            <h2>What You'll Build</h2>
+            <ul>
+                <li>Send personalized emails to thousands of recipients</li>
+                <li>Track email opens and clicks</li>
+                <li>Build automated email sequences</li>
+                <li>Integrate with SMTP providers</li>
+                <li>Handle bounces and errors gracefully</li>
+            </ul>
+
+            <h2>Script 1: Basic Email Sender</h2>
+            <p>Start with the fundamentals - sending a simple email:</p>
+            <pre><code>import smtplib
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
+
+def send_email(subject, body, to_email, from_email, password):
+    """Send a simple email using SMTP"""
+    
+    msg = MIMEMultipart()
+    msg['From'] = from_email
+    msg['To'] = to_email
+    msg['Subject'] = subject
+    msg.attach(MIMEText(body, 'plain'))
+    
+    try:
+        server = smtplib.SMTP('smtp.gmail.com', 587)
+        server.starttls()
+        server.login(from_email, password)
+        server.send_message(msg)
+        server.quit()
+        print(f"✅ Email sent to {to_email}")
+        return True
+    except Exception as e:
+        print(f"❌ Failed to send to {to_email}: {e}")
+        return False</code></pre>
+
+            <h2>Script 2: Bulk Email Sender with Personalization</h2>
+            <p>Send personalized emails to multiple recipients:</p>
+            <pre><code>import smtplib
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
+import csv
+import time
+
+def send_bulk_emails(csv_file, from_email, password, template):
+    """Send personalized emails from CSV file"""
+    
+    with open(csv_file, 'r') as f:
+        reader = csv.DictReader(f)
+        recipients = list(reader)
+    
+    print(f"📧 Sending emails to {len(recipients)} recipients...")
+    success_count = 0
+    
+    for recipient in recipients:
+        subject = template['subject'].format(**recipient)
+        body = template['body'].format(**recipient)
+        
+        msg = MIMEMultipart()
+        msg['From'] = from_email
+        msg['To'] = recipient['email']
+        msg['Subject'] = subject
+        msg.attach(MIMEText(body, 'html'))
+        
+        try:
+            server = smtplib.SMTP('smtp.gmail.com', 587)
+            server.starttls()
+            server.login(from_email, password)
+            server.send_message(msg)
+            server.quit()
+            
+            success_count += 1
+            print(f"✅ Sent to {recipient['email']} ({success_count}/{len(recipients)})")
+            time.sleep(2)  # Rate limiting
+            
+        except Exception as e:
+            print(f"❌ Failed: {recipient['email']} - {e}")
+    
+    print(f"\n📊 Results: {success_count}/{len(recipients)} sent successfully")
+    return success_count</code></pre>
+
+            <h2>Script 3: Email Sequence Automation</h2>
+            <p>Build automated email sequences (drip campaigns):</p>
+            <pre><code>import smtplib
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
+import time
+
+class EmailSequence:
+    def __init__(self, from_email, password):
+        self.from_email = from_email
+        self.password = password
+        self.sequence = []
+    
+    def add_email(self, days_after_start, subject_template, body_template):
+        """Add email to sequence"""
+        self.sequence.append({
+            'days': days_after_start,
+            'subject': subject_template,
+            'body': body_template
+        })
+        self.sequence.sort(key=lambda x: x['days'])
+    
+    def send_sequence(self, to_email, recipient_data):
+        """Send complete email sequence to recipient"""
+        print(f"📧 Starting email sequence for {to_email}")
+        
+        for i, email in enumerate(self.sequence):
+            subject = email['subject'].format(**recipient_data)
+            body = email['body'].format(**recipient_data)
+            
+            msg = MIMEMultipart()
+            msg['From'] = self.from_email
+            msg['To'] = to_email
+            msg['Subject'] = subject
+            msg.attach(MIMEText(body, 'html'))
+            
+            try:
+                server = smtplib.SMTP('smtp.gmail.com', 587)
+                server.starttls()
+                server.login(self.from_email, self.password)
+                server.send_message(msg)
+                server.quit()
+                
+                print(f"✅ Email {i+1}/{len(self.sequence)} sent (Day {email['days']})")
+                
+                if i < len(self.sequence) - 1:
+                    wait_days = self.sequence[i+1]['days'] - email['days']
+                    print(f"⏳ Waiting {wait_days} days for next email...")
+                    time.sleep(wait_days * 86400)
+                    
+            except Exception as e:
+                print(f"❌ Failed email {i+1}: {e}")
+
+# Usage
+sequence = EmailSequence('your_email@gmail.com', 'your_app_password')
+
+sequence.add_email(
+    days_after_start=0,
+    subject_template="Welcome {first_name}! Let's get started",
+    body_template="&lt;h1&gt;Welcome {first_name}!&lt;/h1&gt;&lt;p&gt;We're excited to have you.&lt;/p&gt;"
+)
+
+sequence.add_email(
+    days_after_start=3,
+    subject_template="Quick tip for you, {first_name}",
+    body_template="&lt;h1&gt;Hey {first_name},&lt;/h1&gt;&lt;p&gt;Here's a quick tip...&lt;/p&gt;"
+)
+
+recipient = {'first_name': 'John', 'email': 'john@example.com'}
+sequence.send_sequence(recipient['email'], recipient)</code></pre>
+
+            <h2>Script 4: Email with Attachments</h2>
+            <p>Send emails with file attachments:</p>
+            <pre><code>import smtplib
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
+from email.mime.base import MIMEBase
+from email import encoders
+import os
+
+def send_email_with_attachment(subject, body, to_email, from_email, password, attachment_path):
+    """Send email with attachment"""
+    
+    msg = MIMEMultipart()
+    msg['From'] = from_email
+    msg['To'] = to_email
+    msg['Subject'] = subject
+    msg.attach(MIMEText(body, 'plain'))
+    
+    with open(attachment_path, 'rb') as attachment:
+        part = MIMEBase('application', 'octet-stream')
+        part.set_payload(attachment.read())
+        encoders.encode_base64(part)
+        part.add_header(
+            'Content-Disposition',
+            f'attachment; filename= {os.path.basename(attachment_path)}'
+        )
+        msg.attach(part)
+    
+    try:
+        server = smtplib.SMTP('smtp.gmail.com', 587)
+        server.starttls()
+        server.login(from_email, password)
+        server.send_message(msg)
+        server.quit()
+        print(f"✅ Email with attachment sent to {to_email}")
+        return True
+    except Exception as e:
+        print(f"❌ Failed: {e}")
+        return False</code></pre>
+
+            <h2>Best Practices</h2>
+            <ol>
+                <li><strong>Use App Passwords</strong> - Never use your regular password</li>
+                <li><strong>Rate Limit</strong> - Wait 1-2 seconds between emails</li>
+                <li><strong>Personalize</strong> - Use recipient's name and relevant data</li>
+                <li><strong>Test First</strong> - Send to yourself before bulk sending</li>
+                <li><strong>Respect Unsubscribes</strong> - Include unsubscribe link</li>
+                <li><strong>Monitor Bounces</strong> - Remove invalid emails</li>
+                <li><strong>Use HTML Sparingly</strong> - Plain text is more reliable</li>
+            </ol>
+
+            <h2>Advanced Tips</h2>
+            <ul>
+                <li>Use SendGrid or Mailgun for better deliverability</li>
+                <li>Implement DKIM and SPF records</li>
+                <li>Use templates for consistent branding</li>
+                <li>A/B test subject lines</li>
+                <li>Segment your audience</li>
+                <li>Track click-through rates</li>
+            </ul>
+
+            <div class="cta-box">
+                <h3>Want More Automation Scripts?</h3>
+                <p>I've created a complete toolkit with <strong>50+ production-ready Python scripts</strong> including email automation, web scraping, data processing, and system monitoring.</p>
+                <a href="https://gilmend.gumroad.com/l/ijenps" class="cta-button">Get the Complete Python Automation Toolkit - €12</a>
+                <p style="margin-top: 15px; font-size: 0.9em;">✅ 10+ email automation scripts<br>✅ 15+ web scraping tools<br>✅ System monitoring utilities<br>✅ Data processing scripts<br>✅ One-time payment, lifetime access</p>
+            </div>
+
+            <h2>Conclusion</h2>
+            <p>Email automation can save you hours of manual work and help you scale your communication. Start with the basic scripts and gradually add more advanced features.</p>
+            <p>Remember to always follow email marketing laws and best practices.</p>
+            <p><strong>Happy automating! 🚀</strong></p>
+        </div>
+    </div>
+</body>
+</html>
