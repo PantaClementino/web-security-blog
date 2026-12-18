@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO Automation Toolkit - 12 Scripts Python para Auditoria SEO</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        .hero { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; padding: 80px 20px; text-align: center; }
+        .hero h1 { font-size: 3em; margin-bottom: 20px; }
+        .hero p { font-size: 1.3em; margin-bottom: 30px; opacity: 0.95; }
+        .cta-button { display: inline-block; background: #ff6b6b; color: white; padding: 18px 40px; text-decoration: none; border-radius: 50px; font-size: 1.2em; font-weight: bold; transition: transform 0.3s; }
+        .cta-button:hover { transform: translateY(-3px); }
+        
+        .features { padding: 80px 20px; background: #f8f9fa; }
+        .features h2 { text-align: center; font-size: 2.5em; margin-bottom: 50px; color: #2c3e50; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .feature-card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .feature-card h3 { color: #fa709a; margin-bottom: 15px; font-size: 1.5em; }
+        .feature-card ul { list-style: none; }
+        .feature-card li { padding: 8px 0; padding-left: 25px; position: relative; }
+        .feature-card li:before { content: "✓"; position: absolute; left: 0; color: #27ae60; font-weight: bold; }
+        
+        .scripts { padding: 80px 20px; }
+        .scripts h2 { text-align: center; font-size: 2.5em; margin-bottom: 50px; color: #2c3e50; }
+        .script-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; }
+        .script-item { background: #f8f9fa; padding: 20px; border-radius: 8px; border-left: 4px solid #fa709a; }
+        .script-item h4 { color: #fa709a; margin-bottom: 10px; }
+        
+        .pricing { padding: 80px 20px; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; text-align: center; }
+        .pricing h2 { font-size: 2.5em; margin-bottom: 30px; }
+        .price-box { background: white; color: #333; padding: 50px; border-radius: 15px; max-width: 500px; margin: 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .price-old { text-decoration: line-through; color: #999; font-size: 1.5em; }
+        .price-new { font-size: 4em; color: #fa709a; font-weight: bold; margin: 20px 0; }
+        .price-features { text-align: left; margin: 30px 0; }
+        .price-features li { padding: 10px 0; padding-left: 30px; position: relative; }
+        .price-features li:before { content: "✓"; position: absolute; left: 0; color: #27ae60; font-weight: bold; font-size: 1.3em; }
+        
+        footer { background: #2c3e50; color: white; text-align: center; padding: 40px 20px; }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="container">
+            <h1>🔍 SEO Automation Toolkit</h1>
+            <p>12 Scripts Python Prontos para Auditoria SEO Automática</p>
+            <a href="#comprar" class="cta-button">Quero Melhorar Meu SEO →</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2>O Que Você Vai Receber</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>📚 Guia Completo</h3>
+                    <ul>
+                        <li>12 scripts comentados linha por linha</li>
+                        <li>Conceitos de SEO explicados</li>
+                        <li>Exemplos com sites reais</li>
+                        <li>Boas práticas de otimização</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>💻 12 Scripts Prontos</h3>
+                    <ul>
+                        <li>Auditoria de meta tags</li>
+                        <li>Verificação de links quebrados</li>
+                        <li>Análise de velocidade</li>
+                        <li>Verificação de mobile-friendliness</li>
+                        <li>Análise de densidade de keywords</li>
+                        <li>Verificação de schema markup</li>
+                        <li>Análise de imagens (alt tags)</li>
+                        <li>Verificação de robots.txt</li>
+                        <li>Análise de sitemap XML</li>
+                        <li>Verificação de canonical tags</li>
+                        <li>Análise de headers (H1-H6)</li>
+                        <li>Geração de relatórios SEO</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>🎁 Bônus Exclusivos</h3>
+                    <ul>
+                        <li>Checklist de SEO completo</li>
+                        <li>Templates de relatórios</li>
+                        <li>Guia de otimização on-page</li>
+                        <li>Acesso vitalício a atualizações</li>
+                        <li>Suporte por email por 3 meses</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="scripts">
+        <div class="container">
+            <h2>Os 12 Scripts Incluídos</h2>
+            <div class="script-list">
+                <div class="script-item">
+                    <h4>1. Auditoria de Meta Tags</h4>
+                    <p>Verifica title, description, keywords de todas as páginas</p>
+                </div>
+                <div class="script-item">
+                    <h4>2. Verificação de Links Quebrados</h4>
+                    <p>Encontra todos os links 404 do site</p>
+                </div>
+                <div class="script-item">
+                    <h4>3. Análise de Velocidade</h4>
+                    <p>Testa velocidade de carregamento com PageSpeed</p>
+                </div>
+                <div class="script-item">
+                    <h4>4. Mobile-Friendliness</h4>
+                    <p>Verifica se site é responsivo e mobile-friendly</p>
+                </div>
+                <div class="script-item">
+                    <h4>5. Densidade de Keywords</h4>
+                    <p>Analisa densidade de palavras-chave no conteúdo</p>
+                </div>
+                <div class="script-item">
+                    <h4>6. Schema Markup</h4>
+                    <p>Verifica implementação de dados estruturados</p>
+                </div>
+                <div class="script-item">
+                    <h4>7. Análise de Imagens</h4>
+                    <p>Verifica alt tags, tamanho e otimização de imagens</p>
+                </div>
+                <div class="script-item">
+                    <h4>8. Robots.txt</h4>
+                    <p>Analisa arquivo robots.txt e regras de crawl</p>
+                </div>
+                <div class="script-item">
+                    <h4>9. Sitemap XML</h4>
+                    <p>Verifica sitemap XML e URLs indexadas</p>
+                </div>
+                <div class="script-item">
+                    <h4>10. Canonical Tags</h4>
+                    <p>Verifica implementação de tags canônicas</p>
+                </div>
+                <div class="script-item">
+                    <h4>11. Análise de Headers</h4>
+                    <p>Verifica hierarquia de H1-H6 nas páginas</p>
+                </div>
+                <div class="script-item">
+                    <h4>12. Relatórios SEO</h4>
+                    <p>Gera relatórios completos em PDF/HTML</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing" id="comprar">
+        <div class="container">
+            <h2>Oferta Especial de Lançamento</h2>
+            <div class="price-box">
+                <p class="price-old">De €69</p>
+                <p class="price-new">€15</p>
+                <p style="color: #666; margin-bottom: 20px;">Pagamento único - Acesso vitalício</p>
+                <ul class="price-features">
+                    <li>12 scripts Python prontos</li>
+                    <li>Guia completo de SEO</li>
+                    <li>Checklist de otimização</li>
+                    <li>Templates de relatórios</li>
+                    <li>Acesso vitalício a atualizações</li>
+                    <li>Suporte por email por 3 meses</li>
+                    <li>Garantia de 30 dias</li>
+                </ul>
+                <a href="https://gilmend.gumroad.com/l/seo-toolkit" class="cta-button" style="background: #fa709a;">Comprar Agora →</a>
+                <p style="margin-top: 20px; color: #999; font-size: 0.9em;">✓ Garantia de 30 dias - Satisfação ou dinheiro de volta</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 SEO Automation Toolkit. Todos os direitos reservados.</p>
+            <p style="margin-top: 10px; opacity: 0.7;">Contato: suporte@automation.com</p>
+        </div>
+    </footer>
+</body>
+</html>
