@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Previews Personalizados - Propostas de Redesign Web</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .content {
+            padding: 40px;
+        }
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .preview-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .preview-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+        .preview-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .preview-card p {
+            margin-bottom: 15px;
+            color: #666;
+        }
+        .preview-card a {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        .preview-card a:hover {
+            background: #5568d3;
+        }
+        .tag {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Previews Personalizados</h1>
+            <p>Propostas de Redesign Web Profissional</p>
+        </div>
+        
+        <div class="content">
+            <p style="font-size: 1.2em; margin-bottom: 30px;">
+                Cada preview é uma proposta visual única e personalizada para uma empresa específica.
+                Clique em qualquer preview para ver a proposta completa.
+            </p>
+            
+            <div class="preview-grid">
+                <div class="preview-card">
+                    <span class="tag">Madrid</span>
+                    <h3>Casa Pepe</h3>
+                    <p>Restaurante tradicional de cocina madrileña</p>
+                    <a href="casa_pepe.html">Ver Proposta</a>
+                </div>
+                
+                <div class="preview-card">
+                    <span class="tag">Madrid</span>
+                    <h3>Restaurante Malacatín</h3>
+                    <p>Taberna histórica especializada en cocido madrileño</p>
+                    <a href="restaurante_malacatin.html">Ver Proposta</a>
+                </div>
+                
+                <div class="preview-card">
+                    <span class="tag">Barcelona</span>
+                    <h3>Cal Pep</h3>
+                    <p>Restaurante de tapas con mariscos frescos</p>
+                    <a href="cal_pep.html">Ver Proposta</a>
+                </div>
+                
+                <div class="preview-card">
+                    <span class="tag">Barcelona</span>
+                    <h3>Els Pescadors</h3>
+                    <p>Restaurante de pescado fresco del día</p>
+                    <a href="els_pescadors.html">Ver Proposta</a>
+                </div>
+                
+                <div class="preview-card">
+                    <span class="tag">Lisboa</span>
+                    <h3>Cervejaria Trindade</h3>
+                    <p>Cervejaria histórica com cervejas artesanais</p>
+                    <a href="cervejaria_trindade.html">Ver Proposta</a>
+                </div>
+                
+                <div class="preview-card">
+                    <span class="tag">Lisboa</span>
+                    <h3>A Cevicheria</h3>
+                    <p>Restaurante peruano especializado em ceviche fresco</p>
+                    <a href="a_cevicheria.html">Ver Proposta</a>
+                </div>
+                
+                <div class="preview-card">
+                    <span class="tag">Lisboa</span>
+                    <h3>Ponto Final</h3>
+                    <p>Restaurante à beira-rio com peixe grelhado</p>
+                    <a href="ponto_final.html">Ver Proposta</a>
+                </div>
+                
+                <div class="preview-card">
+                    <span class="tag">Madrid</span>
+                    <h3>Clínica Dental Sol</h3>
+                    <p>Clínica dental especializada em odontologia geral</p>
+                    <a href="clinica_dental_sol.html">Ver Proposta</a>
+                </div>
+            </div>
+            
+            <div style="margin-top: 50px; text-align: center; padding: 30px; background: #f8f9fa; border-radius: 15px;">
+                <h2 style="color: #667eea; margin-bottom: 20px;">Interessado numa proposta personalizada?</h2>
+                <p style="font-size: 1.2em; margin-bottom: 20px;">
+                    Entre em contacto para discutir como posso ajudar o seu negócio a ter uma presença web excecional.
+                </p>
+                <p style="font-size: 1.1em;">
+                    <strong>Gilson Panta</strong><br>
+                    Especialista em Design Web<br>
+                    📧 gilsonpanta@gmail.com<br>
+                    📱 +34 655 72 51 79
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

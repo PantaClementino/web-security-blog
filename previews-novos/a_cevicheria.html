@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Cevicheria - Proposta de Redesign Web</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .feature {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+        
+        .feature h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .feature ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .feature li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .feature li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .price-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .price {
+            font-size: 4em;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        .price-note {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        
+        .cta {
+            background: #28a745;
+            color: white;
+            padding: 20px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin: 20px 0;
+            transition: all 0.3s;
+        }
+        
+        .cta:hover {
+            background: #218838;
+            transform: scale(1.05);
+        }
+        
+        .contact {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .contact h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info {
+            font-size: 1.2em;
+            line-height: 2;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .price {
+                font-size: 3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>A Cevicheria</h1>
+            <p>restaurante peruano em Lisboa</p>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h2>Proposta de Redesign Web Profissional</h2>
+                <p style="font-size: 1.2em; margin-bottom: 20px;">
+                    Prezado(a) A Cevicheria,
+                </p>
+                <p style="font-size: 1.1em; margin-bottom: 20px;">
+                    Preparei esta proposta personalizada para modernizar a presença online do seu restaurante peruano em Lisboa. 
+                    Com mais de 10 anos de experiência em design web, vou transformar o seu site numa ferramenta 
+                    poderosa de atração de clientes.
+                </p>
+            </div>
+            
+            <div class="features">
+                <div class="feature">
+                    <h3>🎨 Design Moderno</h3>
+                    <ul>
+                        <li>Design responsivo (móvel, tablet, desktop)</li>
+                        <li>Interface intuitiva e atrativa</li>
+                        <li>Imagens profissionais de alta qualidade</li>
+                        <li>Cores e tipografia alinhadas com a sua marca</li>
+                    </ul>
+                </div>
+                
+                <div class="feature">
+                    <h3>🚀 Performance</h3>
+                    <ul>
+                        <li>Velocidade de carregamento otimizada</li>
+                        <li>SEO avançado para Google</li>
+                        <li>Compatível com todos os navegadores</li>
+                        <li>Certificado SSL incluído</li>
+                    </ul>
+                </div>
+                
+                <div class="feature">
+                    <h3>📱 Funcionalidades</h3>
+                    <ul>
+                        <li>Sistema de reservas online</li>
+                        <li>Integração com redes sociais</li>
+                        <li>Galeria de fotos interativa</li>
+                        <li>Mapa e informações de contacto</li>
+                    </ul>
+                </div>
+                
+                <div class="feature">
+                    <h3>💼 Especializado</h3>
+                    <ul>
+                        <li>Foco em ceviche fresco</li>
+                        <li>Destaque da sua proposta única</li>
+                        <li>Conteúdo otimizado para conversão</li>
+                        <li>Integração com plataformas de reservas</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="price-box">
+                <h2>Investimento</h2>
+                <div class="price">299€</div>
+                <p class="price-note">Pagamento único • Sem mensalidades</p>
+                <p style="margin-top: 20px; font-size: 1.1em;">
+                    Inclui: Design completo + Desenvolvimento + SEO + 3 meses de suporte
+                </p>
+            </div>
+            
+            <div class="section">
+                <h2>Próximos Passos</h2>
+                <ol style="font-size: 1.1em; line-height: 2; padding-left: 20px;">
+                    <li>Agende uma chamada de 15 minutos para discutir o projeto</li>
+                    <li>Receba uma proposta detalhada personalizada</li>
+                    <li>Aprovação do design em 3-5 dias úteis</li>
+                    <li>Site completo e online em 2-3 semanas</li>
+                </ol>
+            </div>
+            
+            <div class="contact">
+                <h3>Vamos Conversar?</h3>
+                <p style="font-size: 1.1em; margin-bottom: 20px;">
+                    Estou disponível para uma chamada gratuita de 15 minutos para discutir como posso ajudar 
+                    o A Cevicheria a ter uma presença web excecional.
+                </p>
+                <a href="mailto:gilsonpanta@gmail.com" class="cta">Agendar Chamada Gratuita</a>
+                <div class="contact-info" style="margin-top: 30px;">
+                    <p><strong>Gilson Panta</strong></p>
+                    <p>Especialista em Design Web</p>
+                    <p>📧 gilsonpanta@gmail.com</p>
+                    <p>📱 +34 655 72 51 79</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
