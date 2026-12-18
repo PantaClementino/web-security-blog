@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Automation Kit - 10 Scripts Python para Redes Sociais</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        .hero { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333; padding: 80px 20px; text-align: center; }
+        .hero h1 { font-size: 3em; margin-bottom: 20px; color: #2c3e50; }
+        .hero p { font-size: 1.3em; margin-bottom: 30px; opacity: 0.9; }
+        .cta-button { display: inline-block; background: #ff6b6b; color: white; padding: 18px 40px; text-decoration: none; border-radius: 50px; font-size: 1.2em; font-weight: bold; transition: transform 0.3s; }
+        .cta-button:hover { transform: translateY(-3px); }
+        
+        .features { padding: 80px 20px; background: #f8f9fa; }
+        .features h2 { text-align: center; font-size: 2.5em; margin-bottom: 50px; color: #2c3e50; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .feature-card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .feature-card h3 { color: #667eea; margin-bottom: 15px; font-size: 1.5em; }
+        .feature-card ul { list-style: none; }
+        .feature-card li { padding: 8px 0; padding-left: 25px; position: relative; }
+        .feature-card li:before { content: "✓"; position: absolute; left: 0; color: #27ae60; font-weight: bold; }
+        
+        .scripts { padding: 80px 20px; }
+        .scripts h2 { text-align: center; font-size: 2.5em; margin-bottom: 50px; color: #2c3e50; }
+        .script-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; }
+        .script-item { background: #f8f9fa; padding: 20px; border-radius: 8px; border-left: 4px solid #667eea; }
+        .script-item h4 { color: #667eea; margin-bottom: 10px; }
+        
+        .pricing { padding: 80px 20px; background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); text-align: center; }
+        .pricing h2 { font-size: 2.5em; margin-bottom: 30px; color: #2c3e50; }
+        .price-box { background: white; color: #333; padding: 50px; border-radius: 15px; max-width: 500px; margin: 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .price-old { text-decoration: line-through; color: #999; font-size: 1.5em; }
+        .price-new { font-size: 4em; color: #667eea; font-weight: bold; margin: 20px 0; }
+        .price-features { text-align: left; margin: 30px 0; }
+        .price-features li { padding: 10px 0; padding-left: 30px; position: relative; }
+        .price-features li:before { content: "✓"; position: absolute; left: 0; color: #27ae60; font-weight: bold; font-size: 1.3em; }
+        
+        footer { background: #2c3e50; color: white; text-align: center; padding: 40px 20px; }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="container">
+            <h1>📱 Social Media Automation Kit</h1>
+            <p>10 Scripts Python Prontos para Automatizar Redes Sociais</p>
+            <a href="#comprar" class="cta-button">Quero Automatizar Redes Sociais →</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2>O Que Você Vai Receber</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>📚 Guia Completo</h3>
+                    <ul>
+                        <li>10 scripts comentados linha por linha</li>
+                        <li>APIs de redes sociais explicadas</li>
+                        <li>Exemplos de uso práticos</li>
+                        <li>Boas práticas de automação</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>💻 10 Scripts Prontos</h3>
+                    <ul>
+                        <li>Postar automaticamente no Twitter</li>
+                        <li>Postar automaticamente no LinkedIn</li>
+                        <li>Agendar posts com cron</li>
+                        <li>Extrair seguidores</li>
+                        <li>Analisar engajamento</li>
+                        <li>Download de imagens/vídeos</li>
+                        <li>Monitorar menções</li>
+                        <li>Responder comentários</li>
+                        <li>Gerar relatórios de métricas</li>
+                        <li>Cross-posting (multi-plataforma)</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>🎁 Bônus Exclusivos</h3>
+                    <ul>
+                        <li>Guia de APIs (Twitter, LinkedIn, Instagram)</li>
+                        <li>Templates de posts</li>
+                        <li>Calendário editorial</li>
+                        <li>Acesso vitalício a atualizações</li>
+                        <li>Suporte por email por 3 meses</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="scripts">
+        <div class="container">
+            <h2>Os 10 Scripts Incluídos</h2>
+            <div class="script-list">
+                <div class="script-item">
+                    <h4>1. Auto-Post Twitter</h4>
+                    <p>Posta automaticamente no Twitter com API</p>
+                </div>
+                <div class="script-item">
+                    <h4>2. Auto-Post LinkedIn</h4>
+                    <p>Posta automaticamente no LinkedIn</p>
+                </div>
+                <div class="script-item">
+                    <h4>3. Agendamento com Cron</h4>
+                    <p>Agenda posts para horários específicos</p>
+                </div>
+                <div class="script-item">
+                    <h4>4. Extração de Seguidores</h4>
+                    <p>Extrai lista de seguidores para análise</p>
+                </div>
+                <div class="script-item">
+                    <h4>5. Análise de Engajamento</h4>
+                    <p>Analisa likes, comentários, shares</p>
+                </div>
+                <div class="script-item">
+                    <h4>6. Download de Mídia</h4>
+                    <p>Baixa imagens e vídeos de posts</p>
+                </div>
+                <div class="script-item">
+                    <h4>7. Monitorar Menções</h4>
+                    <p>Monitora menções à sua marca</p>
+                </div>
+                <div class="script-item">
+                    <h4>8. Responder Comentários</h4>
+                    <p>Responde comentários automaticamente</p>
+                </div>
+                <div class="script-item">
+                    <h4>9. Relatórios de Métricas</h4>
+                    <p>Gera relatórios de performance</p>
+                </div>
+                <div class="script-item">
+                    <h4>10. Cross-Posting</h4>
+                    <p>Posta em múltiplas plataformas simultaneamente</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing" id="comprar">
+        <div class="container">
+            <h2>Oferta Especial de Lançamento</h2>
+            <div class="price-box">
+                <p class="price-old">De €59</p>
+                <p class="price-new">€12</p>
+                <p style="color: #666; margin-bottom: 20px;">Pagamento único - Acesso vitalício</p>
+                <ul class="price-features">
+                    <li>10 scripts Python prontos</li>
+                    <li>Guia completo de APIs</li>
+                    <li>Templates de posts</li>
+                    <li>Calendário editorial</li>
+                    <li>Acesso vitalício a atualizações</li>
+                    <li>Suporte por email por 3 meses</li>
+                    <li>Garantia de 30 dias</li>
+                </ul>
+                <a href="https://gilmend.gumroad.com/l/social-media-kit" class="cta-button" style="background: #667eea;">Comprar Agora →</a>
+                <p style="margin-top: 20px; color: #999; font-size: 0.9em;">✓ Garantia de 30 dias - Satisfação ou dinheiro de volta</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Social Media Automation Kit. Todos os direitos reservados.</p>
+            <p style="margin-top: 10px; opacity: 0.7;">Contato: suporte@automation.com</p>
+        </div>
+    </footer>
+</body>
+</html>
