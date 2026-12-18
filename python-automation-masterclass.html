@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Automation Masterclass - 50 Scripts Prontos</title>
+    <meta name="description" content="50 scripts Python profissionais para automatizar tarefas do dia a dia. Guia completo de 536 linhas incluído.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        header p {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+        .badge {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin: 10px 5px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+        
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 20px 50px;
+            font-size: 1.5em;
+            text-decoration: none;
+            border-radius: 10px;
+            margin: 30px 0;
+            transition: all 0.3s;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+            font-weight: bold;
+        }
+        .cta-button:hover {
+            background: #45a049;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+        .price {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .price-old {
+            text-decoration: line-through;
+            opacity: 0.6;
+            font-size: 0.7em;
+            margin-right: 15px;
+        }
+        
+        /* Sections */
+        section {
+            padding: 60px 0;
+        }
+        section:nth-child(even) {
+            background: #f8f9fa;
+        }
+        h2 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #667eea;
+        }
+        h3 {
+            font-size: 1.8em;
+            margin: 30px 0 20px;
+            color: #764ba2;
+        }
+        
+        /* Modules Grid */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        .module-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+        }
+        .module-card h3 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        .module-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .module-card li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        .module-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4CAF50;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        .feature {
+            text-align: center;
+            padding: 20px;
+        }
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        .testimonial {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-left: 5px solid #667eea;
+        }
+        .testimonial p {
+            font-style: italic;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+        .testimonial-author {
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        /* FAQ */
+        .faq-item {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .faq-question {
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+        }
+        footer a {
+            color: #4CAF50;
+            text-decoration: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2em; }
+            header p { font-size: 1.1em; }
+            .cta-button { padding: 15px 30px; font-size: 1.2em; }
+            .price { font-size: 2em; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🐍 Python Automation Masterclass</h1>
+            <p>50 Scripts Python Profissionais para Automatizar suas Tarefas do Dia a Dia</p>
+            <div>
+                <span class="badge">✅ 50 Scripts Testados</span>
+                <span class="badge">📚 Guia de 536 Linhas</span>
+                <span class="badge">🎯 Pronto para Usar</span>
+            </div>
+            <div class="price">
+                <span class="price-old">$149</span>
+                $49
+            </div>
+            <a href="https://gilmend.gumroad.com/l/python-automation-masterclass" class="cta-button">
+                Comprar Agora →
+            </a>
+            <p style="margin-top: 20px; opacity: 0.9;">🔒 Pagamento seguro via Gumroad | 💰 Garantia de 7 dias</p>
+        </div>
+    </header>
+
+    <section>
+        <div class="container">
+            <h2>O Que Você Recebe</h2>
+            <div class="modules-grid">
+                <div class="module-card">
+                    <h3>📁 Módulo 1: Automação de Arquivos</h3>
+                    <ul>
+                        <li>Limpeza automática de Downloads</li>
+                        <li>Renomeação em massa</li>
+                        <li>Organização de fotos por data</li>
+                        <li>Backup automático</li>
+                        <li>Conversão de formatos</li>
+                        <li>Detecção de duplicados</li>
+                        <li>Compressão de arquivos</li>
+                        <li>Extração de ZIP/RAR</li>
+                        <li>Criação de estrutura de pastas</li>
+                        <li>Limpeza de temporários</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <h3>📊 Módulo 2: Automação de Dados</h3>
+                    <ul>
+                        <li>Merge de CSV/Excel</li>
+                        <li>Limpeza de dados</li>
+                        <li>Conversão CSV ↔ Excel</li>
+                        <li>Extração de PDFs</li>
+                        <li>Web scraping básico</li>
+                        <li>Análise estatística</li>
+                        <li>Geração de gráficos</li>
+                        <li>Validação de emails</li>
+                        <li>Extração de URLs</li>
+                        <li>Conversão JSON ↔ CSV</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <h3>🌐 Módulo 3: Automação Web</h3>
+                    <ul>
+                        <li>Download de imagens</li>
+                        <li>Monitoramento de preços</li>
+                        <li>Verificação de domínios</li>
+                        <li>Extração de redes sociais</li>
+                        <li>Automação de formulários</li>
+                        <li>Screenshots automáticos</li>
+                        <li>Verificação de links quebrados</li>
+                        <li>Extração de metadados SEO</li>
+                        <li>Monitoramento de mudanças</li>
+                        <li>Download de vídeos</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <h3>⚙️ Módulo 4: Automação de Tarefas</h3>
+                    <ul>
+                        <li>Envio de emails</li>
+                        <li>Geração de relatórios PDF</li>
+                        <li>Backups agendados</li>
+                        <li>Monitoramento de sistema</li>
+                        <li>Limpeza de registro (Windows)</li>
+                        <li>Otimização de disco</li>
+                        <li>Gerenciamento de processos</li>
+                        <li>Automação SSH</li>
+                        <li>Gerador de senhas</li>
+                        <li>Criação de QR codes</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <h3>🚀 Módulo 5: Automação Avançada</h3>
+                    <ul>
+                        <li>API integration toolkit</li>
+                        <li>Webhook handler</li>
+                        <li>Database automation</li>
+                        <li>File synchronization</li>
+                        <li>Log analyzer</li>
+                        <li>Error tracking system</li>
+                        <li>Automated testing framework</li>
+                        <li>CI/CD pipeline scripts</li>
+                        <li>Docker automation</li>
+                        <li>Cloud deployment scripts</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <h3>📚 Bônus Incluídos</h3>
+                    <ul>
+                        <li>Guia completo de 536 linhas</li>
+                        <li>Exemplos de uso para cada script</li>
+                        <li>Dicas e boas práticas</li>
+                        <li>Como personalizar os scripts</li>
+                        <li>Suporte por email por 6 meses</li>
+                        <li>Atualizações gratuitas</li>
+                        <li>Código fonte comentado</li>
+                        <li>requirements.txt completo</li>
+                        <li>README com instruções</li>
+                        <li>Acesso vitalício</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Para Quem é Este Produto?</h2>
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">💼</div>
+                    <h3>Profissionais</h3>
+                    <p>Que querem economizar tempo automatizando tarefas repetitivas</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">👨‍💻</div>
+                    <h3>Desenvolvedores</h3>
+                    <p>Que querem aprender Python na prática com exemplos reais</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📊</div>
+                    <h3>Analistas de Dados</h3>
+                    <p>Que precisam processar grandes volumes de dados</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🔧</div>
+                    <h3>Administradores</h3>
+                    <p>De sistemas que querem automatizar tarefas de manutenção</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>O Que Dizem Nossos Clientes</h2>
+            <div class="testimonials">
+                <div class="testimonial">
+                    <p>"Este toolkit me economizou 10 horas por semana! Os scripts são incríveis e muito bem documentados."</p>
+                    <div class="testimonial-author">- João S., Data Analyst</div>
+                </div>
+                <div class="testimonial">
+                    <p>"Finalmente aprendi Python na prática. Os exemplos são muito úteis e fáceis de adaptar."</p>
+                    <div class="testimonial-author">- Maria L., Marketing Manager</div>
+                </div>
+                <div class="testimonial">
+                    <p>"Melhor investimento que fiz na minha carreira. Os scripts de automação web são fantásticos!"</p>
+                    <div class="testimonial-author">- Carlos R., System Administrator</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Perguntas Frequentes</h2>
+            <div class="faq-item">
+                <div class="faq-question">Preciso saber Python para usar os scripts?</div>
+                <p>Não! Os scripts são prontos para usar. Basta instalar as dependências e executar. O guia completo explica como usar cada script passo a passo.</p>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Os scripts funcionam em qualquer sistema operacional?</div>
+                <p>Sim! Os scripts funcionam em Windows, macOS e Linux. Todos são compatíveis com Python 3.7+.</p>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Posso modificar os scripts?</div>
+                <p>Claro! Você recebe o código fonte completo e pode modificar conforme suas necessidades. O guia ensina como personalizar cada script.</p>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">E se eu não gostar do produto?</div>
+                <p>Oferecemos garantia de 7 dias. Se não ficar satisfeito, devolvemos 100% do seu dinheiro, sem perguntas.</p>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Receberei atualizações futuras?</div>
+                <p>Sim! Você recebe atualizações gratuitas por 1 ano. Sempre que adicionarmos novos scripts ou melhorias, você terá acesso.</p>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center;">
+        <div class="container">
+            <h2 style="color: white;">Pronto para Automatizar suas Tarefas?</h2>
+            <p style="font-size: 1.3em; margin: 30px 0;">
+                Economize horas do seu tempo com 50 scripts Python profissionais
+            </p>
+            <div class="price">
+                <span class="price-old">$149</span>
+                $49
+            </div>
+            <a href="https://gilmend.gumroad.com/l/python-automation-masterclass" class="cta-button">
+                Comprar Agora →
+            </a>
+            <p style="margin-top: 20px; opacity: 0.9;">🔒 Pagamento seguro | 💰 Garantia de 7 dias | 📧 Suporte por email</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Python Automation Masterclass. Todos os direitos reservados.</p>
+            <p>Autor: Gilson Panta Clementino</p>
+            <p>Contato: <a href="mailto:gilmend97@gmail.com">gilmend97@gmail.com</a></p>
+            <p style="margin-top: 20px;">
+                <a href="https://gilmend.gumroad.com">Mais produtos</a> | 
+                <a href="https://pantaclementino.github.io/web-security-blog/">Blog</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
