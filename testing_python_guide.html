@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Testing Guide - pytest, unittest, and Test-Driven Development</title>
+    <meta name="description" content="Complete guide to testing in Python with pytest and unittest. Learn TDD, mocking, fixtures, and best practices for writing reliable tests.">
+    <meta name="keywords" content="python testing, pytest, unittest, TDD python, python test automation, mocking python">
+    <meta property="og:title" content="Python Testing Complete Guide">
+    <meta property="og:description" content="Master testing in Python with pytest and unittest.">
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px; color: #333; }
+        h1 { color: #2c3e50; border-bottom: 3px solid #e74c3c; padding-bottom: 10px; }
+        h2 { color: #34495e; margin-top: 30px; }
+        code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; }
+        pre { background: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; }
+        .cta { background: #e74c3c; color: white; padding: 20px; border-radius: 5px; text-align: center; margin: 30px 0; }
+        .cta a { color: white; font-weight: bold; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <h1>Python Testing Complete Guide</h1>
+    
+    <p>Testing is crucial for building reliable Python applications. This guide covers pytest, unittest, and test-driven development best practices.</p>
+
+    <h2>1. Basic pytest Tests</h2>
+    <pre><code># test_math.py
+def test_addition():
+    assert 1 + 1 == 2
+
+def test_subtraction():
+    assert 5 - 3 == 2
+
+def test_multiplication():
+    assert 2 * 3 == 6</code></pre>
+
+    <h2>2. Testing Functions with Parameters</h2>
+    <pre><code>import pytest
+
+def calculate_discount(price, discount_percent):
+    return price * (1 - discount_percent / 100)
+
+@pytest.mark.parametrize("price,discount,expected", [
+    (100, 10, 90),
+    (200, 20, 160),
+    (50, 50, 25)
+])
+def test_calculate_discount(price, discount, expected):
+    assert calculate_discount(price, discount) == expected</code></pre>
+
+    <h2>3. Using Fixtures</h2>
+    <pre><code>import pytest
+
+@pytest.fixture
+def sample_data():
+    return {"name": "Alice", "age": 30}
+
+def test_user_data(sample_data):
+    assert sample_data["name"] == "Alice"
+    assert sample_data["age"] == 30</code></pre>
+
+    <h2>4. Mocking External Services</h2>
+    <pre><code>from unittest.mock import Mock, patch
+
+@patch('requests.get')
+def test_fetch_data(mock_get):
+    mock_response = Mock()
+    mock_response.json.return_value = {"status": "success"}
+    mock_get.return_value = mock_response
+    
+    result = fetch_data("https://api.example.com")
+    assert result["status"] == "success"</code></pre>
+
+    <h2>5. Testing Exceptions</h2>
+    <pre><code>def divide(a, b):
+    if b == 0:
+        raise ValueError("Cannot divide by zero")
+    return a / b
+
+def test_divide_by_zero():
+    with pytest.raises(ValueError, match="Cannot divide by zero"):
+        divide(10, 0)</code></pre>
+
+    <div class="cta">
+        <p><strong>Need More Testing Examples?</strong></p>
+        <p>Get 50+ tested Python scripts with complete test suites</p>
+        <p><a href="https://gilmend.gumroad.com/l/ijenps">Get the Python Testing Toolkit → €12</a></p>
+    </div>
+</body>
+</html>
