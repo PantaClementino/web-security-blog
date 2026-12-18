@@ -1,185 +1,75 @@
-<?xml version='1.0' encoding='utf-8'?>
-<ns0:urlset xmlns:ns0="http://www.sitemaps.org/schemas/sitemap/0.9">
-  
-  <ns0:url>
-    <ns0:loc>https://pantaclementino.github.io/web-security-blog/</ns0:loc>
-    <ns0:lastmod>2024-12-18</ns0:lastmod>
-    <ns0:changefreq>daily</ns0:changefreq>
-    <ns0:priority>1.0</ns0:priority>
-  </ns0:url>
-  
-  
-  <ns0:url>
-    <ns0:loc>https://pantaclementino.github.io/web-security-blog/dropshipping-store/</ns0:loc>
-    <ns0:lastmod>2024-12-18</ns0:lastmod>
-    <ns0:changefreq>daily</ns0:changefreq>
-    <ns0:priority>0.9</ns0:priority>
-  </ns0:url>
-  
-  
-  <ns0:url>
-    <ns0:loc>https://pantaclementino.github.io/web-security-blog/landing-page-email.html</ns0:loc>
-    <ns0:lastmod>2024-12-18</ns0:lastmod>
-    <ns0:changefreq>weekly</ns0:changefreq>
-    <ns0:priority>0.8</ns0:priority>
-  </ns0:url>
-  
-  
-  <ns0:url>
-    <ns0:loc>https://pantaclementino.github.io/web-security-blog/blog/best-wireless-earbuds-2024.html</ns0:loc>
-    <ns0:lastmod>2024-12-18</ns0:lastmod>
-    <ns0:changefreq>weekly</ns0:changefreq>
-    <ns0:priority>0.8</ns0:priority>
-  </ns0:url>
-  
-  <ns0:url>
-    <ns0:loc>https://pantaclementino.github.io/web-security-blog/blog/smartwatch-fitness-guide.html</ns0:loc>
-    <ns0:lastmod>2024-12-18</ns0:lastmod>
-    <ns0:changefreq>weekly</ns0:changefreq>
-    <ns0:priority>0.8</ns0:priority>
-  </ns0:url>
-  
-  <ns0:url>
-    <ns0:loc>https://pantaclementino.github.io/web-security-blog/blog/wireless-charger-guide.html</ns0:loc>
-    <ns0:lastmod>2024-12-18</ns0:lastmod>
-    <ns0:changefreq>weekly</ns0:changefreq>
-    <ns0:priority>0.8</ns0:priority>
-  </ns0:url>
-  
-  <ns0:url>
-    <ns0:loc>https://pantaclementino.github.io/web-security-blog/blog/smart-led-bulb-guide.html</ns0:loc>
-    <ns0:lastmod>2024-12-18</ns0:lastmod>
-    <ns0:changefreq>weekly</ns0:changefreq>
-    <ns0:priority>0.8</ns0:priority>
-  </ns0:url>
-  
-  <ns0:url>
-    <ns0:loc>https://pantaclementino.github.io/web-security-blog/blog/phone-case-premium-guide.html</ns0:loc>
-    <ns0:lastmod>2024-12-18</ns0:lastmod>
-    <ns0:changefreq>weekly</ns0:changefreq>
-    <ns0:priority>0.8</ns0:priority>
-  </ns0:url>
-  
-  <ns0:url>
-    <ns0:loc>https://pantaclementino.github.io/web-security-blog/blog/wifi-security-camera-guide.html</ns0:loc>
-    <ns0:lastmod>2024-12-18</ns0:lastmod>
-    <ns0:changefreq>weekly</ns0:changefreq>
-    <ns0:priority>0.8</ns0:priority>
-  </ns0:url>
-  
-  <ns0:url>
-    <ns0:loc>https://pantaclementino.github.io/web-security-blog/blog/python-automation-guide.html</ns0:loc>
-    <ns0:lastmod>2024-12-18</ns0:lastmod>
-    <ns0:changefreq>weekly</ns0:changefreq>
-    <ns0:priority>0.7</ns0:priority>
-  </ns0:url>
-  
-  
-  <ns0:url>
-    <ns0:loc>https://pantaclementino.github.io/web-security-blog/products.html</ns0:loc>
-    <ns0:lastmod>2024-12-18</ns0:lastmod>
-    <ns0:changefreq>weekly</ns0:changefreq>
-    <ns0:priority>0.7</ns0:priority>
-  </ns0:url>
-  
-  <ns0:url>
-    <ns0:loc>https://pantaclementino.github.io/web-security-blog/products-showcase.html</ns0:loc>
-    <ns0:lastmod>2024-12-18</ns0:lastmod>
-    <ns0:changefreq>weekly</ns0:changefreq>
-    <ns0:priority>0.7</ns0:priority>
-  </ns0:url>
-  
-  
-  <ns0:url>
-    <ns0:loc>https://pantaclementino.github.io/web-security-blog/ultimate-guide.html</ns0:loc>
-    <ns0:lastmod>2024-12-18</ns0:lastmod>
-    <ns0:changefreq>monthly</ns0:changefreq>
-    <ns0:priority>0.6</ns0:priority>
-  </ns0:url>
-  
-  <ns0:url>
-    <ns0:loc>https://pantaclementino.github.io/web-security-blog/web-scraping-guide.html</ns0:loc>
-    <ns0:lastmod>2024-12-18</ns0:lastmod>
-    <ns0:changefreq>monthly</ns0:changefreq>
-    <ns0:priority>0.6</ns0:priority>
-  </ns0:url>
-  
-  <ns0:url>
-    <ns0:loc>https://pantaclementino.github.io/web-security-blog/python-automation-guide.html</ns0:loc>
-    <ns0:lastmod>2024-12-18</ns0:lastmod>
-    <ns0:changefreq>monthly</ns0:changefreq>
-    <ns0:priority>0.6</ns0:priority>
-  </ns0:url>
-  
-  <ns0:url>
-    <ns0:loc>https://pantaclementino.github.io/web-security-blog/excel-automation-toolkit.html</ns0:loc>
-    <ns0:lastmod>2024-12-18</ns0:lastmod>
-    <ns0:changefreq>monthly</ns0:changefreq>
-    <ns0:priority>0.6</ns0:priority>
-  </ns0:url>
-  
-  <ns0:url>
-    <ns0:loc>https://pantaclementino.github.io/web-security-blog/data-analysis-toolkit.html</ns0:loc>
-    <ns0:lastmod>2024-12-18</ns0:lastmod>
-    <ns0:changefreq>monthly</ns0:changefreq>
-    <ns0:priority>0.6</ns0:priority>
-  </ns0:url>
-  
-  <ns0:url>
-    <ns0:loc>https://pantaclementino.github.io/web-security-blog/api-testing-toolkit.html</ns0:loc>
-    <ns0:lastmod>2024-12-18</ns0:lastmod>
-    <ns0:changefreq>monthly</ns0:changefreq>
-    <ns0:priority>0.6</ns0:priority>
-  </ns0:url>
-  
-  <ns0:url>
-    <ns0:loc>https://pantaclementino.github.io/web-security-blog/security-testing-toolkit.html</ns0:loc>
-    <ns0:lastmod>2024-12-18</ns0:lastmod>
-    <ns0:changefreq>monthly</ns0:changefreq>
-    <ns0:priority>0.6</ns0:priority>
-  </ns0:url>
-  
-  <ns0:url>
-    <ns0:loc>https://pantaclementino.github.io/web-security-blog/devops-toolkit.html</ns0:loc>
-    <ns0:lastmod>2024-12-18</ns0:lastmod>
-    <ns0:changefreq>monthly</ns0:changefreq>
-    <ns0:priority>0.6</ns0:priority>
-  </ns0:url>
-  
-  
-  <ns0:url>
-    <ns0:loc>https://pantaclementino.github.io/web-security-blog/previews-novos/index.html</ns0:loc>
-    <ns0:lastmod>2024-12-18</ns0:lastmod>
-    <ns0:changefreq>monthly</ns0:changefreq>
-    <ns0:priority>0.5</ns0:priority>
-  </ns0:url>
-  
-  <ns0:url>
-    <ns0:loc>https://pantaclementino.github.io/web-security-blog/previews-novos-setores/</ns0:loc>
-    <ns0:lastmod>2024-12-18</ns0:lastmod>
-    <ns0:changefreq>monthly</ns0:changefreq>
-    <ns0:priority>0.5</ns0:priority>
-  </ns0:url>
-  
-  
-  <ns0:url>
-    <ns0:loc>https://pantaclementino.github.io/web-security-blog/services.html</ns0:loc>
-    <ns0:lastmod>2024-12-18</ns0:lastmod>
-    <ns0:changefreq>monthly</ns0:changefreq>
-    <ns0:priority>0.6</ns0:priority>
-  </ns0:url>
-  
-  <ns0:url>
-    <ns0:loc>https://pantaclementino.github.io/web-security-blog/automation-service.html</ns0:loc>
-    <ns0:lastmod>2024-12-18</ns0:lastmod>
-    <ns0:changefreq>monthly</ns0:changefreq>
-    <ns0:priority>0.6</ns0:priority>
-  </ns0:url>
-  
-  <ns0:url>
-    <ns0:loc>https://pantaclementino.github.io/web-security-blog/website-creation-service.html</ns0:loc>
-    <ns0:lastmod>2024-12-18</ns0:lastmod>
-    <ns0:changefreq>monthly</ns0:changefreq>
-    <ns0:priority>0.6</ns0:priority>
-  </ns0:url>
-<url><loc>https://pantaclementino.github.io/web-security-blog/blog/complete-python-automation-guide.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url><url><loc>https://pantaclementino.github.io/web-security-blog/blog/seo-guide-2024.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url><url><loc>https://pantaclementino.github.io/web-security-blog/blog/web-scraping-masterclass.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url><ns0:url><ns0:loc>https://pantaclementino.github.io/web-security-blog/blog/web-scraping-masterclass.html</ns0:loc><ns0:lastmod>2026-12-18</ns0:lastmod><ns0:changefreq>weekly</ns0:changefreq><ns0:priority>0.8</ns0:priority></ns0:url><ns0:url><ns0:loc>https://pantaclementino.github.io/web-security-blog/blog/index.html</ns0:loc><ns0:lastmod>2026-12-18</ns0:lastmod><ns0:changefreq>weekly</ns0:changefreq><ns0:priority>0.8</ns0:priority></ns0:url><ns0:url><ns0:loc>https://pantaclementino.github.io/web-security-blog/blog/complete-python-automation-guide.html</ns0:loc><ns0:lastmod>2026-12-18</ns0:lastmod><ns0:changefreq>weekly</ns0:changefreq><ns0:priority>0.8</ns0:priority></ns0:url><ns0:url><ns0:loc>https://pantaclementino.github.io/web-security-blog/blog/data-science-python-guide.html</ns0:loc><ns0:lastmod>2026-12-18</ns0:lastmod><ns0:changefreq>weekly</ns0:changefreq><ns0:priority>0.8</ns0:priority></ns0:url><ns0:url><ns0:loc>https://pantaclementino.github.io/web-security-blog/blog/seo-guide-2024.html</ns0:loc><ns0:lastmod>2026-12-18</ns0:lastmod><ns0:changefreq>weekly</ns0:changefreq><ns0:priority>0.8</ns0:priority></ns0:url><ns0:url><ns0:loc>https://pantaclementino.github.io/web-security-blog/blog/cybersecurity-essentials.html</ns0:loc><ns0:lastmod>2026-12-18</ns0:lastmod><ns0:changefreq>weekly</ns0:changefreq><ns0:priority>0.8</ns0:priority></ns0:url><ns0:url><ns0:loc>https://pantaclementino.github.io/web-security-blog/blog/modern-web-development.html</ns0:loc><ns0:lastmod>2026-12-18</ns0:lastmod><ns0:changefreq>weekly</ns0:changefreq><ns0:priority>0.8</ns0:priority></ns0:url></ns0:urlset>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://pantaclementino.github.io/web-security-blog/</loc>
+    <lastmod>2024-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://pantaclementino.github.io/web-security-blog/python_automation_guide.html</loc>
+    <lastmod>2024-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pantaclementino.github.io/web-security-blog/data_analysis_guide.html</loc>
+    <lastmod>2024-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pantaclementino.github.io/web-security-blog/web_scraping_guide.html</loc>
+    <lastmod>2024-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pantaclementino.github.io/web-security-blog/email_marketing_automation.html</loc>
+    <lastmod>2024-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pantaclementino.github.io/web-security-blog/file_management_guide.html</loc>
+    <lastmod>2024-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pantaclementino.github.io/web-security-blog/image_processing_guide.html</loc>
+    <lastmod>2024-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pantaclementino.github.io/web-security-blog/api_development_guide.html</loc>
+    <lastmod>2024-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pantaclementino.github.io/web-security-blog/ml_automation_guide.html</loc>
+    <lastmod>2024-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pantaclementino.github.io/web-security-blog/flask_web_development.html</loc>
+    <lastmod>2024-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pantaclementino.github.io/web-security-blog/docker_python_guide.html</loc>
+    <lastmod>2024-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pantaclementino.github.io/web-security-blog/fastapi_complete_guide.html</loc>
+    <lastmod>2024-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+</urlset>
