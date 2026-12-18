@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastAPI Complete Guide - Build Modern APIs in 2024</title>
+    <meta name="description" content="Master FastAPI framework with this complete guide. Learn to build high-performance APIs with automatic documentation, validation, and async support.">
+    <meta name="keywords"="fastapi, python api, async api, rest api, web framework, pydantic, openapi">
+    <meta property="og:title" content="FastAPI Complete Guide - Build Modern APIs">
+    <meta property="og:description" content="Learn FastAPI from scratch. Build production-ready APIs with automatic docs and validation.">
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 20px; color: #333; }
+        h1 { color: #009688; border-bottom: 3px solid #009688; padding-bottom: 10px; }
+        h2 { color: #00796b; margin-top: 30px; }
+        h3 { color: #004d40; }
+        code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; }
+        pre { background: #263238; color: #eceff1; padding: 15px; border-radius: 5px; overflow-x: auto; }
+        pre code { background: none; color: inherit; }
+        .cta { background: #009688; color: white; padding: 20px; border-radius: 8px; text-align: center; margin: 30px 0; }
+        .cta a { color: white; font-weight: bold; text-decoration: none; font-size: 18px; }
+        .highlight { background: #e0f2f1; padding: 15px; border-left: 4px solid #009688; margin: 20px 0; }
+        ul { padding-left: 20px; }
+        li { margin: 8px 0; }
+    </style>
+</head>
+<body>
+    <h1>FastAPI Complete Guide - Build Modern APIs in 2024</h1>
+    
+    <div class="highlight">
+        <strong>🚀 Pro Tip:</strong> Get 50+ FastAPI automation scripts in our <a href="https://gilmend.gumroad.com/l/ijenps" target="_blank">Python Automation Toolkit</a>.
+    </div>
+
+    <h2>Introduction</h2>
+    <p>FastAPI is a modern, fast (high-performance) web framework for building APIs with Python 3.7+ based on standard Python type hints. It's one of the fastest Python frameworks available, on par with NodeJS and Go.</p>
+
+    <h2>1. Installation and Setup</h2>
+    <p>Install FastAPI and an ASGI server:</p>
+
+    <pre><code>pip install fastapi
+pip install "uvicorn[standard]"</code></pre>
+
+    <h2>2. Basic FastAPI Application</h2>
+    <p>Create your first FastAPI app:</p>
+
+    <pre><code>from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+async def root():
+    return {"message": "Hello World"}
+
+@app.get("/items/{item_id}")
+async def read_item(item_id: int, q: str = None):
+    return {"item_id": item_id, "q": q}</code></pre>
+
+    <p>Run the application:</p>
+    <pre><code>uvicorn main:app --reload</code></pre>
+
+    <h2>3. Path Parameters and Query Parameters</h2>
+    <p>FastAPI makes it easy to handle different types of parameters:</p>
+
+    <pre><code>from fastapi import FastAPI, Query, Path
+from typing import Optional
+
+app = FastAPI()
+
+@app.get("/items/{item_id}")
+async def read_item(
+    item_id: int = Path(..., title="The ID of the item", ge=1),
+    q: Optional[str] = Query(None, max_length=50),
+    size: int = Query(10, ge=1, le=100)
+):
+    results = {"item_id": item_id}
+    if q:
+        results.update({"q": q})
+    if size:
+        results.update({"size": size})
+    return results</code></pre>
+
+    <h2>4. Request Body with Pydantic</h2>
+    <p>Use Pydantic models for request validation:</p>
+
+    <pre><code>from fastapi import FastAPI
+from pydantic import BaseModel, EmailStr, Field
+from typing import Optional
+
+class Item(BaseModel):
+    name: str = Field(..., min_length=1, max_length=100)
+    description: Optional[str] = None
+    price: float = Field(..., gt=0)
+    tax: Optional[float] = None
+    tags: list[str] = []
+
+class User(BaseModel):
+    username: str
+    email: EmailStr
+    full_name: str
+    age: int = Field(..., ge=18, le=120)
+
+app = FastAPI()
+
+@app.post("/items/")
+async def create_item(item: Item):
+    item_dict = item.dict()
+    if item.tax:
+        price_with_tax = item.price + item.tax
+        item_dict.update({"price_with_tax": price_with_tax})
+    return item_dict
+
+@app.post("/users/")
+async def create_user(user: User):
+    return user</code></pre>
+
+    <h2>5. Response Models</h2>
+    <p>Define response models for automatic validation and documentation:</p>
+
+    <pre><code>from fastapi import FastAPI
+from pydantic import BaseModel, EmailStr
+from typing import Optional
+
+class UserBase(BaseModel):
+    username: str
+    email: EmailStr
+    full_name: Optional[str] = None
+
+class UserIn(UserBase):
+    password: str
+
+class UserOut(UserBase):
+    id: int
+
+class UserInDB(UserBase):
+    hashed_password: str
+
+app = FastAPI()
+
+def fake_password_hasher(raw_password: str):
+    return f"fake_hash_{raw_password}"
+
+def fake_save_user(user_in_db: UserInDB):
+    print(f"User saved: {user_in_db.username}")
+    return user_in_db
+
+@app.post("/user/", response_model=UserOut)
+async def create_user(user_in: UserIn):
+    user_in_db = UserInDB(**user_in.dict(), hashed_password=fake_password_hasher(user_in.password))
+    user_saved = fake_save_user(user_in_db)
+    return user_saved</code></pre>
+
+    <h2>6. Dependency Injection</h2>
+    <p>FastAPI has a powerful dependency injection system:</p>
+
+    <pre><code>from fastapi import FastAPI, Depends, HTTPException, status
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+
+app = FastAPI()
+security = HTTPBearer()
+
+async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security)):
+    # In a real app, validate the token and return the user
+    if credentials.credentials != "valid_token":
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid authentication credentials",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    return {"username": "testuser", "email": "test@example.com"}
+
+async def get_db():
+    db = {"connection": "database_connection"}
+    try:
+        yield db
+    finally:
+        db["connection"].close()
+
+@app.get("/users/me")
+async def read_users_me(
+    current_user: dict = Depends(get_current_user),
+    db: dict = Depends(get_db)
+):
+    return current_user</code></pre>
+
+    <h2>7. Middleware</h2>
+    <p>Add middleware for cross-cutting concerns:</p>
+
+    <pre><code>from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+import time
+
+app = FastAPI()
+
+# CORS middleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Custom middleware for logging
+@app.middleware("http")
+async def log_requests(request: Request, call_next):
+    start_time = time.time()
+    
+    response = await call_next(request)
+    
+    process_time = time.time() - start_time
+    print(f"{request.method} {request.url.path} - {response.status_code} - {process_time:.4f}s")
+    
+    return response</code></pre>
+
+    <h2>8. Background Tasks</h2>
+    <p>Run tasks in the background:</p>
+
+    <pre><code>from fastapi import FastAPI, BackgroundTasks
+from pydantic import EmailStr
+import asyncio
+
+app = FastAPI()
+
+def write_notification(email: str, message: str):
+    with open("log.txt", mode="w") as f:
+        f.write(f"notification for {email}: {message}")
+
+async def send_email(email: EmailStr, message: str):
+    await asyncio.sleep(3)  # Simulate sending email
+    print(f"Email sent to {email}: {message}")
+
+@app.post("/send-notification/{email}")
+async def send_notification(
+    email: EmailStr,
+    background_tasks: BackgroundTasks,
+    message: str = "Hello World"
+):
+    background_tasks.add_task(write_notification, email, message=message)
+    background_tasks.add_task(send_email, email, message)
+    return {"message": "Notification sent in the background"}</code></pre>
+
+    <h2>9. File Uploads</h2>
+    <p>Handle file uploads:</p>
+
+    <pre><code>from fastapi import FastAPI, File, UploadFile, HTTPException
+from fastapi.responses import FileResponse
+import shutil
+import os
+
+app = FastAPI()
+
+UPLOAD_DIR = "uploads"
+os.makedirs(UPLOAD_DIR, exist_ok=True)
+
+@app.post("/uploadfile/")
+async def upload_file(file: UploadFile = File(...)):
+    if file.content_type not in ["image/jpeg", "image/png", "application/pdf"]:
+        raise HTTPException(status_code=400, detail="Invalid file type")
+    
+    file_path = f"{UPLOAD_DIR}/{file.filename}"
+    with open(file_path, "wb") as buffer:
+        shutil.copyfileobj(file.file, buffer)
+    
+    return {"filename": file.filename, "content_type": file.content_type}
+
+@app.get("/download/{filename}")
+async def download_file(filename: str):
+    file_path = f"{UPLOAD_DIR}/{filename}"
+    if not os.path.exists(file_path):
+        raise HTTPException(status_code=404, detail="File not found")
+    return FileResponse(file_path, filename=filename)</code></pre>
+
+    <h2>10. WebSocket Support</h2>
+    <p>FastAPI supports WebSockets out of the box:</p>
+
+    <pre><code>from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+
+app = FastAPI()
+
+class ConnectionManager:
+    def __init__(self):
+        self.active_connections: list[WebSocket] = []
+
+    async def connect(self, websocket: WebSocket):
+        await websocket.accept()
+        self.active_connections.append(websocket)
+
+    def disconnect(self, websocket: WebSocket):
+        self.active_connections.remove(websocket)
+
+    async def send_personal_message(self, message: str, websocket: WebSocket):
+        await websocket.send_text(message)
+
+    async def broadcast(self, message: str):
+        for connection in self.active_connections:
+            await connection.send_text(message)
+
+manager = ConnectionManager()
+
+@app.websocket("/ws/{client_id}")
+async def websocket_endpoint(websocket: WebSocket, client_id: int):
+    await manager.connect(websocket)
+    try:
+        while True:
+            data = await websocket.receive_text()
+            await manager.send_personal_message(f"You wrote: {data}", websocket)
+            await manager.broadcast(f"Client #{client_id} says: {data}")
+    except WebSocketDisconnect:
+        manager.disconnect(websocket)
+        await manager.broadcast(f"Client #{client_id} left the chat")</code></pre>
+
+    <div class="cta">
+        <h3>🚀 Get the Complete FastAPI Automation Toolkit</h3>
+        <p>50+ production-ready FastAPI scripts with authentication, WebSockets, and deployment configurations.</p>
+        <p><a href="https://gilmend.gumroad.com/l/ijenps" target="_blank">Get Instant Access - €12</a></p>
+    </div>
+
+    <h2>Conclusion</h2>
+    <p>FastAPI is a powerful framework that makes it easy to build modern, fast APIs. With automatic documentation, validation, and async support, it's perfect for building production-ready applications.</p>
+
+    <h2>Next Steps</h2>
+    <ul>
+        <li>Download the <a href="https://gilmend.gumroad.com/l/ijenps" target="_blank">Python Automation Toolkit</a></li>
+        <li>Check out our <a href="https://pantaclementino.github.io/web-security-blog/flask_web_development.html">Flask Web Development Guide</a></li>
+        <li>Learn about <a href="https://pantaclementino.github.io/web-security-blog/docker_python_guide.html">Docker for Python</a></li>
+    </ul>
+</body>
+</html>
