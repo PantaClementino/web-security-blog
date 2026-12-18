@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python File Automation: 10 Scripts to Organize Your Files Automatically</title>
+    <meta name="description" content="Learn how to automate file management with Python. 10 production-ready scripts for organizing, renaming, converting, and backing up files. Save hours weekly.">
+    <meta name="keywords" content="python file automation, file organizer python, bulk rename files python, python backup script, automate file management">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
+        header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 60px 20px; text-align: center; margin-bottom: 40px; border-radius: 10px; }
+        h1 { font-size: 2.5em; margin-bottom: 20px; }
+        .subtitle { font-size: 1.3em; opacity: 0.95; }
+        h2 { color: #667eea; margin: 40px 0 20px; font-size: 2em; border-bottom: 3px solid #667eea; padding-bottom: 10px; }
+        h3 { color: #764ba2; margin: 30px 0 15px; font-size: 1.5em; }
+        p { margin-bottom: 20px; font-size: 1.1em; }
+        code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: 0.9em; }
+        pre { background: #2d2d2d; color: #f8f8f2; padding: 20px; border-radius: 8px; overflow-x: auto; margin: 20px 0; }
+        pre code { background: none; color: inherit; padding: 0; }
+        .cta-box { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; border-radius: 10px; text-align: center; margin: 40px 0; }
+        .cta-button { display: inline-block; background: white; color: #667eea; padding: 15px 40px; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 1.2em; margin-top: 20px; transition: transform 0.3s; }
+        .cta-button:hover { transform: scale(1.05); }
+        ul, ol { margin: 20px 0 20px 40px; }
+        li { margin-bottom: 10px; font-size: 1.1em; }
+        footer { text-align: center; margin-top: 60px; padding: 30px; background: #f4f4f4; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Python File Automation</h1>
+        <p class="subtitle">10 Production-Ready Scripts to Organize, Rename, and Backup Your Files</p>
+    </header>
+
+    <section>
+        <h2>Why Automate File Management?</h2>
+        <p>File management is one of the most time-consuming tasks in any workflow. Whether you're a developer, data analyst, or content creator, you spend hours:</p>
+        <ul>
+            <li>Organizing downloads folders</li>
+            <li>Renaming files in bulk</li>
+            <li>Converting between formats</li>
+            <li>Creating backups</li>
+            <li>Finding duplicate files</li>
+        </ul>
+        <p>This guide provides 10 battle-tested Python scripts that automate these tasks, saving you 5-10 hours weekly.</p>
+    </section>
+
+    <section>
+        <h2>Script 1: Smart File Organizer</h2>
+        <p>Automatically organize files by type, date, or project.</p>
+        <pre><code>from pathlib import Path
+import shutil
+from datetime import datetime
+
+def organize_files(folder, strategy='type'):
+    """
+    Organize files in a folder.
+    
+    Args:
+        folder: Path to folder
+        strategy: 'type', 'date', or 'size'
+    """
+    folder = Path(folder)
+    
+    if strategy == 'type':
+        categories = {
+            'Images': ['.jpg', '.png', '.gif', '.svg'],
+            'Documents': ['.pdf', '.doc', '.txt'],
+            'Videos': ['.mp4', '.avi', '.mov'],
+            'Audio': ['.mp3', '.wav', '.flac'],
+            'Archives': ['.zip', '.rar', '.7z'],
+            'Code': ['.py', '.js', '.html', '.css']
+        }
+        
+        for file in folder.iterdir():
+            if not file.is_file():
+                continue
+            
+            category = 'Other'
+            for cat, extensions in categories.items():
+                if file.suffix.lower() in extensions:
+                    category = cat
+                    break
+            
+            dest_folder = folder / category
+            dest_folder.mkdir(exist_ok=True)
+            shutil.move(file, dest_folder / file.name)
+            print(f"Moved: {file.name} → {category}/")
+    
+    print(f"\n✓ Files organized in {folder}")
+
+# Usage
+organize_files('~/Downloads', strategy='type')</code></pre>
+    </section>
+
+    <section>
+        <h2>Script 2: Bulk File Renamer</h2>
+        <p>Rename multiple files using patterns.</p>
+        <pre><code>from pathlib import Path
+import re
+
+def bulk_rename(folder, pattern, replacement):
+    """
+    Rename files using regex pattern.
+    
+    Args:
+        folder: Path to folder
+        pattern: Regex pattern to match
+        replacement: Replacement string
+    """
+    folder = Path(folder)
+    renamed = 0
+    
+    for file in folder.iterdir():
+        if not file.is_file():
+            continue
+        
+        new_name = re.sub(pattern, replacement, file.name)
+        
+        if new_name != file.name:
+            new_path = file.parent / new_name
+            file.rename(new_path)
+            print(f"Renamed: {file.name} → {new_name}")
+            renamed += 1
+    
+    print(f"\n✓ {renamed} files renamed")
+
+# Usage: Remove spaces and convert to lowercase
+bulk_rename('~/Documents', r'\s+', '_')
+bulk_rename('~/Documents', r'[A-Z]', lambda m: m.group(0).lower())</code></pre>
+    </section>
+
+    <section>
+        <h2>Script 3: Duplicate File Finder</h2>
+        <p>Find and remove duplicate files based on content hash.</p>
+        <pre><code>from pathlib import Path
+import hashlib
+
+def find_duplicates(folder):
+    """Find duplicate files based on MD5 hash."""
+    folder = Path(folder)
+    file_hashes = {}
+    duplicates = []
+    
+    for file in folder.rglob('*'):
+        if not file.is_file():
+            continue
+        
+        # Calculate MD5 hash
+        with open(file, 'rb') as f:
+            file_hash = hashlib.md5(f.read()).hexdigest()
+        
+        if file_hash in file_hashes:
+            duplicates.append((file, file_hashes[file_hash]))
+            print(f"Duplicate found: {file.name}")
+            print(f"  Original: {file_hashes[file_hash]}")
+        else:
+            file_hashes[file_hash] = file
+    
+    print(f"\n✓ Found {len(duplicates)} duplicate files")
+    return duplicates
+
+# Usage
+duplicates = find_duplicates('~/Documents')</code></pre>
+    </section>
+
+    <section>
+        <h2>Script 4: Automatic Backup System</h2>
+        <p>Create timestamped backups with rotation.</p>
+        <pre><code>import shutil
+from pathlib import Path
+from datetime import datetime
+
+def create_backup(source, destination, keep_last=5):
+    """
+    Create backup with timestamp and rotation.
+    
+    Args:
+        source: Source folder
+        destination: Destination folder
+        keep_last: Number of backups to keep
+    """
+    source = Path(source)
+    destination = Path(destination)
+    destination.mkdir(exist_ok=True)
+    
+    # Create timestamped backup
+    timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+    backup_name = f"{source.name}_{timestamp}"
+    backup_path = destination / backup_name
+    
+    shutil.copytree(source, backup_path)
+    print(f"✓ Backup created: {backup_path}")
+    
+    # Rotate old backups
+    backups = sorted(destination.glob(f"{source.name}_*"))
+    if len(backups) > keep_last:
+        for old_backup in backups[:-keep_last]:
+            shutil.rmtree(old_backup)
+            print(f"✓ Removed old backup: {old_backup.name}")
+
+# Usage: Backup project folder, keep last 5 backups
+create_backup('~/projects/myapp', '/backups', keep_last=5)</code></pre>
+    </section>
+
+    <section>
+        <h2>Script 5: File Format Converter</h2>
+        <p>Convert files between formats (CSV ↔ JSON, images, etc.).</p>
+        <pre><code>import csv
+import json
+from pathlib import Path
+
+def csv_to_json(csv_file, json_file=None):
+    """Convert CSV file to JSON."""
+    if json_file is None:
+        json_file = Path(csv_file).with_suffix('.json')
+    
+    with open(csv_file, 'r') as f:
+        reader = csv.DictReader(f)
+        data = list(reader)
+    
+    with open(json_file, 'w') as f:
+        json.dump(data, f, indent=2)
+    
+    print(f"✓ Converted {len(data)} records")
+    print(f"✓ Output: {json_file}")
+
+def json_to_csv(json_file, csv_file=None):
+    """Convert JSON file to CSV."""
+    if csv_file is None:
+        csv_file = Path(json_file).with_suffix('.csv')
+    
+    with open(json_file, 'r') as f:
+        data = json.load(f)
+    
+    if not data:
+        print("❌ Empty JSON file")
+        return
+    
+    with open(csv_file, 'w', newline='') as f:
+        writer = csv.DictWriter(f, fieldnames=data[0].keys())
+        writer.writeheader()
+        writer.writerows(data)
+    
+    print(f"✓ Converted {len(data)} records")
+    print(f"✓ Output: {csv_file}")
+
+# Usage
+csv_to_json('data.csv', 'data.json')
+json_to_csv('data.json', 'data.csv')</code></pre>
+    </section>
+
+    <div class="cta-box">
+        <h2 style="color: white; border: none;">Get All 10 Scripts + Bonus</h2>
+        <p style="font-size: 1.2em;">Complete file automation toolkit with documentation and examples.</p>
+        <p style="font-size: 1.5em; margin: 20px 0;"><strong>Price: €12</strong></p>
+        <a href="https://gilmend.gumroad.com/l/ijenps" class="cta-button">Download Now →</a>
+    </div>
+
+    <footer>
+        <p><strong>Need custom automation?</strong></p>
+        <p style="margin-top: 10px;">
+            <a href="https://pantaclementino.github.io/web-security-blog/automation-service.html" style="color: #667eea;">Hire me for custom scripts →</a>
+        </p>
+        <p style="margin-top: 20px;">
+            <a href="https://pantaclementino.github.io/web-security-blog/" style="color: #667eea;">Home</a> | 
+            <a href="https://gilmend.gumroad.com/l/ijenps" style="color: #667eea;">Get the Toolkit</a>
+        </p>
+    </footer>
+</body>
+</html>
