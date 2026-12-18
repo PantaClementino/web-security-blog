@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Analysis with Python - Complete Guide for Beginners 2024</title>
+    <meta name="description" content="Learn data analysis with Python. Complete guide covering pandas, numpy, matplotlib. Analyze CSV, Excel, and databases. Real-world examples included.">
+    <meta name="keywords" content="data analysis python, pandas tutorial, numpy guide, data science, python data analysis, csv analysis">
+    <meta property="og:title" content="Data Analysis with Python - Complete Guide for Beginners">
+    <meta property="og:description" content="Master data analysis with Python. Learn pandas, numpy, and visualization techniques.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.8; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; }
+        h1 { font-size: 2.5em; margin: 40px 0 20px; color: #2c3e50; }
+        h2 { font-size: 2em; margin: 40px 0 15px; color: #34495e; }
+        h3 { font-size: 1.5em; margin: 30px 0 10px; color: #7f8c8d; }
+        p { margin: 15px 0; }
+        code { background: #2c3e50; color: #ecf0f1; padding: 2px 8px; border-radius: 3px; font-family: 'Courier New', monospace; }
+        pre { background: #2c3e50; color: #ecf0f1; padding: 20px; border-radius: 8px; overflow-x: auto; margin: 20px 0; }
+        .tip { background: #d1ecf1; border-left: 4px solid #17a2b8; padding: 20px; margin: 30px 0; }
+        ul, ol { margin: 20px 0; padding-left: 30px; }
+        li { margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <article>
+        <h1>Data Analysis with Python: Complete Guide for Beginners 2024</h1>
+        
+        <p>Data analysis is one of the most in-demand skills in today's job market. Python has become the go-to language for data analysis thanks to powerful libraries like pandas, numpy, and matplotlib.</p>
+
+        <h2>What You'll Learn</h2>
+        <ul>
+            <li>Loading data from CSV, Excel, and databases</li>
+            <li>Cleaning and preprocessing data</li>
+            <li>Statistical analysis and aggregation</li>
+            <li>Data visualization with matplotlib</li>
+            <li>Real-world data analysis projects</li>
+        </ul>
+
+        <h2>Getting Started</h2>
+        
+        <h3>Installation</h3>
+        <pre><code>pip install pandas numpy matplotlib seaborn openpyxl</code></pre>
+
+        <h3>Loading Data</h3>
+        <pre><code>import pandas as pd
+
+# Load CSV
+df = pd.read_csv('data.csv')
+
+# Load Excel
+df = pd.read_excel('data.xlsx')
+
+# Load from database
+import sqlite3
+conn = sqlite3.connect('database.db')
+df = pd.read_sql('SELECT * FROM table', conn)
+
+# View first 5 rows
+print(df.head())
+
+# Get basic info
+print(df.info())
+print(df.describe())</code></pre>
+
+        <h2>Data Cleaning</h2>
+        
+        <pre><code># Remove duplicates
+df = df.drop_duplicates()
+
+# Handle missing values
+df = df.fillna(0)  # Fill with zeros
+df = df.dropna()   # Remove rows with NaN
+
+# Convert data types
+df['date'] = pd.to_datetime(df['date'])
+df['price'] = df['price'].astype(float)
+
+# Remove outliers
+Q1 = df['value'].quantile(0.25)
+Q3 = df['value'].quantile(0.75)
+IQR = Q3 - Q1
+df = df[(df['value'] >= Q1 - 1.5*IQR) & 
+        (df['value'] <= Q3 + 1.5*IQR)]</code></pre>
+
+        <h2>Data Analysis</h2>
+        
+        <pre><code># Basic statistics
+mean_value = df['sales'].mean()
+median_value = df['sales'].median()
+std_value = df['sales'].std()
+
+# Group by category
+category_stats = df.groupby('category')['sales'].agg(['mean', 'sum', 'count'])
+
+# Pivot table
+pivot = pd.pivot_table(df, 
+                       values='sales', 
+                       index='category', 
+                       columns='month', 
+                       aggfunc='sum')
+
+# Correlation
+correlation = df.corr()
+
+# Value counts
+value_counts = df['status'].value_counts()</code></pre>
+
+        <h2>Data Visualization</h2>
+        
+        <pre><code>import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Line chart
+plt.figure(figsize=(10, 6))
+plt.plot(df['date'], df['sales'])
+plt.title('Sales Over Time')
+plt.xlabel('Date')
+plt.ylabel('Sales')
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.savefig('sales_chart.png')
+plt.show()
+
+# Bar chart
+category_counts = df['category'].value_counts()
+plt.bar(category_counts.index, category_counts.values)
+plt.title('Sales by Category')
+plt.xlabel('Category')
+plt.ylabel('Count')
+plt.show()
+
+# Scatter plot
+plt.scatter(df['price'], df['sales'])
+plt.title('Price vs Sales')
+plt.xlabel('Price')
+plt.ylabel('Sales')
+plt.show()
+
+# Heatmap
+sns.heatmap(correlation, annot=True, cmap='coolwarm')
+plt.title('Correlation Heatmap')
+plt.show()</code></pre>
+
+        <h2>Real-World Example: Sales Analysis</h2>
+        
+        <pre><code># Load sales data
+df = pd.read_csv('sales_data.csv')
+
+# Clean data
+df['date'] = pd.to_datetime(df['date'])
+df = df.dropna()
+
+# Analyze monthly sales
+df['month'] = df['date'].dt.to_period('M')
+monthly_sales = df.groupby('month')['revenue'].sum()
+
+# Find top products
+top_products = df.groupby('product')['revenue'].sum().nlargest(10)
+
+# Analyze by region
+regional_sales = df.groupby('region')['revenue'].agg(['sum', 'mean', 'count'])
+
+# Visualize
+fig, axes = plt.subplots(2, 2, figsize=(15, 10))
+
+monthly_sales.plot(ax=axes[0, 0], title='Monthly Sales')
+top_products.plot(kind='bar', ax=axes[0, 1], title='Top 10 Products')
+regional_sales['sum'].plot(kind='pie', ax=axes[1, 0], title='Sales by Region')
+sns.boxplot(data=df, x='region', y='revenue', ax=axes[1, 1])
+axes[1, 1].set_title('Revenue Distribution by Region')
+
+plt.tight_layout()
+plt.savefig('sales_analysis.png')
+plt.show()</code></pre>
+
+        <div class="tip">
+            <strong>💡 Pro Tip:</strong> Use pandas profiling for automatic EDA:
+            <pre><code>pip install pandas-profiling
+import pandas_profiling as pp
+profile = pp.ProfileReport(df)
+profile.to_file('report.html')</code></pre>
+        </div>
+
+        <h2>Conclusion</h2>
+        
+        <p>Data analysis with Python is powerful and accessible. With pandas, numpy, and matplotlib, you can analyze any dataset and create insightful visualizations. Start with simple projects and gradually tackle more complex analyses.</p>
+    </article>
+</body>
+</html>
