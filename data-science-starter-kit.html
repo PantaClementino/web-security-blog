@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Science Starter Kit - 15 Scripts Python para Análise de Dados</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        .hero { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 80px 20px; text-align: center; }
+        .hero h1 { font-size: 3em; margin-bottom: 20px; }
+        .hero p { font-size: 1.3em; margin-bottom: 30px; opacity: 0.95; }
+        .cta-button { display: inline-block; background: #ff6b6b; color: white; padding: 18px 40px; text-decoration: none; border-radius: 50px; font-size: 1.2em; font-weight: bold; transition: transform 0.3s; }
+        .cta-button:hover { transform: translateY(-3px); }
+        
+        .features { padding: 80px 20px; background: #f8f9fa; }
+        .features h2 { text-align: center; font-size: 2.5em; margin-bottom: 50px; color: #2c3e50; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .feature-card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .feature-card h3 { color: #f5576c; margin-bottom: 15px; font-size: 1.5em; }
+        .feature-card ul { list-style: none; }
+        .feature-card li { padding: 8px 0; padding-left: 25px; position: relative; }
+        .feature-card li:before { content: "✓"; position: absolute; left: 0; color: #27ae60; font-weight: bold; }
+        
+        .scripts { padding: 80px 20px; }
+        .scripts h2 { text-align: center; font-size: 2.5em; margin-bottom: 50px; color: #2c3e50; }
+        .script-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; }
+        .script-item { background: #f8f9fa; padding: 20px; border-radius: 8px; border-left: 4px solid #f5576c; }
+        .script-item h4 { color: #f5576c; margin-bottom: 10px; }
+        
+        .pricing { padding: 80px 20px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; text-align: center; }
+        .pricing h2 { font-size: 2.5em; margin-bottom: 30px; }
+        .price-box { background: white; color: #333; padding: 50px; border-radius: 15px; max-width: 500px; margin: 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .price-old { text-decoration: line-through; color: #999; font-size: 1.5em; }
+        .price-new { font-size: 4em; color: #f5576c; font-weight: bold; margin: 20px 0; }
+        .price-features { text-align: left; margin: 30px 0; }
+        .price-features li { padding: 10px 0; padding-left: 30px; position: relative; }
+        .price-features li:before { content: "✓"; position: absolute; left: 0; color: #27ae60; font-weight: bold; font-size: 1.3em; }
+        
+        footer { background: #2c3e50; color: white; text-align: center; padding: 40px 20px; }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="container">
+            <h1>📊 Data Science Starter Kit</h1>
+            <p>15 Scripts Python Prontos para Análise de Dados e Visualização</p>
+            <a href="#comprar" class="cta-button">Quero Começar Agora →</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2>O Que Você Vai Receber</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>📚 Guia Completo</h3>
+                    <ul>
+                        <li>15 scripts comentados linha por linha</li>
+                        <li>Conceitos de data science explicados</li>
+                        <li>Exemplos com datasets reais</li>
+                        <li>Boas práticas de análise</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>💻 15 Scripts Prontos</h3>
+                    <ul>
+                        <li>Análise estatística descritiva</li>
+                        <li>Correlação e regressão</li>
+                        <li>Testes de hipótese</li>
+                        <li>Visualização de dados</li>
+                        <li>Machine learning básico</li>
+                        <li>Clustering (K-means)</li>
+                        <li>PCA e redução de dimensionalidade</li>
+                        <li>Séries temporais</li>
+                        <li>Feature engineering</li>
+                        <li>Data cleaning avançado</li>
+                        <li>EDA automático</li>
+                        <li>Relatórios automatizados</li>
+                        <li>Dashboard com Plotly</li>
+                        <li>Exportação para Excel/PDF</li>
+                        <li>Automação de pipelines</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>🎁 Bônus Exclusivos</h3>
+                    <ul>
+                        <li>5 datasets para prática</li>
+                        <li>Notebooks Jupyter completos</li>
+                        <li>Cheatsheet de pandas/numpy</li>
+                        <li>Acesso vitalício a atualizações</li>
+                        <li>Suporte por email por 3 meses</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="scripts">
+        <div class="container">
+            <h2>Os 15 Scripts Incluídos</h2>
+            <div class="script-list">
+                <div class="script-item">
+                    <h4>1. Análise Estatística Descritiva</h4>
+                    <p>Média, mediana, desvio padrão, quartis, histogramas</p>
+                </div>
+                <div class="script-item">
+                    <h4>2. Correlação e Regressão</h4>
+                    <p>Matriz de correlação, regressão linear e polinomial</p>
+                </div>
+                <div class="script-item">
+                    <h4>3. Testes de Hipótese</h4>
+                    <p>T-test, chi-square, ANOVA, testes não-paramétricos</p>
+                </div>
+                <div class="script-item">
+                    <h4>4. Visualização de Dados</h4>
+                    <p>Gráficos com matplotlib, seaborn, plotly</p>
+                </div>
+                <div class="script-item">
+                    <h4>5. Machine Learning Básico</h4>
+                    <p>Classificação e regressão com scikit-learn</p>
+                </div>
+                <div class="script-item">
+                    <h4>6. Clustering (K-means)</h4>
+                    <p>Agrupamento automático de dados</p>
+                </div>
+                <div class="script-item">
+                    <h4>7. PCA e Redução de Dimensionalidade</h4>
+                    <p>Análise de componentes principais</p>
+                </div>
+                <div class="script-item">
+                    <h4>8. Séries Temporais</h4>
+                    <p>Análise e previsão de dados temporais</p>
+                </div>
+                <div class="script-item">
+                    <h4>9. Feature Engineering</h4>
+                    <p>Criação e seleção de features</p>
+                </div>
+                <div class="script-item">
+                    <h4>10. Data Cleaning Avançado</h4>
+                    <p>Tratamento de missing values, outliers, encoding</p>
+                </div>
+                <div class="script-item">
+                    <h4>11. EDA Automático</h4>
+                    <p>Análise exploratória automatizada com pandas-profiling</p>
+                </div>
+                <div class="script-item">
+                    <h4>12. Relatórios Automatizados</h4>
+                    <p>Geração de relatórios em PDF/HTML</p>
+                </div>
+                <div class="script-item">
+                    <h4>13. Dashboard com Plotly</h4>
+                    <p>Dashboards interativos para web</p>
+                </div>
+                <div class="script-item">
+                    <h4>14. Exportação para Excel/PDF</h4>
+                    <p>Exporta análises para formatos profissionais</p>
+                </div>
+                <div class="script-item">
+                    <h4>15. Automação de Pipelines</h4>
+                    <p>Pipelines completos de dados automatizados</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing" id="comprar">
+        <div class="container">
+            <h2>Oferta Especial de Lançamento</h2>
+            <div class="price-box">
+                <p class="price-old">De €79</p>
+                <p class="price-new">€19</p>
+                <p style="color: #666; margin-bottom: 20px;">Pagamento único - Acesso vitalício</p>
+                <ul class="price-features">
+                    <li>15 scripts Python prontos</li>
+                    <li>Guia completo de data science</li>
+                    <li>5 datasets para prática</li>
+                    <li>Notebooks Jupyter completos</li>
+                    <li>Acesso vitalício a atualizações</li>
+                    <li>Suporte por email por 3 meses</li>
+                    <li>Garantia de 30 dias</li>
+                </ul>
+                <a href="https://gilmend.gumroad.com/l/data-science-kit" class="cta-button" style="background: #f5576c;">Comprar Agora →</a>
+                <p style="margin-top: 20px; color: #999; font-size: 0.9em;">✓ Garantia de 30 dias - Satisfação ou dinheiro de volta</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Data Science Starter Kit. Todos os direitos reservados.</p>
+            <p style="margin-top: 10px; opacity: 0.7;">Contato: suporte@automation.com</p>
+        </div>
+    </footer>
+</body>
+</html>
