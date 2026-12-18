@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Tutorial para Iniciantes: Aprenda Python do Zero em 2024</title>
+    <meta name="description" content="Tutorial completo de Python para iniciantes. Aprenda Python do zero com exemplos práticos, exercícios e projetos reais. Guia passo a passo atualizado para 2024.">
+    <meta name="keywords" content="python tutorial, aprender python, python para iniciantes, curso python, python básico, programação python">
+    <meta name="author" content="TechGadgetsPro">
+    <link rel="canonical" href="https://pantaclementino.github.io/web-security-blog/blog/python-tutorial-beginners.html">
+    
+    <meta property="og:title" content="Python Tutorial para Iniciantes: Aprenda Python do Zero">
+    <meta property="og:description" content="Tutorial completo de Python para iniciantes. Aprenda do zero com exemplos práticos e projetos reais.">
+    <meta property="og:type" content="article">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.8; color: #333; background: #f5f5f5; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 40px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        header { border-bottom: 3px solid #3776ab; padding-bottom: 30px; margin-bottom: 40px; }
+        h1 { font-size: 2.5em; color: #3776ab; margin-bottom: 15px; line-height: 1.2; }
+        .meta { color: #7f8c8d; font-size: 0.95em; margin-bottom: 20px; }
+        .intro { font-size: 1.2em; color: #555; background: #f8f9fa; padding: 20px; border-left: 4px solid #3776ab; margin-bottom: 30px; }
+        h2 { font-size: 2em; color: #3776ab; margin-top: 50px; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #e0e0e0; }
+        h3 { font-size: 1.5em; color: #2c3e50; margin-top: 35px; margin-bottom: 15px; }
+        p { margin-bottom: 20px; text-align: justify; }
+        pre { background: #2d3748; color: #e2e8f0; padding: 20px; border-radius: 8px; overflow-x: auto; margin: 25px 0; font-size: 0.9em; line-height: 1.6; }
+        code { font-family: 'Consolas', monospace; background: #edf2f7; padding: 2px 6px; border-radius: 3px; color: #e53e3e; }
+        pre code { background: transparent; color: inherit; padding: 0; }
+        ul, ol { margin-left: 30px; margin-bottom: 20px; }
+        li { margin-bottom: 10px; }
+        .highlight-box { background: linear-gradient(135deg, #3776ab 0%, #ffd43b 100%); color: white; padding: 30px; border-radius: 10px; margin: 40px 0; text-align: center; }
+        .highlight-box h3 { color: white; font-size: 1.8em; margin-bottom: 15px; }
+        .cta-button { display: inline-block; background: #ffd43b; color: #3776ab; padding: 15px 40px; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 1.1em; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(255, 212, 59, 0.4); }
+        .cta-button:hover { background: #ffc107; transform: translateY(-2px); }
+        .tip-box { background: #d1ecf1; border-left: 4px solid #17a2b8; padding: 20px; margin: 20px 0; border-radius: 5px; }
+        .warning-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 20px; margin: 20px 0; border-radius: 5px; }
+        .success-box { background: #d4edda; border-left: 4px solid #28a745; padding: 20px; margin: 20px 0; border-radius: 5px; }
+        footer { margin-top: 60px; padding-top: 30px; border-top: 2px solid #e0e0e0; text-align: center; color: #7f8c8d; }
+        @media (max-width: 768px) { .container { padding: 20px; } h1 { font-size: 1.8em; } h2 { font-size: 1.5em; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐍 Python Tutorial para Iniciantes: Aprenda Python do Zero em 2024</h1>
+            <div class="meta">
+                <span>Publicado: 18 de Dezembro, 2024</span> | 
+                <span>Tempo de leitura: 30 minutos</span> | 
+                <span>Categoria: Python, Programação</span>
+            </div>
+        </header>
+        
+        <div class="intro">
+            <p>Bem-vindo ao tutorial completo de Python para iniciantes! Neste guia passo a passo, você vai aprender Python do zero, desde os conceitos básicos até projetos práticos. Não importa se você nunca programou antes - vamos começar juntos!</p>
+        </div>
+        
+        <h2>Por Que Aprender Python em 2024?</h2>
+        
+        <p>Python é uma das linguagens de programação mais populares e versáteis do mundo. Aqui estão algumas razões para aprender Python:</p>
+        
+        <ul>
+            <li><strong>Fácil de aprender:</strong> Sintaxe clara e legível, perfeita para iniciantes</li>
+            <li><strong>Versátil:</strong> Usado em web development, data science, IA, automação e muito mais</li>
+            <li><strong>Alta demanda:</strong> Uma das linguagens mais procuradas no mercado de trabalho</li>
+            <li><strong>Comunidade gigante:</strong> Milhões de desenvolvedores e bibliotecas prontas</li>
+            <li><strong>Salários atrativos:</strong> Desenvolvedores Python estão entre os mais bem pagos</li>
+        </ul>
+        
+        <div class="tip-box">
+            <strong>💡 Dica:</strong> Python é usado por empresas como Google, Netflix, Instagram, Spotify e NASA. Aprender Python abre portas para diversas carreiras!
+        </div>
+        
+        <h2>Capítulo 1: Instalando Python</h2>
+        
+        <h3>Passo 1: Baixar Python</h3>
+        
+        <p>Antes de começar a programar, você precisa instalar Python no seu computador:</p>
+        
+        <ol>
+            <li>Acesse <a href="https://python.org" target="_blank">python.org</a></li>
+            <li>Clique em "Downloads" e selecione a versão mais recente (Python 3.12 ou superior)</li>
+            <li>Baixar o instalador para seu sistema operacional (Windows, Mac ou Linux)</li>
+            <li>Executar o instalador</li>
+        </ol>
+        
+        <div class="warning-box">
+            <strong>⚠️ Importante para Windows:</strong> Durante a instalação, marque a opção "Add Python to PATH" para usar Python de qualquer lugar no terminal.
+        </div>
+        
+        <h3>Passo 2: Verificar Instalação</h3>
+        
+        <p>Abra o terminal (ou Prompt de Comando no Windows) e digite:</p>
+        
+        <pre><code>python --version</code></pre>
+        
+        <p>Você deve ver algo como:</p>
+        
+        <pre><code>Python 3.12.0</code></pre>
+        
+        <div class="success-box">
+            <strong>✅ Sucesso!</strong> Se você viu a versão do Python, a instalação foi bem-sucedida!
+        </div>
+        
+        <h3>Passo 3: Escolher um Editor de Código</h3>
+        
+        <p>Para escrever código Python, você precisa de um editor de código. Recomendações:</p>
+        
+        <ul>
+            <li><strong>VS Code:</strong> Gratuito, leve e poderoso (recomendado)</li>
+            <li><strong>PyCharm:</strong> IDE completa para Python (versão Community é gratuita)</li>
+            <li><strong>Sublime Text:</strong> Leve e rápido</li>
+            <li><strong>Thonny:</strong> Perfeito para iniciantes absolutos</li>
+        </ul>
+        
+        <h2>Capítulo 2: Seu Primeiro Programa Python</h2>
+        
+        <h3>Hello World!</h3>
+        
+        <p>Vamos criar seu primeiro programa Python. Abra seu editor de código e crie um arquivo chamado <code>hello.py</code>:</p>
+        
+        <pre><code># Meu primeiro programa Python
+print("Hello, World!")
+print("Bem-vindo ao Python!")</code></pre>
+        
+        <p>Salve o arquivo e execute no terminal:</p>
+        
+        <pre><code>python hello.py</code></pre>
+        
+        <p>Você deve ver:</p>
+        
+        <pre><code>Hello, World!
+Bem-vindo ao Python!</code></pre>
+        
+        <div class="tip-box">
+            <strong>💡 O que aconteceu?</strong> A função <code>print()</code> exibe texto na tela. Os textos entre aspas são chamados de "strings".
+        </div>
+        
+        <h2>Capítulo 3: Variáveis e Tipos de Dados</h2>
+        
+        <h3>O que são Variáveis?</h3>
+        
+        <p>Variáveis são como "caixas" que armazenam informações. Em Python, criar variáveis é simples:</p>
+        
+        <pre><code># Criando variáveis
+nome = "Maria"
+idade = 25
+altura = 1.65
+estudante = True
+
+# Exibindo variáveis
+print(nome)
+print(idade)
+print(altura)
+print(estudante)</code></pre>
+        
+        <h3>Tipos de Dados em Python</h3>
+        
+        <p>Python tem vários tipos de dados:</p>
+        
+        <ul>
+            <li><strong>String (str):</strong> Textos - <code>"Olá"</code>, <code>'Python'</code></li>
+            <li><strong>Integer (int):</strong> Números inteiros - <code>10</code>, <code>-5</code>, <code>1000</code></li>
+            <li><strong>Float:</strong> Números decimais - <code>3.14</code>, <code>-2.5</code>, <code>0.001</code></li>
+            <li><strong>Boolean (bool):</strong> Verdadeiro ou Falso - <code>True</code>, <code>False</code></li>
+        </ul>
+        
+        <pre><code># Exemplos de tipos de dados
+texto = "Python é incrível"  # String
+numero_inteiro = 42  # Integer
+numero_decimal = 3.14159  # Float
+verdadeiro = True  # Boolean
+
+# Verificando o tipo
+print(type(texto))  # &lt;class 'str'&gt;
+print(type(numero_inteiro))  # &lt;class 'int'&gt;
+print(type(numero_decimal))  # &lt;class 'float'&gt;
+print(type(verdadeiro))  # &lt;class 'bool'&gt;</code></pre>
+        
+        <h2>Capítulo 4: Operações Matemáticas</h2>
+        
+        <h3>Operadores Aritméticos</h3>
+        
+        <p>Python pode fazer cálculos matemáticos facilmente:</p>
+        
+        <pre><code># Operações básicas
+soma = 10 + 5  # 15
+subtracao = 10 - 5  # 5
+multiplicacao = 10 * 5  # 50
+divisao = 10 / 3  # 3.333...
+divisao_inteira = 10 // 3  # 3 (sem decimal)
+resto = 10 % 3  # 1 (resto da divisão)
+potencia = 2 ** 3  # 8 (2 elevado a 3)
+
+print(f"Soma: {soma}")
+print(f"Subtração: {subtracao}")
+print(f"Multiplicação: {multiplicacao}")
+print(f"Divisão: {divisao}")
+print(f"Divisão inteira: {divisao_inteira}")
+print(f"Resto: {resto}")
+print(f"Potência: {potencia}")</code></pre>
+        
+        <h3>Exercício Prático: Calculadora de IMC</h3>
+        
+        <pre><code># Calculadora de IMC (Índice de Massa Corporal)
+peso = 70  # kg
+altura = 1.75  # metros
+
+# Fórmula do IMC: peso / (altura * altura)
+imc = peso / (altura ** 2)
+
+print(f"Seu IMC é: {imc:.2f}")
+
+# Classificação
+if imc &lt; 18.5:
+    print("Classificação: Abaixo do peso")
+elif imc &lt; 25:
+    print("Classificação: Peso normal")
+elif imc &lt; 30:
+    print("Classificação: Sobrepeso")
+else:
+    print("Classificação: Obesidade")</code></pre>
+        
+        <h2>Capítulo 5: Entrada de Dados do Usuário</h2>
+        
+        <h3>Função input()</h3>
+        
+        <p>Para receber dados do usuário, usamos a função <code>input()</code>:</p>
+        
+        <pre><code># Recebendo dados do usuário
+nome = input("Qual é o seu nome? ")
+idade = input("Qual é a sua idade? ")
+
+print(f"Olá, {nome}! Você tem {idade} anos.")</code></pre>
+        
+        <div class="warning-box">
+            <strong>⚠️ Atenção:</strong> A função <code>input()</code> sempre retorna uma string. Se você precisa de um número, deve converter:
+        </div>
+        
+        <pre><code># Convertendo string para número
+idade_texto = input("Digite sua idade: ")
+idade_numero = int(idade_texto)  # Converte para inteiro
+
+# Ou em uma linha
+idade = int(input("Digite sua idade: "))
+
+print(f"Daqui a 10 anos você terá {idade + 10} anos!")</code></pre>
+        
+        <h2>Capítulo 6: Estruturas Condicionais (if/else)</h2>
+        
+        <h3>Tomando Decisões no Código</h3>
+        
+        <p>Condicionais permitem que seu programa tome decisões:</p>
+        
+        <pre><code># Exemplo simples
+idade = 18
+
+if idade >= 18:
+    print("Você é maior de idade!")
+else:
+    print("Você é menor de idade!")</code></pre>
+        
+        <h3>if/elif/else</h3>
+        
+        <p>Para múltiplas condições, usamos <code>elif</code>:</p>
+        
+        <pre><code># Sistema de notas
+nota = 85
+
+if nota >= 90:
+    print("Conceito: A (Excelente)")
+elif nota >= 80:
+    print("Conceito: B (Muito bom)")
+elif nota >= 70:
+    print("Conceito: C (Bom)")
+elif nota >= 60:
+    print("Conceito: D (Regular)")
+else:
+    print("Conceito: F (Reprovado)")</code></pre>
+        
+        <h3>Operadores de Comparação</h3>
+        
+        <ul>
+            <li><code>==</code> : Igual a</li>
+            <li><code>!=</code> : Diferente de</li>
+            <li><code>&gt;</code> : Maior que</li>
+            <li><code>&lt;</code> : Menor que</li>
+            <li><code>&gt;=</code> : Maior ou igual a</li>
+            <li><code>&lt;=</code> : Menor ou igual a</li>
+        </ul>
+        
+        <h3>Operadores Lógicos</h3>
+        
+        <pre><code># and (e) - ambas condições devem ser verdadeiras
+idade = 25
+tem_carteira = True
+
+if idade >= 18 and tem_carteira:
+    print("Pode dirigir!")
+
+# or (ou) - pelo menos uma condição deve ser verdadeira
+estudante = False
+idoso = True
+
+if estudante or idoso:
+    print("Tem direito a desconto!")
+
+# not (não) - inverte o valor
+chovendo = False
+
+if not chovendo:
+    print("Podemos sair!")</code></pre>
+        
+        <h2>Capítulo 7: Loops (Repetições)</h2>
+        
+        <h3>Loop for</h3>
+        
+        <p>O loop <code>for</code> repete um bloco de código um número específico de vezes:</p>
+        
+        <pre><code># Contando de 1 a 5
+for i in range(1, 6):
+    print(i)
+
+# Resultado:
+# 1
+# 2
+# 3
+# 4
+# 5</code></pre>
+        
+        <h3>Iterando sobre listas</h3>
+        
+        <pre><code># Lista de frutas
+frutas = ["maçã", "banana", "laranja", "uva"]
+
+for fruta in frutas:
+    print(f"Eu gosto de {fruta}")</code></pre>
+        
+        <h3>Loop while</h3>
+        
+        <p>O loop <code>while</code> repete enquanto uma condição for verdadeira:</p>
+        
+        <pre><code># Contagem regressiva
+contador = 5
+
+while contador > 0:
+    print(contador)
+    contador -= 1  # Diminui 1
+
+print("Decolagem!")</code></pre>
+        
+        <div class="warning-box">
+            <strong>⚠️ Cuidado:</strong> Loops infinitos podem travar seu programa. Sempre certifique-se de que a condição do <code>while</code> eventualmente se tornará falsa!
+        </div>
+        
+        <h2>Capítulo 8: Funções</h2>
+        
+        <h3>Criando suas Próprias Funções</h3>
+        
+        <p>Funções são blocos de código reutilizáveis:</p>
+        
+        <pre><code># Definindo uma função
+def saudacao(nome):
+    print(f"Olá, {nome}! Bem-vindo ao Python!")
+
+# Chamando a função
+saudacao("Maria")
+saudacao("João")</code></pre>
+        
+        <h3>Funções com retorno</h3>
+        
+        <pre><code># Função que retorna um valor
+def somar(a, b):
+    resultado = a + b
+    return resultado
+
+# Usando a função
+soma = somar(5, 3)
+print(f"5 + 3 = {soma}")
+
+# Ou diretamente
+print(f"10 + 20 = {somar(10, 20)}")</code></pre>
+        
+        <h3>Funções com valor padrão</h3>
+        
+        <pre><code># Função com parâmetro opcional
+def apresentar(nome, idioma="português"):
+    if idioma == "português":
+        print(f"Olá, {nome}!")
+    elif idioma == "inglês":
+        print(f"Hello, {nome}!")
+    elif idioma == "espanhol":
+        print(f"Hola, {nome}!")
+
+apresentar("Maria")  # Olá, Maria!
+apresentar("John", "inglês")  # Hello, John!</code></pre>
+        
+        <h2>Capítulo 9: Listas</h2>
+        
+        <h3>O que são Listas?</h3>
+        
+        <p>Listas armazenam múltiplos valores em uma única variável:</p>
+        
+        <pre><code># Criando uma lista
+numeros = [1, 2, 3, 4, 5]
+frutas = ["maçã", "banana", "laranja"]
+misto = [1, "texto", 3.14, True]
+
+# Acessando elementos
+print(numeros[0])  # Primeiro elemento: 1
+print(numeros[2])  # Terceiro elemento: 3
+print(numeros[-1])  # Último elemento: 5</code></pre>
+        
+        <h3>Operações com Listas</h3>
+        
+        <pre><code>frutas = ["maçã", "banana", "laranja"]
+
+# Adicionando elementos
+frutas.append("uva")  # Adiciona no final
+frutas.insert(1, "morango")  # Adiciona na posição 1
+
+# Removendo elementos
+frutas.remove("banana")  # Remove pelo valor
+frutas.pop()  # Remove o último elemento
+del frutas[0]  # Remove pelo índice
+
+# Tamanho da lista
+print(f"Total de frutas: {len(frutas)}")
+
+# Ordenando
+numeros = [3, 1, 4, 1, 5, 9]
+numeros.sort()  # Ordena em ordem crescente
+print(numeros)  # [1, 1, 3, 4, 5, 9]</code></pre>
+        
+        <h2>Capítulo 10: Dicionários</h2>
+        
+        <h3>O que são Dicionários?</h3>
+        
+        <p>Dicionários armazenam pares de chave-valor:</p>
+        
+        <pre><code># Criando um dicionário
+pessoa = {
+    "nome": "Maria",
+    "idade": 25,
+    "cidade": "São Paulo",
+    "profissao": "Desenvolvedora"
+}
+
+# Acessando valores
+print(pessoa["nome"])  # Maria
+print(pessoa["idade"])  # 25
+
+# Adicionando/alterando valores
+pessoa["email"] = "maria@email.com"
+pessoa["idade"] = 26
+
+# Removendo
+del pessoa["cidade"]
+
+# Verificando se chave existe
+if "nome" in pessoa:
+    print(f"Nome encontrado: {pessoa['nome']}")</code></pre>
+        
+        <h2>Projeto Final: Sistema de Cadastro Simples</h2>
+        
+        <p>Vamos criar um sistema simples de cadastro de usuários:</p>
+        
+        <pre><code># Sistema de Cadastro Simples
+usuarios = []
+
+def cadastrar_usuario():
+    nome = input("Digite o nome: ")
+    idade = int(input("Digite a idade: "))
+    email = input("Digite o email: ")
+    
+    usuario = {
+        "nome": nome,
+        "idade": idade,
+        "email": email
+    }
+    
+    usuarios.append(usuario)
+    print(f"Usuário {nome} cadastrado com sucesso!\n")
+
+def listar_usuarios():
+    if len(usuarios) == 0:
+        print("Nenhum usuário cadastrado.\n")
+        return
+    
+    print("=== Lista de Usuários ===")
+    for i, usuario in enumerate(usuarios, 1):
+        print(f"{i}. {usuario['nome']} - {usuario['idade']} anos - {usuario['email']}")
+    print()
+
+def menu():
+    while True:
+        print("=== Sistema de Cadastro ===")
+        print("1. Cadastrar usuário")
+        print("2. Listar usuários")
+        print("3. Sair")
+        
+        opcao = input("Escolha uma opção: ")
+        
+        if opcao == "1":
+            cadastrar_usuario()
+        elif opcao == "2":
+            listar_usuarios()
+        elif opcao == "3":
+            print("Obrigado por usar o sistema!")
+            break
+        else:
+            print("Opção inválida!\n")
+
+# Executar o programa
+menu()</code></pre>
+        
+        <div class="highlight-box">
+            <h3>🚀 Quer Dominar Python de Vez?</h3>
+            <p>Obtenha nosso Python Automation Toolkit com 50 scripts prontos para usar e acelere seu aprendizado!</p>
+            <a href="https://gilmend.gumroad.com/l/ijenps" class="cta-button">Obter Python Toolkit →</a>
+        </div>
+        
+        <h2>Próximos Passos</h2>
+        
+        <p>Parabéns! Você aprendeu os fundamentos de Python. Aqui estão alguns próximos passos:</p>
+        
+        <ol>
+            <li><strong>Pratique diariamente:</strong> Faça exercícios e pequenos projetos</li>
+            <li><strong>Leia código de outros:</strong> Veja projetos no GitHub</li>
+            <li><strong>Construa projetos:</strong> Crie calculadoras, jogos, automações</li>
+            <li><strong>Aprenda bibliotecas:</strong> Requests, Pandas, Flask, Django</li>
+            <li><strong>Participe da comunidade:</strong> Stack Overflow, Reddit, Discord</li>
+        </ol>
+        
+        <h2>Recursos para Continuar Aprendendo</h2>
+        
+        <ul>
+            <li><a href="https://docs.python.org/3/" target="_blank">Documentação Oficial do Python</a></li>
+            <li><a href="https://www.python.org/dev/peps/pep-0008/" target="_blank">PEP 8 - Guia de Estilo</a></li>
+            <li><a href="https://realpython.com" target="_blank">Real Python - Tutoriais Avançados</a></li>
+            <li><a href="https://leetcode.com" target="_blank">LeetCode - Pratique Algoritmos</a></li>
+        </ul>
+        
+        <footer>
+            <p>© 2024 TechGadgetsPro. Todos os direitos reservados.</p>
+            <p>
+                <a href="https://pantaclementino.github.io/web-security-blog/">Home</a> | 
+                <a href="https://pantaclementino.github.io/web-security-blog/blog/">Blog</a> | 
+                <a href="https://gilmend.gumroad.com/l/ijenps">Python Toolkit</a>
+            </p>
+        </footer>
+    </div>
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Python Tutorial para Iniciantes: Aprenda Python do Zero em 2024",
+        "description": "Tutorial completo de Python para iniciantes. Aprenda Python do zero com exemplos práticos, exercícios e projetos reais.",
+        "author": {
+            "@type": "Organization",
+            "name": "TechGadgetsPro"
+        },
+        "datePublished": "2024-12-18",
+        "dateModified": "2024-12-18"
+    }
+    </script>
+</body>
+</html>
