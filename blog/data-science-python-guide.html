@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Science with Python: Complete Guide for Beginners 2024</title>
+    <meta name="description" content="Learn data science with Python from scratch. Complete guide covering pandas, numpy, matplotlib, scikit-learn, and real-world projects. Start your data science journey today.">
+    <meta name="keywords" content="data science, python, pandas, numpy, matplotlib, machine learning, data analysis, beginner guide">
+    <meta name="author" content="TechGadgetsPro">
+    <link rel="canonical" href="https://pantaclementino.github.io/web-security-blog/blog/data-science-python-guide.html">
+    
+    <meta property="og:title" content="Data Science with Python: Complete Guide for Beginners 2024">
+    <meta property="og:description" content="Learn data science with Python from scratch. Complete guide covering pandas, numpy, matplotlib, and real-world projects.">
+    <meta property="og:type" content="article">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.8; color: #333; background: #f5f5f5; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 40px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        header { border-bottom: 3px solid #007bff; padding-bottom: 30px; margin-bottom: 40px; }
+        h1 { font-size: 2.5em; color: #2c3e50; margin-bottom: 15px; line-height: 1.2; }
+        .meta { color: #7f8c8d; font-size: 0.95em; margin-bottom: 20px; }
+        .intro { font-size: 1.2em; color: #555; background: #f8f9fa; padding: 20px; border-left: 4px solid #007bff; margin-bottom: 30px; }
+        h2 { font-size: 2em; color: #2c3e50; margin-top: 50px; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #e0e0e0; }
+        h3 { font-size: 1.5em; color: #34495e; margin-top: 35px; margin-bottom: 15px; }
+        p { margin-bottom: 20px; text-align: justify; }
+        pre { background: #2d3748; color: #e2e8f0; padding: 20px; border-radius: 8px; overflow-x: auto; margin: 25px 0; font-size: 0.9em; line-height: 1.6; }
+        code { font-family: 'Consolas', monospace; background: #edf2f7; padding: 2px 6px; border-radius: 3px; color: #e53e3e; }
+        pre code { background: transparent; color: inherit; padding: 0; }
+        ul, ol { margin-left: 30px; margin-bottom: 20px; }
+        li { margin-bottom: 10px; }
+        .highlight-box { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 10px; margin: 40px 0; text-align: center; }
+        .highlight-box h3 { color: white; font-size: 1.8em; margin-bottom: 15px; }
+        .cta-button { display: inline-block; background: #ff6b6b; color: white; padding: 15px 40px; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 1.1em; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4); }
+        .cta-button:hover { background: #ff5252; transform: translateY(-2px); }
+        .tip-box { background: #d1ecf1; border-left: 4px solid #17a2b8; padding: 20px; margin: 20px 0; border-radius: 5px; }
+        .warning-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 20px; margin: 20px 0; border-radius: 5px; }
+        footer { margin-top: 60px; padding-top: 30px; border-top: 2px solid #e0e0e0; text-align: center; color: #7f8c8d; }
+        @media (max-width: 768px) { .container { padding: 20px; } h1 { font-size: 1.8em; } h2 { font-size: 1.5em; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Data Science with Python: Complete Guide for Beginners 2024</h1>
+            <div class="meta">
+                <span>Published: December 18, 2024</span> | 
+                <span>Reading time: 35 minutes</span> | 
+                <span>Category: Data Science, Python</span>
+            </div>
+        </header>
+        
+        <div class="intro">
+            <p>Data science is transforming every industry, from healthcare to finance, marketing to technology. Python has become the language of choice for data scientists due to its simplicity, powerful libraries, and active community. This comprehensive guide will take you from zero to hero in data science with Python.</p>
+        </div>
+        
+        <h2>Why Python for Data Science?</h2>
+        
+        <p>Python dominates the data science landscape for several compelling reasons:</p>
+        
+        <ul>
+            <li><strong>Easy to Learn:</strong> Clean, readable syntax that's beginner-friendly</li>
+            <li><strong>Rich Ecosystem:</strong> Thousands of libraries for every data task</li>
+            <li><strong>Community Support:</strong> Massive community with endless resources</li>
+            <li><strong>Versatility:</strong> From data analysis to machine learning and deployment</li>
+            <li><strong>Industry Standard:</strong> Used by Google, Facebook, Netflix, and more</li>
+        </ul>
+        
+        <h2>Chapter 1: Setting Up Your Environment</h2>
+        
+        <h3>Installing Python and Essential Libraries</h3>
+        
+        <p>First, install Python 3.8 or higher from <a href="https://python.org">python.org</a>. Then install the essential data science libraries:</p>
+        
+        <pre><code># Install core data science libraries
+pip install numpy pandas matplotlib seaborn scikit-learn jupyter
+
+# Install additional useful libraries
+pip install scipy statsmodels plotly</code></pre>
+        
+        <div class="tip-box">
+            <strong>💡 Pro Tip:</strong> Use Anaconda Distribution instead of vanilla Python. It comes with all data science libraries pre-installed and includes Jupyter Notebook.
+        </div>
+        
+        <h3>Jupyter Notebook: Your Data Science Workspace</h3>
+        
+        <p>Jupyter Notebook is the standard environment for data science. Launch it:</p>
+        
+        <pre><code>jupyter notebook</code></pre>
+        
+        <p>This opens a web interface where you can write and execute Python code interactively, perfect for data exploration and analysis.</p>
+        
+        <h2>Chapter 2: NumPy - The Foundation</h2>
+        
+        <h3>Understanding NumPy Arrays</h3>
+        
+        <p>NumPy is the foundation of numerical computing in Python. It provides powerful array objects and mathematical functions.</p>
+        
+        <pre><code>import numpy as np
+
+# Create arrays
+array_1d = np.array([1, 2, 3, 4, 5])
+array_2d = np.array([[1, 2, 3], [4, 5, 6]])
+
+# Array operations
+print("Sum:", np.sum(array_1d))
+print("Mean:", np.mean(array_1d))
+print("Standard Deviation:", np.std(array_1d))
+
+# Array slicing
+print("First 3 elements:", array_1d[:3])
+print("Last 2 elements:", array_1d[-2:])
+
+# Broadcasting
+array_scaled = array_1d * 2
+print("Scaled array:", array_scaled)</code></pre>
+        
+        <h3>NumPy for Linear Algebra</h3>
+        
+        <pre><code># Matrix operations
+matrix_a = np.array([[1, 2], [3, 4]])
+matrix_b = np.array([[5, 6], [7, 8]])
+
+# Matrix multiplication
+result = np.dot(matrix_a, matrix_b)
+print("Matrix multiplication:\n", result)
+
+# Matrix inverse
+inverse = np.linalg.inv(matrix_a)
+print("Matrix inverse:\n", inverse)
+
+# Eigenvalues and eigenvectors
+eigenvalues, eigenvectors = np.linalg.eig(matrix_a)
+print("Eigenvalues:", eigenvalues)
+print("Eigenvectors:\n", eigenvectors)</code></pre>
+        
+        <h2>Chapter 3: Pandas - Data Manipulation</h2>
+        
+        <h3>Loading and Exploring Data</h3>
+        
+        <p>Pandas is the Swiss Army knife of data manipulation. Let's explore a dataset:</p>
+        
+        <pre><code>import pandas as pd
+
+# Load data from CSV
+df = pd.read_csv('data.csv')
+
+# View first 5 rows
+print(df.head())
+
+# Get basic information
+print(df.info())
+
+# Statistical summary
+print(df.describe())
+
+# Check for missing values
+print(df.isnull().sum())
+
+# Get column names
+print(df.columns.tolist())</code></pre>
+        
+        <h3>Data Cleaning and Preparation</h3>
+        
+        <pre><code># Handle missing values
+# Option 1: Drop rows with missing values
+df_clean = df.dropna()
+
+# Option 2: Fill missing values
+df_filled = df.fillna({
+    'age': df['age'].median(),
+    'salary': df['salary'].mean(),
+    'category': 'Unknown'
+})
+
+# Remove duplicates
+df_unique = df.drop_duplicates()
+
+# Convert data types
+df['date'] = pd.to_datetime(df['date'])
+df['price'] = df['price'].astype(float)
+
+# Filter data
+high_salary = df[df['salary'] > 50000]
+recent_data = df[df['date'] > '2024-01-01']
+
+# Sort data
+df_sorted = df.sort_values('salary', ascending=False)</code></pre>
+        
+        <h3>Data Transformation</h3>
+        
+        <pre><code># Create new columns
+df['bonus'] = df['salary'] * 0.1
+df['full_name'] = df['first_name'] + ' ' + df['last_name']
+
+# Apply functions
+df['salary_category'] = df['salary'].apply(
+    lambda x: 'High' if x > 70000 else 'Medium' if x > 40000 else 'Low'
+)
+
+# Group by and aggregate
+department_stats = df.groupby('department').agg({
+    'salary': ['mean', 'median', 'max', 'min'],
+    'age': 'mean',
+    'employee_id': 'count'
+})
+
+# Pivot tables
+pivot = pd.pivot_table(
+    df,
+    values='salary',
+    index='department',
+    columns='gender',
+    aggfunc='mean'
+)
+
+# Merge datasets
+merged = pd.merge(df_employees, df_departments, on='department_id')</code></pre>
+        
+        <h2>Chapter 4: Data Visualization</h2>
+        
+        <h3>Matplotlib Basics</h3>
+        
+        <pre><code>import matplotlib.pyplot as plt
+import numpy as np
+
+# Simple line plot
+x = np.linspace(0, 10, 100)
+y = np.sin(x)
+
+plt.figure(figsize=(10, 6))
+plt.plot(x, y, label='sin(x)', color='blue', linewidth=2)
+plt.title('Sine Wave', fontsize=16)
+plt.xlabel('X', fontsize=12)
+plt.ylabel('Y', fontsize=12)
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+
+# Scatter plot
+x = np.random.rand(50)
+y = np.random.rand(50)
+colors = np.random.rand(50)
+sizes = 1000 * np.random.rand(50)
+
+plt.scatter(x, y, c=colors, s=sizes, alpha=0.6, cmap='viridis')
+plt.colorbar()
+plt.show()</code></pre>
+        
+        <h3>Seaborn for Statistical Plots</h3>
+        
+        <pre><code>import seaborn as sns
+import pandas as pd
+
+# Load sample dataset
+tips = sns.load_dataset('tips')
+
+# Distribution plot
+sns.histplot(tips['total_bill'], kde=True)
+plt.title('Distribution of Total Bill')
+plt.show()
+
+# Box plot
+sns.boxplot(x='day', y='total_bill', data=tips)
+plt.title('Total Bill by Day')
+plt.show()
+
+# Heatmap (correlation matrix)
+correlation = tips.select_dtypes(include=[np.number]).corr()
+sns.heatmap(correlation, annot=True, cmap='coolwarm', center=0)
+plt.title('Correlation Matrix')
+plt.show()
+
+# Pair plot
+sns.pairplot(tips, hue='sex', markers=['o', 's'])
+plt.show()</code></pre>
+        
+        <h2>Chapter 5: Introduction to Machine Learning</h2>
+        
+        <h3>Scikit-learn Basics</h3>
+        
+        <pre><code>from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+import pandas as pd
+
+# Load dataset
+df = pd.read_csv('housing.csv')
+
+# Prepare features and target
+X = df[['square_feet', 'bedrooms', 'bathrooms']]
+y = df['price']
+
+# Split data
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Create and train model
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# Make predictions
+y_pred = model.predict(X_test)
+
+# Evaluate model
+mse = mean_squared_error(y_test, y_pred)
+r2 = r2_score(y_test, y_pred)
+
+print(f"Mean Squared Error: {mse:.2f}")
+print(f"R² Score: {r2:.3f}")
+
+# Feature importance
+coefficients = pd.DataFrame({
+    'feature': X.columns,
+    'coefficient': model.coef_
+})
+print(coefficients)</code></pre>
+        
+        <h3>Classification Example</h3>
+        
+        <pre><code>from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import classification_report, confusion_matrix
+from sklearn.preprocessing import StandardScaler
+
+# Load dataset
+from sklearn.datasets import load_iris
+iris = load_iris()
+X = iris.data
+y = iris.target
+
+# Split data
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42
+)
+
+# Scale features
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+
+# Train classifier
+classifier = RandomForestClassifier(n_estimators=100, random_state=42)
+classifier.fit(X_train_scaled, y_train)
+
+# Predict
+y_pred = classifier.predict(X_test_scaled)
+
+# Evaluate
+print("Classification Report:")
+print(classification_report(y_test, y_pred, target_names=iris.target_names))
+
+print("\nConfusion Matrix:")
+print(confusion_matrix(y_test, y_pred))
+
+# Feature importance
+importance = pd.DataFrame({
+    'feature': iris.feature_names,
+    'importance': classifier.feature_importances_
+}).sort_values('importance', ascending=False)
+
+print("\nFeature Importance:")
+print(importance)</code></pre>
+        
+        <div class="highlight-box">
+            <h3>🚀 Master Data Science with Python</h3>
+            <p>Get 15 professional data science scripts with real-world projects, from data cleaning to machine learning.</p>
+            <a href="https://gilmend.gumroad.com/l/ijenps" class="cta-button">Get the Data Science Toolkit →</a>
+        </div>
+        
+        <h2>Chapter 6: Real-World Project</h2>
+        
+        <h3>Customer Churn Prediction</h3>
+        
+        <pre><code>import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.preprocessing import LabelEncoder
+from sklearn.metrics import classification_report
+
+# Load customer data
+df = pd.read_csv('customer_data.csv')
+
+# Explore data
+print(df.head())
+print(df.info())
+
+# Handle categorical variables
+categorical_cols = ['contract_type', 'payment_method']
+df_encoded = pd.get_dummies(df, columns=categorical_cols)
+
+# Encode target variable
+le = LabelEncoder()
+df_encoded['churn'] = le.fit_transform(df_encoded['churn'])
+
+# Separate features and target
+X = df_encoded.drop('churn', axis=1)
+y = df_encoded['churn']
+
+# Split data
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+
+# Train model
+model = RandomForestClassifier(n_estimators=100, random_state=42)
+model.fit(X_train, y_train)
+
+# Predict
+y_pred = model.predict(X_test)
+
+# Evaluate
+print(classification_report(y_test, y_pred))
+
+# Feature importance
+importance_df = pd.DataFrame({
+    'feature': X.columns,
+    'importance': model.feature_importances_
+}).sort_values('importance', ascending=False)
+
+print("\nTop 10 Important Features:")
+print(importance_df.head(10))</code></pre>
+        
+        <h2>Conclusion</h2>
+        
+        <p>Data science with Python opens up endless possibilities. From simple data analysis to complex machine learning models, Python provides all the tools you need.</p>
+        
+        <p>Start with the basics, practice regularly, and work on real projects. The key to mastering data science is consistent practice and curiosity.</p>
+        
+        <footer>
+            <p>© 2024 TechGadgetsPro. All rights reserved.</p>
+            <p>
+                <a href="https://pantaclementino.github.io/web-security-blog/">Home</a> | 
+                <a href="https://pantaclementino.github.io/web-security-blog/blog/">Blog</a>
+            </p>
+        </footer>
+    </div>
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Data Science with Python: Complete Guide for Beginners 2024",
+        "description": "Learn data science with Python from scratch. Complete guide covering pandas, numpy, matplotlib, and machine learning.",
+        "author": {
+            "@type": "Organization",
+            "name": "TechGadgetsPro"
+        },
+        "datePublished": "2024-12-18"
+    }
+    </script>
+</body>
+</html>
