@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Analysis with Python: From Raw Data to Insights - Security Toolkit Pro</title>
+    <meta name="description" content="Complete guide to data analysis with Python. Learn pandas, visualization, statistical analysis, and automated reporting.">
+    <meta name="keywords" content="data analysis, python, pandas, matplotlib, seaborn, tutorial, data science">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.8; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #2c3e50; margin: 30px 0 20px; font-size: 2.5em; }
+        h2 { color: #34495e; margin: 40px 0 15px; font-size: 1.8em; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        h3 { color: #7f8c8d; margin: 30px 0 10px; font-size: 1.4em; }
+        p { margin: 15px 0; }
+        code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; }
+        pre { background: #2c3e50; color: #ecf0f1; padding: 20px; border-radius: 5px; overflow-x: auto; margin: 20px 0; }
+        pre code { background: transparent; color: inherit; padding: 0; }
+        ul, ol { margin: 15px 0 15px 30px; }
+        li { margin: 8px 0; }
+        .highlight { background: #fff3cd; padding: 15px; border-left: 4px solid #ffc107; margin: 20px 0; }
+        .cta { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; border-radius: 10px; text-align: center; margin: 40px 0; }
+        .cta h2 { color: white; border: none; }
+        .cta a { display: inline-block; background: white; color: #667eea; padding: 15px 40px; text-decoration: none; border-radius: 5px; font-weight: bold; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Data Analysis with Python: From Raw Data to Actionable Insights</h1>
+    
+    <p>Data analysis is the backbone of modern decision-making. In this guide, I'll walk you through a complete data analysis workflow using Python, pandas, and visualization libraries.</p>
+    
+    <h2>The Data Analysis Workflow</h2>
+    <ol>
+        <li><strong>Data Collection</strong> - Gather your data</li>
+        <li><strong>Data Cleaning</strong> - Handle missing values, outliers</li>
+        <li><strong>Exploratory Analysis</strong> - Understand your data</li>
+        <li><strong>Statistical Analysis</strong> - Test hypotheses</li>
+        <li><strong>Visualization</strong> - Communicate findings</li>
+        <li><strong>Reporting</strong> - Share insights</li>
+    </ol>
+    
+    <h2>Step 1: Loading and Inspecting Data</h2>
+    <pre><code>import pandas as pd
+import numpy as np
+
+# Load data
+df = pd.read_csv('sales_data.csv')
+
+# Quick inspection
+print(df.shape)           # (1000, 10)
+print(df.head())          # First 5 rows
+print(df.info())          # Column types
+print(df.describe())      # Summary statistics</code></pre>
+    
+    <h2>Step 2: Data Cleaning</h2>
+    
+    <h3>Handling Missing Values</h3>
+    <pre><code># Check missing values
+missing = df.isnull().sum()
+print(missing[missing > 0])
+
+# Strategy 1: Drop rows with missing values
+df_clean = df.dropna()
+
+# Strategy 2: Fill with mean/median
+df['age'] = df['age'].fillna(df['age'].median())
+
+# Strategy 3: Forward fill (for time series)
+df['value'] = df['value'].fillna(method='ffill')</code></pre>
+    
+    <h3>Removing Duplicates</h3>
+    <pre><code># Check duplicates
+duplicates = df.duplicated().sum()
+print(f"Found {duplicates} duplicates")
+
+# Remove duplicates
+df = df.drop_duplicates()</code></pre>
+    
+    <h2>Step 3: Exploratory Data Analysis</h2>
+    
+    <h3>Distribution Analysis</h3>
+    <pre><code>import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Histogram
+plt.figure(figsize=(10, 6))
+plt.hist(df['sales'], bins=30, edgecolor='black')
+plt.title('Sales Distribution')
+plt.xlabel('Sales')
+plt.ylabel('Frequency')
+plt.show()</code></pre>
+    
+    <h3>Correlation Analysis</h3>
+    <pre><code># Correlation matrix
+corr_matrix = df.select_dtypes(include=[np.number]).corr()
+print(corr_matrix)
+
+# Heatmap
+plt.figure(figsize=(12, 10))
+sns.heatmap(corr_matrix, annot=True, cmap='coolwarm', center=0)
+plt.title('Correlation Heatmap')
+plt.tight_layout()
+plt.show()</code></pre>
+    
+    <h2>Step 4: Statistical Analysis</h2>
+    
+    <h3>Hypothesis Testing</h3>
+    <pre><code>from scipy import stats
+
+# T-test: Compare two groups
+group1 = df[df['category'] == 'A']['sales']
+group2 = df[df['category'] == 'B']['sales']
+
+t_stat, p_value = stats.ttest_ind(group1, group2)
+print(f"T-statistic: {t_stat:.3f}")
+print(f"P-value: {p_value:.3f}")
+
+if p_value < 0.05:
+    print("Significant difference between groups")</code></pre>
+    
+    <div class="cta">
+        <h2>Accelerate Your Data Analysis</h2>
+        <p>Get my Data Analysis Toolkit with 12 professional Python scripts!</p>
+        <a href="products.html">Get the Toolkit →</a>
+    </div>
+    
+    <h2>Conclusion</h2>
+    <p>Data analysis is both an art and a science. The key is to:</p>
+    <ul>
+        <li>Start with clear questions</li>
+        <li>Clean your data thoroughly</li>
+        <li>Explore before modeling</li>
+        <li>Visualize everything</li>
+        <li>Communicate findings clearly</li>
+    </ul>
+    
+    <p><em>What's your favorite data analysis technique? Share in the comments!</em></p>
+</body>
+</html>

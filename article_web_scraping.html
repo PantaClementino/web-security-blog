@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Scraping with Python: A Complete Guide - Security Toolkit Pro</title>
+    <meta name="description" content="Learn professional web scraping with Python. Complete guide covering ethical data extraction, rate limiting, and best practices.">
+    <meta name="keywords" content="web scraping, python, data extraction, beautifulsoup, requests, tutorial">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.8; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1 { color: #2c3e50; margin: 30px 0 20px; font-size: 2.5em; }
+        h2 { color: #34495e; margin: 40px 0 15px; font-size: 1.8em; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        h3 { color: #7f8c8d; margin: 30px 0 10px; font-size: 1.4em; }
+        p { margin: 15px 0; }
+        code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; }
+        pre { background: #2c3e50; color: #ecf0f1; padding: 20px; border-radius: 5px; overflow-x: auto; margin: 20px 0; }
+        pre code { background: transparent; color: inherit; padding: 0; }
+        ul, ol { margin: 15px 0 15px 30px; }
+        li { margin: 8px 0; }
+        .highlight { background: #fff3cd; padding: 15px; border-left: 4px solid #ffc107; margin: 20px 0; }
+        .cta { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; border-radius: 10px; text-align: center; margin: 40px 0; }
+        .cta h2 { color: white; border: none; }
+        .cta a { display: inline-block; background: white; color: #667eea; padding: 15px 40px; text-decoration: none; border-radius: 5px; font-weight: bold; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Web Scraping with Python: A Complete Guide to Ethical Data Extraction</h1>
+    
+    <p>Web scraping is a powerful skill for developers, data scientists, and researchers. In this comprehensive guide, I'll show you how to build professional web scrapers that respect website policies and extract data efficiently.</p>
+    
+    <h2>Why Web Scraping Matters</h2>
+    <p>Web scraping allows you to:</p>
+    <ul>
+        <li>Extract data from websites for analysis</li>
+        <li>Automate repetitive tasks</li>
+        <li>Build data-driven applications</li>
+        <li>Monitor changes across websites</li>
+    </ul>
+    
+    <h2>Essential Tools</h2>
+    
+    <h3>1. Requests + BeautifulSoup</h3>
+    <p>The most popular combination for web scraping:</p>
+    <pre><code>import requests
+from bs4 import BeautifulSoup
+
+response = requests.get('https://example.com')
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extract all links
+for link in soup.find_all('a'):
+    print(link.get('href'))</code></pre>
+    
+    <h3>2. Rate Limiting</h3>
+    <p>Always respect website resources:</p>
+    <pre><code>import time
+
+def fetch_with_delay(url, delay=1.0):
+    time.sleep(delay)
+    return requests.get(url)</code></pre>
+    
+    <h3>3. Error Handling</h3>
+    <p>Production-ready scrapers need robust error handling:</p>
+    <pre><code>try:
+    response = requests.get(url, timeout=10)
+    response.raise_for_status()
+except requests.exceptions.RequestException as e:
+    print(f"Error: {e}")</code></pre>
+    
+    <h2>Best Practices</h2>
+    
+    <h3>1. Check robots.txt</h3>
+    <p>Always check <code>example.com/robots.txt</code> before scraping.</p>
+    
+    <h3>2. Use Proper User-Agent</h3>
+    <p>Identify your scraper:</p>
+    <pre><code>headers = {
+    'User-Agent': 'MyScraper/1.0 (contact@example.com)'
+}</code></pre>
+    
+    <h3>3. Handle Pagination</h3>
+    <p>Most websites paginate data:</p>
+    <pre><code>def scrape_all_pages(base_url):
+    page = 1
+    while True:
+        url = f"{base_url}?page={page}"
+        response = requests.get(url)
+        # Process data
+        if no_more_data:
+            break
+        page += 1</code></pre>
+    
+    <h2>Real-World Example: Extracting Product Data</h2>
+    <pre><code>import requests
+from bs4 import BeautifulSoup
+import csv
+
+def scrape_products(url):
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    
+    products = []
+    for item in soup.select('.product-card'):
+        products.append({
+            'name': item.select_one('.title').text,
+            'price': item.select_one('.price').text,
+            'url': item.select_one('a')['href']
+        })
+    
+    return products
+
+# Save to CSV
+products = scrape_products('https://example.com/products')
+with open('products.csv', 'w', newline='') as f:
+    writer = csv.DictWriter(f, fieldnames=['name', 'price', 'url'])
+    writer.writeheader()
+    writer.writerows(products)</code></pre>
+    
+    <h2>Legal and Ethical Considerations</h2>
+    <ol>
+        <li><strong>Always check terms of service</strong></li>
+        <li><strong>Respect robots.txt</strong></li>
+        <li><strong>Don't overload servers</strong></li>
+        <li><strong>Cache responses when possible</strong></li>
+        <li><strong>Identify your scraper</strong></li>
+    </ol>
+    
+    <div class="cta">
+        <h2>Want to Master Web Scraping?</h2>
+        <p>Get my complete Web Scraping Toolkit with 15 professional Python scripts!</p>
+        <a href="products.html">Get the Toolkit →</a>
+    </div>
+    
+    <h2>Conclusion</h2>
+    <p>Web scraping is a valuable skill, but it must be done ethically and responsibly. Always respect website policies, implement proper rate limiting, and handle errors gracefully.</p>
+    
+    <p><em>What's your experience with web scraping? Share your tips and challenges in the comments below!</em></p>
+</body>
+</html>

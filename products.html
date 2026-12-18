@@ -1,169 +1,174 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Produtos de Automação e Data Science - Python Scripts Prontos</title>
+    <title>Python Automation Products - Professional Toolkits & Templates</title>
+    <meta name="description" content="Professional Python automation toolkits, templates, and scripts. Save time and boost productivity with our tested solutions.">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: #f8f9fa; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
         .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-        
-        .hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 60px 20px; text-align: center; }
-        .hero h1 { font-size: 2.5em; margin-bottom: 15px; }
-        .hero p { font-size: 1.2em; opacity: 0.95; }
-        
-        .products { padding: 60px 20px; }
-        .products h2 { text-align: center; font-size: 2.5em; margin-bottom: 50px; color: #2c3e50; }
-        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
-        
-        .product-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: transform 0.3s; }
-        .product-card:hover { transform: translateY(-5px); }
-        
-        .product-header { padding: 30px; color: white; text-align: center; }
-        .product-header h3 { font-size: 1.8em; margin-bottom: 10px; }
-        .product-header p { font-size: 1.1em; opacity: 0.95; }
-        
-        .product-body { padding: 30px; }
-        .product-body ul { list-style: none; margin-bottom: 25px; }
-        .product-body li { padding: 8px 0; padding-left: 25px; position: relative; }
-        .product-body li:before { content: "✓"; position: absolute; left: 0; color: #27ae60; font-weight: bold; }
-        
-        .product-price { text-align: center; margin-bottom: 20px; }
-        .price-old { text-decoration: line-through; color: #999; font-size: 1.2em; }
-        .price-new { font-size: 2.5em; font-weight: bold; margin: 10px 0; }
-        
-        .product-button { display: block; text-align: center; padding: 15px; text-decoration: none; color: white; border-radius: 50px; font-weight: bold; transition: opacity 0.3s; }
-        .product-button:hover { opacity: 0.9; }
-        
-        .web-automation .product-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
-        .web-automation .price-new { color: #667eea; }
-        .web-automation .product-button { background: #667eea; }
-        
-        .excel-toolkit .product-header { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
-        .excel-toolkit .price-new { color: #11998e; }
-        .excel-toolkit .product-button { background: #11998e; }
-        
-        .data-science .product-header { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
-        .data-science .price-new { color: #f5576c; }
-        .data-science .product-button { background: #f5576c; }
-        
-        .guarantee { background: white; padding: 40px 20px; text-align: center; margin-top: 40px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
-        .guarantee h3 { color: #27ae60; font-size: 2em; margin-bottom: 15px; }
-        .guarantee p { font-size: 1.1em; color: #666; }
-        
-        footer { background: #2c3e50; color: white; text-align: center; padding: 40px 20px; margin-top: 60px; }
+        header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 60px 20px; text-align: center; }
+        h1 { font-size: 3em; margin-bottom: 20px; }
+        .subtitle { font-size: 1.3em; opacity: 0.95; margin-bottom: 30px; }
+        .products { padding: 80px 20px; }
+        .products h2 { text-align: center; font-size: 2.5em; margin-bottom: 60px; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; max-width: 1100px; margin: 0 auto; }
+        .card { background: white; border-radius: 12px; padding: 40px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: transform 0.3s; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 8px 12px rgba(0,0,0,0.15); }
+        .card.featured { border: 3px solid #667eea; position: relative; }
+        .badge { position: absolute; top: -15px; right: 20px; background: #667eea; color: white; padding: 8px 20px; border-radius: 20px; font-weight: bold; font-size: 0.9em; }
+        .card h3 { color: #667eea; font-size: 1.8em; margin-bottom: 10px; }
+        .price { font-size: 3em; font-weight: bold; color: #333; margin: 20px 0; }
+        .price span { font-size: 0.4em; color: #666; }
+        .features { list-style: none; margin: 30px 0; }
+        .features li { padding: 10px 0; border-bottom: 1px solid #eee; }
+        .features li:before { content: "✓"; color: #667eea; font-weight: bold; margin-right: 10px; }
+        .btn { display: inline-block; padding: 15px 40px; background: #667eea; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; transition: background 0.3s; width: 100%; text-align: center; }
+        .btn:hover { background: #5568d3; }
+        .cta { padding: 80px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center; }
+        .cta h2 { font-size: 2.5em; margin-bottom: 20px; }
     </style>
 </head>
 <body>
-    <section class="hero">
+    <header>
         <div class="container">
-            <h1>🚀 Produtos de Automação e Data Science</h1>
-            <p>Scripts Python prontos para economizar horas no seu trabalho</p>
+            <h1>Python Automation Products</h1>
+            <p class="subtitle">Professional Toolkits & Templates to Boost Your Productivity</p>
         </div>
-    </section>
-
+    </header>
+    
     <section class="products">
         <div class="container">
-            <h2>Nossos Produtos</h2>
-            <div class="product-grid">
-                <!-- Web Automation Masterclass -->
-                <div class="product-card web-automation">
-                    <div class="product-header">
-                        <h3>🌐 Web Automation Masterclass</h3>
-                        <p>25 Scripts para Automatizar Tarefas Web</p>
-                    </div>
-                    <div class="product-body">
-                        <ul>
-                            <li>Login automático em sites</li>
-                            <li>Monitoramento de preços</li>
-                            <li>Extração de dados de tabelas</li>
-                            <li>Preenchimento de formulários</li>
-                            <li>Download de imagens em massa</li>
-                            <li>Verificação de links quebrados</li>
-                            <li>Extração de metadados SEO</li>
-                            <li>Monitoramento de mudanças</li>
-                            <li>Automação de redes sociais</li>
-                            <li>Ebook de 540+ páginas</li>
-                        </ul>
-                        <div class="product-price">
-                            <p class="price-old">De $149</p>
-                            <p class="price-new">$49</p>
-                            <p style="color: #666; font-size: 0.9em;">Pagamento único</p>
-                        </div>
-                        <a href="web-automation-masterclass.html" class="product-button">Ver Detalhes →</a>
-                    </div>
+            <h2>Our Products</h2>
+            <div class="products-grid">
+                <div class="card featured">
+                    <div class="badge">BEST SELLER</div>
+                    <h3>Python Automation Toolkit</h3>
+                    <div class="price">€12<span> one-time</span></div>
+                    <ul class="features">
+                        <li>9 tested Python scripts</li>
+                        <li>File automation</li>
+                        <li>Data processing</li>
+                        <li>Web scraping</li>
+                        <li>Complete documentation</li>
+                    </ul>
+                    <a href="https://gilmend.gumroad.com/l/ijenps" class="btn">Get Instant Access</a>
                 </div>
-
-                <!-- Excel Automation Toolkit -->
-                <div class="product-card excel-toolkit">
-                    <div class="product-header">
-                        <h3>📊 Excel Automation Toolkit</h3>
-                        <p>9 Scripts para Automatizar Planilhas</p>
-                    </div>
-                    <div class="product-body">
-                        <ul>
-                            <li>Merge de arquivos CSV/Excel</li>
-                            <li>Limpeza de dados automática</li>
-                            <li>Conversão CSV para Excel</li>
-                            <li>Extração de dados de PDFs</li>
-                            <li>Análise estatística</li>
-                            <li>Geração de gráficos</li>
-                            <li>Validação de emails</li>
-                            <li>Extração de URLs</li>
-                            <li>Conversão JSON para CSV</li>
-                            <li>Guia completo de instalação</li>
-                        </ul>
-                        <div class="product-price">
-                            <p class="price-old">De €49</p>
-                            <p class="price-new">€9</p>
-                            <p style="color: #666; font-size: 0.9em;">Pagamento único</p>
-                        </div>
-                        <a href="excel-automation-toolkit.html" class="product-button">Ver Detalhes →</a>
-                    </div>
+                
+                <div class="card">
+                    <h3>Web Scraping Toolkit</h3>
+                    <div class="price">€15<span> one-time</span></div>
+                    <ul class="features">
+                        <li>15 professional scripts</li>
+                        <li>Ethical data extraction</li>
+                        <li>Rate limiting</li>
+                        <li>CSV/JSON export</li>
+                        <li>Error handling</li>
+                    </ul>
+                    <a href="https://gilmend.gumroad.com/l/web-scraping-toolkit" class="btn">Get Instant Access</a>
                 </div>
-
-                <!-- Data Science Starter Kit -->
-                <div class="product-card data-science">
-                    <div class="product-header">
-                        <h3>📈 Data Science Starter Kit</h3>
-                        <p>15 Scripts para Análise de Dados</p>
-                    </div>
-                    <div class="product-body">
-                        <ul>
-                            <li>Análise estatística descritiva</li>
-                            <li>Correlação e regressão</li>
-                            <li>Testes de hipótese</li>
-                            <li>Visualização de dados</li>
-                            <li>Machine learning básico</li>
-                            <li>Clustering (K-means)</li>
-                            <li>PCA e redução de dimensionalidade</li>
-                            <li>Séries temporais</li>
-                            <li>Feature engineering</li>
-                            <li>5 datasets para prática</li>
-                        </ul>
-                        <div class="product-price">
-                            <p class="price-old">De €79</p>
-                            <p class="price-new">€19</p>
-                            <p style="color: #666; font-size: 0.9em;">Pagamento único</p>
-                        </div>
-                        <a href="data-science-starter-kit.html" class="product-button">Ver Detalhes →</a>
-                    </div>
+                
+                <div class="card">
+                    <h3>Data Analysis Toolkit</h3>
+                    <div class="price">€19<span> one-time</span></div>
+                    <ul class="features">
+                        <li>12 professional scripts</li>
+                        <li>Data visualization</li>
+                        <li>Statistical analysis</li>
+                        <li>Automated reports</li>
+                        <li>Pandas & Matplotlib</li>
+                    </ul>
+                    <a href="https://gilmend.gumroad.com/l/data-analysis-toolkit" class="btn">Get Instant Access</a>
                 </div>
-            </div>
-
-            <div class="guarantee">
-                <h3>✓ Garantia de 30 Dias</h3>
-                <p>Se não ficar satisfeito, devolvemos 100% do seu dinheiro. Sem perguntas.</p>
+                
+                <div class="card">
+                    <h3>API Testing Toolkit</h3>
+                    <div class="price">€17<span> one-time</span></div>
+                    <ul class="features">
+                        <li>10 professional scripts</li>
+                        <li>REST API testing</li>
+                        <li>Performance testing</li>
+                        <li>Schema validation</li>
+                        <li>Automated reports</li>
+                    </ul>
+                    <a href="https://gilmend.gumroad.com/l/api-testing-toolkit" class="btn">Get Instant Access</a>
+                </div>
+                
+                <div class="card">
+                    <h3>Security Testing Toolkit</h3>
+                    <div class="price">€21<span> one-time</span></div>
+                    <ul class="features">
+                        <li>10 professional scripts</li>
+                        <li>Security headers</li>
+                        <li>Password testing</li>
+                        <li>URL analysis</li>
+                        <li>Ethical testing</li>
+                    </ul>
+                    <a href="https://gilmend.gumroad.com/l/security-testing-toolkit" class="btn">Get Instant Access</a>
+                </div>
+                
+                <div class="card">
+                    <h3>DevOps Automation Toolkit</h3>
+                    <div class="price">€23<span> one-time</span></div>
+                    <ul class="features">
+                        <li>10 professional scripts</li>
+                        <li>CI/CD automation</li>
+                        <li>Docker management</li>
+                        <li>Infrastructure monitoring</li>
+                        <li>Backup management</li>
+                    </ul>
+                    <a href="https://gilmend.gumroad.com/l/devops-toolkit" class="btn">Get Instant Access</a>
+                </div>
+                
+                <div class="card">
+                    <h3>Machine Learning Starter Kit</h3>
+                    <div class="price">€25<span> one-time</span></div>
+                    <ul class="features">
+                        <li>10 professional scripts</li>
+                        <li>Data preprocessing</li>
+                        <li>Model training</li>
+                        <li>Hyperparameter tuning</li>
+                        <li>Model deployment</li>
+                    </ul>
+                    <a href="https://gilmend.gumroad.com/l/ml-starter-kit" class="btn">Get Instant Access</a>
+                </div>
+                
+                <div class="card">
+                    <h3>Django Project Templates</h3>
+                    <div class="price">€19<span> one-time</span></div>
+                    <ul class="features">
+                        <li>5 professional templates</li>
+                        <li>REST API template</li>
+                        <li>E-commerce template</li>
+                        <li>Blog template</li>
+                        <li>SaaS template</li>
+                    </ul>
+                    <a href="https://gilmend.gumroad.com/l/django-templates" class="btn">Get Instant Access</a>
+                </div>
+                
+                <div class="card">
+                    <h3>Flask API Templates</h3>
+                    <div class="price">€15<span> one-time</span></div>
+                    <ul class="features">
+                        <li>5 professional templates</li>
+                        <li>Basic REST API</li>
+                        <li>JWT authentication</li>
+                        <li>Database CRUD</li>
+                        <li>File upload</li>
+                    </ul>
+                    <a href="https://gilmend.gumroad.com/l/flask-templates" class="btn">Get Instant Access</a>
+                </div>
             </div>
         </div>
     </section>
-
-    <footer>
+    
+    <section class="cta">
         <div class="container">
-            <p>&copy; 2026 Automação e Data Science. Todos os direitos reservados.</p>
-            <p style="margin-top: 10px; opacity: 0.7;">Contato: suporte@automation.com</p>
+            <h2>Ready to Boost Your Productivity?</h2>
+            <p>All products include lifetime updates and support</p>
         </div>
-    </footer>
+    </section>
 </body>
 </html>
