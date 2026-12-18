@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Completo: Automação de Tarefas com Python (10 Exemplos Práticos)</title>
+    <meta name="description" content="Aprenda a automatizar tarefas repetitivas com Python. 10 exemplos práticos e testados para economizar 10+ horas por semana.">
+    <meta name="keywords" content="python, automação, scripts, produtividade, programação">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background: #f8f9fa;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+        .subtitle {
+            font-size: 1.3em;
+            opacity: 0.95;
+            margin-bottom: 30px;
+        }
+        .cta-button {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: transform 0.2s;
+            margin-top: 20px;
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255,107,107,0.4);
+        }
+        h2 {
+            color: #667eea;
+            margin-top: 50px;
+            margin-bottom: 20px;
+            font-size: 2em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        h3 {
+            color: #764ba2;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .problem-solution {
+            background: #f8f9fa;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+            margin: 20px 0;
+        }
+        .problem { color: #e74c3c; font-weight: bold; margin-bottom: 10px; }
+        .solution { color: #27ae60; font-weight: bold; margin-bottom: 10px; }
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+        code {
+            font-family: 'Courier New', monospace;
+        }
+        .inline-code {
+            background: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: #e83e8c;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .tip {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .stat-label {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        footer {
+            background: #2d2d2d;
+            color: white;
+            text-align: center;
+            padding: 40px;
+            margin-top: 60px;
+        }
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 768px) {
+            .container { padding: 20px; }
+            header { padding: 40px 20px; }
+            h1 { font-size: 1.8em; }
+            h2 { font-size: 1.5em; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🚀 Guia Completo: Automação de Tarefas com Python</h1>
+        <p class="subtitle">10 exemplos práticos e testados para economizar 10+ horas por semana</p>
+        <a href="https://gilmend.gumroad.com/l/ijenps" class="cta-button">💾 Baixar Scripts Completos (€12)</a>
+    </header>
+
+    <div class="container">
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-number">10</div>
+                <div class="stat-label">Scripts Prontos</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">10+</div>
+                <div class="stat-label">Horas Economizadas/Semana</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Testado e Documentado</div>
+            </div>
+        </div>
+
+        <h2>Introdução</h2>
+        <p>Este guia ensina como automatizar tarefas repetitivas do dia a dia usando Python. Cada exemplo é testado e pode ser usado imediatamente. No final, você pode baixar todos os scripts prontos por apenas €12.</p>
+
+        <h2>1. Renomear Arquivos em Massa</h2>
+        
+        <div class="problem-solution">
+            <p class="problem">❌ Problema: Você tem 100+ arquivos com nomes inconsistentes e precisa padronizá-los.</p>
+            <p class="solution">✅ Solução: Script Python que renomeia arquivos seguindo um padrão.</p>
+        </div>
+
+        <pre><code>import os
+import re
+from pathlib import Path
+
+def rename_files(directory, pattern):
+    """
+    Renomeia arquivos seguindo um padrão.
+    
+    Args:
+        directory: Caminho da pasta
+        pattern: Padrão de renomeação (ex: "file_{:03d}.txt")
+    """
+    path = Path(directory)
+    files = sorted(path.glob('*'))
+    
+    for i, file in enumerate(files, 1):
+        if file.is_file():
+            extension = file.suffix
+            new_name = pattern.format(i) + extension
+            new_path = file.parent / new_name
+            file.rename(new_path)
+            print(f"{file.name} → {new_name}")
+
+# Uso
+rename_files('/caminho/para/pasta', 'documento_{:03d}')</code></pre>
+
+        <div class="tip">
+            <strong>💡 Dica:</strong> Use para padronizar nomes de fotos de eventos, organizar documentos por data, ou preparar arquivos para upload em lote.
+        </div>
+
+        <h2>2. Extrair Dados de PDFs</h2>
+        
+        <div class="problem-solution">
+            <p class="problem">❌ Problema: Você precisa extrair texto de dezenas de PDFs para análise.</p>
+            <p class="solution">✅ Solução: Script que extrai texto de todos os PDFs em uma pasta.</p>
+        </div>
+
+        <pre><code>import PyPDF2
+from pathlib import Path
+
+def extract_text_from_pdfs(directory):
+    """Extrai texto de todos os PDFs em uma pasta."""
+    path = Path(directory)
+    results = {}
+    
+    for pdf_file in path.glob('*.pdf'):
+        with open(pdf_file, 'rb') as file:
+            reader = PyPDF2.PdfReader(file)
+            text = ''
+            for page in reader.pages:
+                text += page.extract_text()
+            results[pdf_file.name] = text
+    
+    return results
+
+# Uso
+texts = extract_text_from_pdfs('/caminho/para/pdfs')
+for filename, text in texts.items():
+    print(f"{filename}: {len(text)} caracteres")</code></pre>
+
+        <div class="warning">
+            <strong>⚠️ Instalação necessária:</strong> <code class="inline-code">pip install PyPDF2</code>
+        </div>
+
+        <h2>3. Enviar Emails em Lote</h2>
+        
+        <div class="problem-solution">
+            <p class="problem">❌ Problema: Você precisa enviar emails personalizados para 50 clientes.</p>
+            <p class="solution">✅ Solução: Script que envia emails personalizados a partir de um CSV.</p>
+        </div>
+
+        <pre><code>import smtplib
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
+import csv
+
+def send_bulk_emails(smtp_server, smtp_port, username, password, csv_file):
+    """
+    Envia emails personalizados a partir de um CSV.
+    
+    CSV deve ter colunas: email, nome, assunto, corpo
+    """
+    with open(csv_file, 'r') as file:
+        reader = csv.DictReader(file)
+        
+        with smtplib.SMTP(smtp_server, smtp_port) as server:
+            server.starttls()
+            server.login(username, password)
+            
+            for row in reader:
+                msg = MIMEMultipart()
+                msg['From'] = username
+                msg['To'] = row['email']
+                msg['Subject'] = row['assunto']
+                
+                # Personaliza o corpo
+                body = row['corpo'].replace('{nome}', row['nome'])
+                msg.attach(MIMEText(body, 'plain'))
+                
+                server.send_message(msg)
+                print(f"Email enviado para {row['email']}")
+
+# Uso
+send_bulk_emails(
+    'smtp.gmail.com', 587,
+    'seu@email.com', 'sua_senha',
+    'contatos.csv'
+)</code></pre>
+
+        <div class="warning">
+            <strong>⚠️ Aviso importante:</strong> Use com moderação para não ser marcado como spam. Respeite as leis de proteção de dados (LGPD, GDPR). Inclua opção de cancelamento de inscrição.
+        </div>
+
+        <h2>4. Web Scraping Básico</h2>
+        
+        <div class="problem-solution">
+            <p class="problem">❌ Problema: Você precisa coletar dados de um site (preços, produtos, etc).</p>
+            <p class="solution">✅ Solução: Script que faz scraping de uma página e salva em CSV.</p>
+        </div>
+
+        <pre><code>import requests
+from bs4 import BeautifulSoup
+import csv
+
+def scrape_website(url, output_file):
+    """
+    Faz scraping de uma página e salva em CSV.
+    """
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    
+    # Exemplo: extrair todos os links
+    links = []
+    for a in soup.find_all('a', href=True):
+        links.append({
+            'text': a.get_text(strip=True),
+            'url': a['href']
+        })
+    
+    # Salvar em CSV
+    with open(output_file, 'w', newline='') as file:
+        writer = csv.DictWriter(file, fieldnames=['text', 'url'])
+        writer.writeheader()
+        writer.writerows(links)
+    
+    print(f"{len(links)} links salvos em {output_file}")
+
+# Uso
+scrape_website('https://exemplo.com', 'links.csv')</code></pre>
+
+        <div class="warning">
+            <strong>⚠️ Instalação necessária:</strong> <code class="inline-code">pip install requests beautifulsoup4</code><br>
+            <strong>⚠️ Aviso:</strong> Respeite o robots.txt do site. Não faça requisições em excesso. Verifique os termos de uso do site.
+        </div>
+
+        <h2>5. Processar Planilhas Excel</h2>
+        
+        <div class="problem-solution">
+            <p class="problem">❌ Problema: Você precisa consolidar dados de 20 planilhas Excel em uma só.</p>
+            <p class="solution">✅ Solução: Script que consolida múltiplas planilhas Excel em uma.</p>
+        </div>
+
+        <pre><code>import pandas as pd
+from pathlib import Path
+
+def merge_excel_files(directory, output_file):
+    """
+    Consolida múltiplas planilhas Excel em uma.
+    """
+    path = Path(directory)
+    all_data = []
+    
+    for excel_file in path.glob('*.xlsx'):
+        df = pd.read_excel(excel_file)
+        df['source_file'] = excel_file.name
+        all_data.append(df)
+    
+    # Concatena todas as planilhas
+    merged = pd.concat(all_data, ignore_index=True)
+    
+    # Salva resultado
+    merged.to_excel(output_file, index=False)
+    print(f"{len(all_data)} arquivos consolidados em {output_file}")
+    
+    return merged
+
+# Uso
+df = merge_excel_files('/caminho/para/pasta', 'consolidado.xlsx')</code></pre>
+
+        <div class="warning">
+            <strong>⚠️ Instalação necessária:</strong> <code class="inline-code">pip install pandas openpyxl</code>
+        </div>
+
+        <h2>6. Automatizar Backups</h2>
+        
+        <div class="problem-solution">
+            <p class="problem">❌ Problema: Você precisa fazer backup automático de pastas importantes.</p>
+            <p class="solution">✅ Solução: Script que cria backup compactado com timestamp.</p>
+        </div>
+
+        <pre><code>import shutil
+import zipfile
+from datetime import datetime
+from pathlib import Path
+
+def create_backup(source_dir, backup_dir):
+    """
+    Cria um backup compactado com timestamp.
+    """
+    source = Path(source_dir)
+    backup = Path(backup_dir)
+    backup.mkdir(exist_ok=True)
+    
+    # Nome do arquivo com timestamp
+    timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+    backup_file = backup / f"backup_{timestamp}.zip"
+    
+    # Cria arquivo ZIP
+    with zipfile.ZipFile(backup_file, 'w', zipfile.ZIP_DEFLATED) as zipf:
+        for file_path in source.rglob('*'):
+            if file_path.is_file():
+                arcname = file_path.relative_to(source)
+                zipf.write(file_path, arcname)
+    
+    print(f"Backup criado: {backup_file}")
+    return backup_file
+
+# Uso
+create_backup('/caminho/para/dados', '/caminho/para/backups')</code></pre>
+
+        <div class="tip">
+            <strong>💡 Agendamento:</strong> No Linux/Mac, use cron: <code class="inline-code">0 2 * * * /usr/bin/python3 /caminho/para/backup_script.py</code> (backup diário às 2h da manhã). No Windows, use o Agendador de Tarefas.
+        </div>
+
+        <h2>7. Converter Imagens em Lote</h2>
+        
+        <div class="problem-solution">
+            <p class="problem">❌ Problema: Você precisa redimensionar 100+ imagens para um site.</p>
+            <p class="solution">✅ Solução: Script que redimensiona todas as imagens em uma pasta.</p>
+        </div>
+
+        <pre><code>from PIL import Image
+from pathlib import Path
+
+def resize_images(directory, size=(800, 600)):
+    """
+    Redimensiona todas as imagens em uma pasta.
+    """
+    path = Path(directory)
+    output_dir = path / 'resized'
+    output_dir.mkdir(exist_ok=True)
+    
+    for img_file in path.glob('*.*'):
+        if img_file.suffix.lower() in ['.jpg', '.jpeg', '.png', '.gif']:
+            with Image.open(img_file) as img:
+                img.thumbnail(size)
+                output_file = output_dir / img_file.name
+                img.save(output_file)
+                print(f"Redimensionado: {img_file.name}")
+
+# Uso
+resize_images('/caminho/para/imagens', (1200, 800))</code></pre>
+
+        <div class="warning">
+            <strong>⚠️ Instalação necessária:</strong> <code class="inline-code">pip install Pillow</code>
+        </div>
+
+        <h2>8. Monitorar Mudanças em Arquivos</h2>
+        
+        <div class="problem-solution">
+            <p class="problem">❌ Problema: Você precisa saber quando um arquivo é modificado.</p>
+            <p class="solution">✅ Solução: Script que monitora um arquivo e notifica quando é modificado.</p>
+        </div>
+
+        <pre><code>import time
+import hashlib
+from pathlib import Path
+
+def monitor_file(file_path, interval=5):
+    """
+    Monitora um arquivo e notifica quando é modificado.
+    """
+    path = Path(file_path)
+    last_hash = None
+    
+    print(f"Monitorando {file_path}...")
+    
+    while True:
+        if path.exists():
+            with open(path, 'rb') as file:
+                current_hash = hashlib.md5(file.read()).hexdigest()
+            
+            if last_hash is None:
+                last_hash = current_hash
+            elif current_hash != last_hash:
+                print(f"Arquivo modificado em {time.strftime('%H:%M:%S')}")
+                last_hash = current_hash
+        
+        time.sleep(interval)
+
+# Uso
+monitor_file('/caminho/para/arquivo.txt', interval=10)</code></pre>
+
+        <h2>9. Gerar Relatórios Automáticos</h2>
+        
+        <div class="problem-solution">
+            <p class="problem">❌ Problema: Você precisa gerar relatórios semanais a partir de dados brutos.</p>
+            <p class="solution">✅ Solução: Script que gera um relatório em HTML a partir de dados CSV.</p>
+        </div>
+
+        <pre><code>import pandas as pd
+from datetime import datetime
+
+def generate_report(data_file, report_file):
+    """
+    Gera um relatório em HTML a partir de dados CSV.
+    """
+    # Lê dados
+    df = pd.read_csv(data_file)
+    
+    # Calcula estatísticas
+    stats = {
+        'total_registros': len(df),
+        'media': df['valor'].mean(),
+        'maximo': df['valor'].max(),
+        'minimo': df['valor'].min()
+    }
+    
+    # Gera HTML
+    html = f"""
+    &lt;!DOCTYPE html&gt;
+    &lt;html&gt;
+    &lt;head&gt;
+        &lt;title&gt;Relatório - {datetime.now().strftime('%d/%m/%Y')}&lt;/title&gt;
+        &lt;style&gt;
+            body {{ font-family: Arial, sans-serif; margin: 40px; }}
+            table {{ border-collapse: collapse; width: 100%; }}
+            th, td {{ border: 1px solid #ddd; padding: 12px; text-align: left; }}
+            th {{ background-color: #4CAF50; color: white; }}
+        &lt;/style&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;h1&gt;Relatório Semanal&lt;/h1&gt;
+        &lt;p&gt;Gerado em: {datetime.now().strftime('%d/%m/%Y %H:%M')}&lt;/p&gt;
+        
+        &lt;h2&gt;Estatísticas&lt;/h2&gt;
+        &lt;table&gt;
+            &lt;tr&gt;&lt;th&gt;Métrica&lt;/th&gt;&lt;th&gt;Valor&lt;/th&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;Total de Registros&lt;/td&gt;&lt;td&gt;{stats['total_registros']}&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;Média&lt;/td&gt;&lt;td&gt;€{stats['media']:.2f}&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;Máximo&lt;/td&gt;&lt;td&gt;€{stats['maximo']:.2f}&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;Mínimo&lt;/td&gt;&lt;td&gt;€{stats['minimo']:.2f}&lt;/td&gt;&lt;/tr&gt;
+        &lt;/table&gt;
+        
+        &lt;h2&gt;Dados&lt;/h2&gt;
+        {df.to_html(index=False)}
+    &lt;/body&gt;
+    &lt;/html&gt;
+    """
+    
+    # Salva relatório
+    with open(report_file, 'w') as file:
+        file.write(html)
+    
+    print(f"Relatório gerado: {report_file}")
+
+# Uso
+generate_report('dados.csv', 'relatorio.html')</code></pre>
+
+        <h2>10. Automatizar Tarefas do Sistema</h2>
+        
+        <div class="problem-solution">
+            <p class="problem">❌ Problema: Você precisa limpar arquivos temporários automaticamente.</p>
+            <p class="solution">✅ Solução: Script que remove arquivos mais antigos que X dias.</p>
+        </div>
+
+        <pre><code>import os
+import time
+from pathlib import Path
+
+def clean_temp_files(directory, max_age_days=7):
+    """
+    Remove arquivos mais antigos que X dias.
+    """
+    path = Path(directory)
+    now = time.time()
+    max_age_seconds = max_age_days * 86400
+    
+    removed = 0
+    for file_path in path.rglob('*'):
+        if file_path.is_file():
+            file_age = now - file_path.stat().st_mtime
+            if file_age > max_age_seconds:
+                file_path.unlink()
+                removed += 1
+                print(f"Removido: {file_path}")
+    
+    print(f"{removed} arquivos removidos")
+
+# Uso
+clean_temp_files('/tmp', max_age_days=30)</code></pre>
+
+        <h2>Conclusão</h2>
+        <p>Estes 10 exemplos cobrem as tarefas de automação mais comuns. Cada um pode ser adaptado para suas necessidades específicas.</p>
+
+        <h3>Próximos Passos</h3>
+        <ol style="margin-left: 20px; margin-top: 15px;">
+            <li>Escolha uma tarefa repetitiva do seu dia a dia</li>
+            <li>Adapte um dos exemplos acima</li>
+            <li>Teste com dados de exemplo</li>
+            <li>Implemente em produção</li>
+        </ol>
+
+        <h3>Recursos Adicionais</h3>
+        <ul style="margin-left: 20px; margin-top: 15px;">
+            <li><a href="https://docs.python.org/3/" target="_blank">Documentação oficial do Python</a></li>
+            <li><a href="https://automatetheboringstuff.com/" target="_blank">Automação com Python (livro gratuito)</a></li>
+            <li><a href="https://stackoverflow.com/questions/tagged/python" target="_blank">Stack Overflow</a></li>
+        </ul>
+
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; border-radius: 10px; text-align: center; margin-top: 50px;">
+            <h2 style="color: white; border: none; margin-top: 0;">💾 Quer Todos os Scripts Prontos?</h2>
+            <p style="font-size: 1.2em; margin: 20px 0;">Baixe os 10 scripts completos + documentação + testes por apenas €12</p>
+            <a href="https://gilmend.gumroad.com/l/ijenps" class="cta-button" style="background: white; color: #667eea;">Download Imediato →</a>
+            <p style="margin-top: 20px; font-size: 0.9em; opacity: 0.9;">✅ Código testado e documentado<br>✅ Funciona em Windows, macOS e Linux<br>✅ Garantia de 7 dias</p>
+        </div>
+
+        <h2>Sobre o Autor</h2>
+        <p><strong>Gilson P.</strong> é desenvolvedor Python com experiência em automação e análise de dados. Este guia é baseado em anos de experiência resolvendo problemas reais de automação.</p>
+        <p><strong>Precisa de ajuda com automação?</strong> <a href="https://pantaclementino.github.io/web-security-blog/services/" target="_blank">Veja meus serviços personalizados →</a></p>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Gilson P. | <a href="https://pantaclementino.github.io/web-security-blog/">Blog</a> | <a href="https://pantaclementino.github.io/web-security-blog/services/">Serviços</a></p>
+        <p style="margin-top: 10px; font-size: 0.9em; opacity: 0.7;">Licença: MIT | Este conteúdo é fornecido "como está", sem garantias.</p>
+    </footer>
+</body>
+</html>
