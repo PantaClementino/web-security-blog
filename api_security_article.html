@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Guide to API Security Testing with Python - Blog</title>
+    <meta name="description" content="Learn how to perform comprehensive API security testing using Python. Includes 5 production-ready scripts for vulnerability scanning, authentication testing, and more.">
+    <meta name="keywords" content="API security, penetration testing, Python, vulnerability scanning, authentication testing, OWASP">
+    <link rel="stylesheet" href="style.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Complete Guide to API Security Testing with Python",
+        "description": "Learn how to perform comprehensive API security testing using Python. Includes 5 production-ready scripts.",
+        "author": {
+            "@type": "Person",
+            "name": "GilMend"
+        },
+        "datePublished": "2024-12-18",
+        "keywords": "API security, penetration testing, Python, vulnerability scanning"
+    }
+    </script>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="articles.html">Articles</a>
+        <a href="products.html">Products</a>
+        <a href="services.html">Services</a>
+    </nav>
+
+    <article>
+        <h1>Complete Guide to API Security Testing with Python</h1>
+        <p class="meta">Published: December 18, 2024 | Reading time: 15 minutes</p>
+
+        <div class="article-content">
+            <p>API security is critical in today's interconnected world. In this comprehensive guide, I'll show you how to perform professional API security testing using Python, with 5 production-ready scripts you can use immediately.</p>
+
+            <h2>Why API Security Testing Matters</h2>
+            <p>APIs are the backbone of modern applications, but they're also prime targets for attackers. A single vulnerability can expose sensitive data, compromise user accounts, or even take down entire systems.</p>
+
+            <h2>Script 1: API Endpoint Discovery</h2>
+            <p>This script automatically discovers API endpoints by analyzing common patterns and documentation.</p>
+            
+            <pre><code>import requests
+import re
+from urllib.parse import urljoin
+import json
+
+class APIDiscovery:
+    def __init__(self, base_url):
+        self.base_url = base_url
+        self.endpoints = []
+        self.session = requests.Session()
+        
+    def discover_from_docs(self, docs_url):
+        """Extract endpoints from API documentation"""
+        try:
+            response = self.session.get(docs_url)
+            # Look for common API patterns
+            patterns = [
+                r'/api/v\d+/[a-z\-/]+',
+                r'/v\d+/[a-z\-/]+',
+                r'/rest/[a-z\-/]+',
+                r'/graphql'
+            ]
+            
+            for pattern in patterns:
+                matches = re.findall(pattern, response.text)
+                self.endpoints.extend(matches)
+                
+        except Exception as e:
+            print(f"Error discovering endpoints: {e}")
+            
+        return list(set(self.endpoints))
+    
+    def test_endpoint(self, endpoint):
+        """Test a single endpoint for common issues"""
+        url = urljoin(self.base_url, endpoint)
+        results = {
+            'endpoint': endpoint,
+            'url': url,
+            'status': None,
+            'methods': [],
+            'headers': {},
+            'issues': []
+        }
+        
+        # Test GET
+        try:
+            response = self.session.get(url, timeout=10)
+            results['status'] = response.status_code
+            results['headers'] = dict(response.headers)
+            
+            # Check for common security issues
+            if 'access-control-allow-origin' in response.headers:
+                if response.headers['access-control-allow-origin'] == '*':
+                    results['issues'].append('CORS allows all origins')
+                    
+            if 'x-content-type-options' not in response.headers:
+                results['issues'].append('Missing X-Content-Type-Options header')
+                
+        except Exception as e:
+            results['error'] = str(e)
+            
+        return results
+
+# Usage
+discovery = APIDiscovery('https://api.example.com')
+endpoints = discovery.discover_from_docs('https://api.example.com/docs')
+
+for endpoint in endpoints[:10]:  # Test first 10
+    result = discovery.test_endpoint(endpoint)
+    print(f"\n{endpoint}:")
+    print(f"  Status: {result['status']}")
+    if result['issues']:
+        print(f"  Issues: {', '.join(result['issues'])}")</code></pre>
+
+            <h2>Script 2: Authentication Testing</h2>
+            <p>Test authentication mechanisms for common vulnerabilities like weak passwords, missing rate limiting, and insecure token handling.</p>
+
+            <pre><code>import requests
+import time
+from datetime import datetime
+
+class AuthTester:
+    def __init__(self, login_url):
+        self.login_url = login_url
+        self.session = requests.Session()
+        
+    def test_weak_passwords(self, username):
+        """Test for weak password acceptance"""
+        weak_passwords = [
+            'password123', 'admin', '123456', 
+            'qwerty', 'letmein', 'welcome'
+        ]
+        
+        results = []
+        for password in weak_passwords:
+            try:
+                response = self.session.post(self.login_url, json={
+                    'username': username,
+                    'password': password
+                }, timeout=10)
+                
+                if response.status_code == 200:
+                    data = response.json()
+                    if 'token' in data or 'access_token' in data:
+                        results.append({
+                            'password': password,
+                            'accepted': True,
+                            'vulnerability': 'Weak password accepted'
+                        })
+                        
+            except Exception as e:
+                print(f"Error testing password: {e}")
+                
+        return results
+    
+    def test_rate_limiting(self, username, attempts=20):
+        """Test if login has rate limiting"""
+        start_time = time.time()
+        failed_attempts = 0
+        
+        for i in range(attempts):
+            try:
+                response = self.session.post(self.login_url, json={
+                    'username': username,
+                    'password': f'wrong{i}'
+                }, timeout=10)
+                
+                if response.status_code == 429:
+                    print(f"Rate limit hit after {i} attempts")
+                    return {
+                        'rate_limited': True,
+                        'attempts_before_limit': i
+                    }
+                    
+                failed_attempts += 1
+                
+            except Exception as e:
+                print(f"Error: {e}")
+                
+        elapsed = time.time() - start_time
+        return {
+            'rate_limited': False,
+            'attempts': failed_attempts,
+            'time_elapsed': elapsed,
+            'vulnerability': 'No rate limiting detected'
+        }
+
+# Usage
+tester = AuthTester('https://api.example.com/login')
+
+# Test weak passwords
+weak_pass_results = tester.test_weak_passwords('admin')
+if weak_pass_results:
+    print("VULNERABILITY: Weak passwords accepted!")
+    for result in weak_pass_results:
+        print(f"  Password '{result['password']}' was accepted")
+
+# Test rate limiting
+rate_limit_result = tester.test_rate_limiting('admin')
+if not rate_limit_result['rate_limited']:
+    print(f"VULNERABILITY: {rate_limit_result['vulnerability']}")</code></pre>
+
+            <h2>Script 3: Injection Testing</h2>
+            <p>Test for SQL injection, command injection, and other injection vulnerabilities in API parameters.</p>
+
+            <pre><code>import requests
+import json
+
+class InjectionTester:
+    def __init__(self, base_url):
+        self.base_url = base_url
+        self.session = requests.Session()
+        
+    def test_sql_injection(self, endpoint, param):
+        """Test for SQL injection vulnerabilities"""
+        payloads = [
+            "' OR '1'='1",
+            "' OR '1'='1' --",
+            "admin' --",
+            "1' UNION SELECT NULL--",
+            "' AND 1=1--"
+        ]
+        
+        results = []
+        for payload in payloads:
+            try:
+                # Test in query parameter
+                response = self.session.get(
+                    f"{self.base_url}/{endpoint}",
+                    params={param: payload},
+                    timeout=10
+                )
+                
+                # Check for SQL error messages
+                sql_errors = [
+                    'sql', 'mysql', 'sqlite', 'postgresql', 'oracle',
+                    'syntax error', 'unclosed quotation mark'
+                ]
+                
+                response_text = response.text.lower()
+                if any(error in response_text for error in sql_errors):
+                    results.append({
+                        'payload': payload,
+                        'vulnerable': True,
+                        'location': 'query_param',
+                        'evidence': 'SQL error message detected'
+                    })
+                    
+            except Exception as e:
+                print(f"Error testing payload: {e}")
+                
+        return results
+    
+    def test_command_injection(self, endpoint, param):
+        """Test for command injection vulnerabilities"""
+        payloads = [
+            '; ls',
+            '| ls',
+            '$(ls)',
+            '`ls`',
+            '; cat /etc/passwd'
+        ]
+        
+        results = []
+        for payload in payloads:
+            try:
+                response = self.session.get(
+                    f"{self.base_url}/{endpoint}",
+                    params={param: payload},
+                    timeout=10
+                )
+                
+                # Check for command output
+                if 'root:' in response.text or 'bin/bash' in response.text:
+                    results.append({
+                        'payload': payload,
+                        'vulnerable': True,
+                        'location': 'query_param',
+                        'evidence': 'Command execution detected'
+                    })
+                    
+            except Exception as e:
+                print(f"Error testing payload: {e}")
+                
+        return results
+
+# Usage
+tester = InjectionTester('https://api.example.com')
+
+# Test SQL injection
+sql_results = tester.test_sql_injection('users', 'id')
+if sql_results:
+    print("VULNERABILITY: SQL Injection detected!")
+    for result in sql_results:
+        print(f"  Payload: {result['payload']}")
+
+# Test command injection
+cmd_results = tester.test_command_injection('ping', 'host')
+if cmd_results:
+    print("VULNERABILITY: Command Injection detected!")
+    for result in cmd_results:
+        print(f"  Payload: {result['payload']}")</code></pre>
+
+            <h2>Script 4: Rate Limiting and DoS Testing</h2>
+            <p>Test if APIs have proper rate limiting to prevent abuse and denial of service attacks.</p>
+
+            <pre><code>import requests
+import time
+import threading
+from collections import defaultdict
+
+class RateLimitTester:
+    def __init__(self, base_url):
+        self.base_url = base_url
+        self.session = requests.Session()
+        self.results = defaultdict(list)
+        
+    def test_single_endpoint(self, endpoint, requests_count=100):
+        """Test rate limiting on a single endpoint"""
+        start_time = time.time()
+        responses = []
+        
+        for i in range(requests_count):
+            try:
+                response = self.session.get(
+                    f"{self.base_url}/{endpoint}",
+                    timeout=10
+                )
+                
+                responses.append({
+                    'status': response.status_code,
+                    'time': time.time() - start_time,
+                    'headers': dict(response.headers)
+                })
+                
+                # Check for rate limit headers
+                if 'x-ratelimit-remaining' in response.headers:
+                    remaining = response.headers['x-ratelimit-remaining']
+                    print(f"Request {i+1}: {remaining} remaining")
+                    
+                if response.status_code == 429:
+                    print(f"Rate limit hit at request {i+1}")
+                    return {
+                        'rate_limited': True,
+                        'requests_before_limit': i,
+                        'time_elapsed': time.time() - start_time
+                    }
+                    
+            except Exception as e:
+                print(f"Error on request {i+1}: {e}")
+                
+        return {
+            'rate_limited': False,
+            'requests_made': requests_count,
+            'time_elapsed': time.time() - start_time,
+            'vulnerability': 'No rate limiting detected'
+        }
+    
+    def test_concurrent_requests(self, endpoint, threads=10, requests_per_thread=10):
+        """Test rate limiting with concurrent requests"""
+        results = []
+        
+        def make_requests():
+            for _ in range(requests_per_thread):
+                try:
+                    response = self.session.get(
+                        f"{self.base_url}/{endpoint}",
+                        timeout=10
+                    )
+                    results.append(response.status_code)
+                except:
+                    pass
+        
+        # Create and start threads
+        thread_list = []
+        for _ in range(threads):
+            thread = threading.Thread(target=make_requests)
+            thread_list.append(thread)
+            thread.start()
+        
+        # Wait for all threads to complete
+        for thread in thread_list:
+            thread.join()
+        
+        # Analyze results
+        rate_limited = results.count(429)
+        successful = results.count(200)
+        
+        return {
+            'total_requests': len(results),
+            'successful': successful,
+            'rate_limited': rate_limited,
+            'vulnerability': 'No rate limiting' if rate_limited == 0 else 'Rate limiting active'
+        }
+
+# Usage
+tester = RateLimitTester('https://api.example.com')
+
+# Test single endpoint
+result = tester.test_single_endpoint('users', requests_count=50)
+if not result['rate_limited']:
+    print(f"VULNERABILITY: {result['vulnerability']}")
+    print(f"Made {result['requests_made']} requests in {result['time_elapsed']:.2f}s")
+
+# Test concurrent requests
+concurrent_result = tester.test_concurrent_requests('users', threads=10, requests_per_thread=10)
+print(f"\nConcurrent test: {concurrent_result['vulnerability']}")
+print(f"Successful: {concurrent_result['successful']}, Rate limited: {concurrent_result['rate_limited']}")</code></pre>
+
+            <h2>Script 5: Security Headers Analysis</h2>
+            <p>Check if APIs return proper security headers to protect against common attacks.</p>
+
+            <pre><code>import requests
+
+class SecurityHeadersAnalyzer:
+    def __init__(self, base_url):
+        self.base_url = base_url
+        self.session = requests.Session()
+        
+    def analyze_headers(self, endpoint=''):
+        """Analyze security headers of an API endpoint"""
+        url = f"{self.base_url}/{endpoint}" if endpoint else self.base_url
+        
+        try:
+            response = self.session.get(url, timeout=10)
+            headers = response.headers
+            
+            results = {
+                'url': url,
+                'status': response.status_code,
+                'headers': {},
+                'missing_headers': [],
+                'recommendations': []
+            }
+            
+            # Define security headers to check
+            security_headers = {
+                'strict-transport-security': {
+                    'required': True,
+                    'recommendation': 'Add HSTS header to enforce HTTPS'
+                },
+                'x-content-type-options': {
+                    'required': True,
+                    'recommendation': 'Add X-Content-Type-Options: nosniff'
+                },
+                'x-frame-options': {
+                    'required': True,
+                    'recommendation': 'Add X-Frame-Options to prevent clickjacking'
+                },
+                'x-xss-protection': {
+                    'required': False,
+                    'recommendation': 'Add X-XSS-Protection header'
+                },
+                'content-security-policy': {
+                    'required': False,
+                    'recommendation': 'Implement Content Security Policy'
+                },
+                'referrer-policy': {
+                    'required': False,
+                    'recommendation': 'Add Referrer-Policy header'
+                },
+                'permissions-policy': {
+                    'required': False,
+                    'recommendation': 'Add Permissions-Policy header'
+                }
+            }
+            
+            # Check each header
+            for header, config in security_headers.items():
+                if header in headers:
+                    results['headers'][header] = headers[header]
+                else:
+                    results['missing_headers'].append(header)
+                    if config['required']:
+                        results['recommendations'].append(config['recommendation'])
+            
+            # Check CORS configuration
+            if 'access-control-allow-origin' in headers:
+                cors_value = headers['access-control-allow-origin']
+                if cors_value == '*':
+                    results['recommendations'].append(
+                        'CORS allows all origins - restrict to specific domains'
+                    )
+            
+            return results
+            
+        except Exception as e:
+            return {'error': str(e)}
+    
+    def generate_report(self, results):
+        """Generate a security headers report"""
+        print(f"\nSecurity Headers Report for {results['url']}")
+        print("=" * 60)
+        
+        if 'error' in results:
+            print(f"Error: {results['error']}")
+            return
+        
+        print(f"Status: {results['status']}")
+        print(f"\nSecurity Headers Found:")
+        for header, value in results['headers'].items():
+            print(f"  ✓ {header}: {value}")
+        
+        if results['missing_headers']:
+            print(f"\nMissing Security Headers:")
+            for header in results['missing_headers']:
+                print(f"  ✗ {header}")
+        
+        if results['recommendations']:
+            print(f"\nRecommendations:")
+            for i, rec in enumerate(results['recommendations'], 1):
+                print(f"  {i}. {rec}")
+        
+        # Calculate security score
+        total_headers = 7
+        found_headers = len(results['headers'])
+        score = (found_headers / total_headers) * 100
+        
+        print(f"\nSecurity Score: {score:.1f}%")
+        if score >= 80:
+            print("Rating: GOOD")
+        elif score >= 60:
+            print("Rating: FAIR")
+        else:
+            print("Rating: POOR - Immediate action required")
+
+# Usage
+analyzer = SecurityHeadersAnalyzer('https://api.example.com')
+results = analyzer.analyze_headers('users')
+analyzer.generate_report(results)</code></pre>
+
+            <h2>How to Use These Scripts</h2>
+            <p>These scripts are designed to be used responsibly for security testing on APIs you own or have explicit permission to test. Never use them against systems without authorization.</p>
+
+            <h3>Step 1: Set Up Your Environment</h3>
+            <pre><code>pip install requests
+# All scripts use only the requests library - no complex dependencies</code></pre>
+
+            <h3>Step 2: Configure Target API</h3>
+            <pre><code># Replace with your target API
+BASE_URL = 'https://api.yourapp.com'
+LOGIN_URL = 'https://api.yourapp.com/auth/login'</code></pre>
+
+            <h3>Step 3: Run Tests</h3>
+            <pre><code># Start with discovery
+discovery = APIDiscovery(BASE_URL)
+endpoints = discovery.discover_from_docs(f'{BASE_URL}/docs')
+
+# Then test authentication
+auth_tester = AuthTester(LOGIN_URL)
+results = auth_tester.test_weak_passwords('admin')
+
+# Check for injections
+injection_tester = InjectionTester(BASE_URL)
+sql_results = injection_tester.test_sql_injection('users', 'id')
+
+# Test rate limiting
+rate_tester = RateLimitTester(BASE_URL)
+rate_results = rate_tester.test_single_endpoint('users')
+
+# Analyze security headers
+headers_analyzer = SecurityHeadersAnalyzer(BASE_URL)
+header_results = headers_analyzer.analyze_headers()</code></pre>
+
+            <h2>Best Practices for API Security Testing</h2>
+            <ol>
+                <li><strong>Always get permission</strong> - Only test APIs you own or have explicit authorization to test</li>
+                <li><strong>Start with documentation</strong> - Review API docs before testing to understand expected behavior</li>
+                <li><strong>Test in staging first</strong> - Never run security tests against production without careful planning</li>
+                <li><strong>Monitor impact</strong> - Watch for performance degradation or service disruption</li>
+                <li><strong>Document findings</strong> - Keep detailed records of vulnerabilities discovered</li>
+                <li><strong>Report responsibly</strong> - Follow responsible disclosure practices</li>
+            </ol>
+
+            <h2>Common API Vulnerabilities to Look For</h2>
+            <ul>
+                <li><strong>Broken Authentication</strong> - Weak passwords, missing rate limiting, insecure token handling</li>
+                <li><strong>Injection Flaws</strong> - SQL injection, command injection, NoSQL injection</li>
+                <li><strong>Sensitive Data Exposure</strong> - Unencrypted data, verbose error messages, information leakage</li>
+                <li><strong>Missing Rate Limiting</strong> - Allows brute force attacks and DoS</li>
+                <li><strong>Insecure Direct Object References</strong> - Accessing resources without proper authorization</li>
+                <li><strong>Security Misconfiguration</strong> - Missing security headers, default credentials, unnecessary features</li>
+            </ul>
+
+            <h2>Next Steps</h2>
+            <p>These scripts provide a solid foundation for API security testing, but comprehensive security requires more:</p>
+            <ul>
+                <li>Automate these tests in your CI/CD pipeline</li>
+                <li>Combine with manual testing for complex logic flaws</li>
+                <li>Use professional tools like Burp Suite for advanced testing</li>
+                <li>Stay updated with OWASP API Security Top 10</li>
+                <li>Consider hiring professional penetration testers for critical systems</li>
+            </ul>
+
+            <h2>Want More Professional Scripts?</h2>
+            <p>If you found these scripts useful, check out our <a href="products.html">Python Automation Toolkit</a> which includes 50+ production-ready scripts for security testing, automation, and data processing.</p>
+            
+            <p style="background: #f0f0f0; padding: 20px; border-left: 4px solid #007bff; margin: 20px 0;">
+                <strong>Get the complete toolkit:</strong> 50+ professional Python scripts for just €12.<br>
+                <a href="https://gilmend.gumroad.com/l/ijenps" style="color: #007bff;">→ Download Now</a>
+            </p>
+        </div>
+    </article>
+
+    <footer>
+        <p>&copy; 2024 GilMend. All rights reserved.</p>
+    </footer>
+</body>
+</html>

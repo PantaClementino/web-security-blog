@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Analysis with Pandas: Real-World Examples - Complete Guide</title>
+    <meta name="description" content="Master data analysis with Pandas through real-world examples. Learn data cleaning, transformation, visualization, and time series analysis with 5 production scripts.">
+    <meta name="keywords" content="data analysis, pandas, Python, data cleaning, visualization, time series">
+    <link rel="stylesheet" href="style.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Data Analysis with Pandas: Real-World Examples",
+        "author": {"@type": "Person", "name": "GilMend"},
+        "datePublished": "2024-12-18"
+    }
+    </script>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="articles.html">Articles</a>
+        <a href="products.html">Products</a>
+        <a href="services.html">Services</a>
+    </nav>
+
+    <article>
+        <h1>Data Analysis with Pandas: Real-World Examples</h1>
+        <p class="meta">Published: December 18, 2024 | Reading time: 16 minutes</p>
+
+        <div class="article-content">
+            <p>Pandas is the Swiss Army knife of data analysis in Python. In this practical guide, I'll show you how to use Pandas for real-world data analysis tasks with 5 production-ready scripts that you can adapt to your own projects.</p>
+
+            <h2>Script 1: Data Cleaning Pipeline</h2>
+            <p>Handle missing values, duplicates, and data type conversion automatically.</p>
+            
+            <pre><code>import pandas as pd
+import numpy as np
+
+class DataCleaner:
+    def __init__(self, df):
+        self.df = df.copy()
+        
+    def handle_missing_values(self, strategy='mean'):
+        """Handle missing values using different strategies"""
+        for column in self.df.columns:
+            if self.df[column].isnull().any():
+                if self.df[column].dtype in ['float64', 'int64']:
+                    if strategy == 'mean':
+                        self.df[column] = self.df[column].fillna(self.df[column].mean())
+                    elif strategy == 'median':
+                        self.df[column] = self.df[column].fillna(self.df[column].median())
+                else:
+                    self.df[column] = self.df[column].fillna('Unknown')
+        
+        print(f"Missing values after cleaning: {self.df.isnull().sum().sum()}")
+        return self.df
+    
+    def remove_duplicates(self, subset=None):
+        """Remove duplicate rows"""
+        before = len(self.df)
+        self.df = self.df.drop_duplicates(subset=subset, keep='first')
+        after = len(self.df)
+        print(f"Removed {before - after} duplicate rows")
+        return self.df
+    
+    def convert_types(self, conversions):
+        """Convert column data types"""
+        for col, dtype in conversions.items():
+            if col in self.df.columns:
+                if dtype == 'datetime':
+                    self.df[col] = pd.to_datetime(self.df[col])
+                elif dtype == 'numeric':
+                    self.df[col] = pd.to_numeric(self.df[col], errors='coerce')
+                elif dtype == 'category':
+                    self.df[col] = self.df[col].astype('category')
+        return self.df
+    
+    def remove_outliers(self, column, threshold=1.5):
+        """Remove outliers using IQR method"""
+        Q1 = self.df[column].quantile(0.25)
+        Q3 = self.df[column].quantile(0.75)
+        IQR = Q3 - Q1
+        lower = Q1 - threshold * IQR
+        upper = Q3 + threshold * IQR
+        
+        before = len(self.df)
+        self.df = self.df[(self.df[column] >= lower) & (self.df[column] <= upper)]
+        print(f"Removed {before - len(self.df)} outliers from {column}")
+        return self.df
+
+# Usage
+df = pd.read_csv('sales_data.csv')
+cleaner = DataCleaner(df)
+cleaner.handle_missing_values('median')
+cleaner.remove_duplicates(subset=['order_id'])
+cleaner.convert_types({'order_date': 'datetime', 'price': 'numeric'})
+cleaner.remove_outliers('price')
+cleaner.df.to_csv('cleaned_data.csv', index=False)</code></pre>
+
+            <h2>Script 2: Feature Engineering</h2>
+            <p>Create new features from existing data for better analysis and machine learning.</p>
+
+            <pre><code>import pandas as pd
+import numpy as np
+
+class FeatureEngineer:
+    def __init__(self, df):
+        self.df = df.copy()
+    
+    def create_date_features(self, date_col):
+        """Extract features from datetime column"""
+        self.df[date_col] = pd.to_datetime(self.df[date_col])
+        self.df[f'{date_col}_year'] = self.df[date_col].dt.year
+        self.df[f'{date_col}_month'] = self.df[date_col].dt.month
+        self.df[f'{date_col}_day'] = self.df[date_col].dt.day
+        self.df[f'{date_col}_weekday'] = self.df[date_col].dt.weekday
+        self.df[f'{date_col}_is_weekend'] = self.df[date_col].dt.weekday >= 5
+        return self.df
+    
+    def create_aggregations(self, group_col, value_col, funcs=['mean', 'sum', 'count']):
+        """Create aggregate features"""
+        for func in funcs:
+            new_col = f'{value_col}_{func}_by_{group_col}'
+            self.df[new_col] = self.df.groupby(group_col)[value_col].transform(func)
+        return self.df
+    
+    def create_ratio(self, num_col, denom_col, new_col_name):
+        """Create ratio feature"""
+        self.df[new_col_name] = self.df[num_col] / self.df[denom_col]
+        self.df[new_col_name] = self.df[new_col_name].replace([np.inf, -np.inf], np.nan)
+        return self.df
+    
+    def bin_column(self, column, bins=5, labels=None):
+        """Create binned categorical feature"""
+        self.df[f'{column}_bin'] = pd.cut(self.df[column], bins=bins, labels=labels)
+        return self.df
+    
+    def normalize(self, columns, method='minmax'):
+        """Normalize numerical features"""
+        for col in columns:
+            if method == 'minmax':
+                min_val = self.df[col].min()
+                max_val = self.df[col].max()
+                self.df[f'{col}_norm'] = (self.df[col] - min_val) / (max_val - min_val)
+            elif method == 'zscore':
+                mean = self.df[col].mean()
+                std = self.df[col].std()
+                self.df[f'{col}_norm'] = (self.df[col] - mean) / std
+        return self.df
+
+# Usage
+df = pd.read_csv('sales_data.csv')
+engineer = FeatureEngineer(df)
+engineer.create_date_features('order_date')
+engineer.create_aggregations('customer_id', 'amount', ['mean', 'sum', 'count'])
+engineer.create_ratio('total_amount', 'quantity', 'avg_price_per_unit')
+engineer.bin_column('age', bins=5, labels=['Young', 'Adult', 'Middle', 'Senior', 'Elderly'])
+engineer.normalize(['price', 'quantity'], method='minmax')
+engineer.df.to_csv('engineered_data.csv', index=False)</code></pre>
+
+            <h2>Script 3: Exploratory Data Analysis</h2>
+            <p>Comprehensive EDA with statistical summaries and visualizations.</p>
+
+            <pre><code>import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+class EDAAnalyzer:
+    def __init__(self, df):
+        self.df = df
+        
+    def basic_info(self):
+        """Get basic dataset information"""
+        print(f"Shape: {self.df.shape}")
+        print(f"Memory: {self.df.memory_usage(deep=True).sum() / 1024**2:.2f} MB")
+        print(f"\nData types:\n{self.df.dtypes.value_counts()}")
+        print(f"\nMissing values:\n{self.df.isnull().sum()}")
+        
+    def numerical_summary(self):
+        """Analyze numerical columns"""
+        num_cols = self.df.select_dtypes(include=[np.number]).columns
+        print(f"\nNumerical columns summary:")
+        print(self.df[num_cols].describe())
+        
+        # Distribution plots
+        fig, axes = plt.subplots(len(num_cols), 2, figsize=(15, 5*len(num_cols)))
+        for i, col in enumerate(num_cols):
+            axes[i, 0].hist(self.df[col].dropna(), bins=30, edgecolor='black')
+            axes[i, 0].set_title(f'{col} Distribution')
+            axes[i, 1].boxplot(self.df[col].dropna())
+            axes[i, 1].set_title(f'{col} Box Plot')
+        plt.tight_layout()
+        plt.savefig('eda_numerical.png', dpi=300)
+        plt.close()
+        
+    def categorical_summary(self):
+        """Analyze categorical columns"""
+        cat_cols = self.df.select_dtypes(include=['object', 'category']).columns
+        for col in cat_cols:
+            print(f"\n{col}:")
+            print(f"Unique values: {self.df[col].nunique()}")
+            print(f"Top 5:\n{self.df[col].value_counts().head()}")
+    
+    def correlation_matrix(self):
+        """Analyze correlations"""
+        num_cols = self.df.select_dtypes(include=[np.number]).columns
+        corr = self.df[num_cols].corr()
+        
+        plt.figure(figsize=(12, 10))
+        sns.heatmap(corr, annot=True, cmap='coolwarm', center=0, fmt='.2f')
+        plt.title('Correlation Matrix')
+        plt.tight_layout()
+        plt.savefig('correlation_matrix.png', dpi=300)
+        plt.close()
+        
+        # Find strong correlations
+        strong = []
+        for i in range(len(num_cols)):
+            for j in range(i+1, len(num_cols)):
+                if abs(corr.iloc[i, j]) > 0.7:
+                    strong.append(f"{num_cols[i]} ↔ {num_cols[j]}: {corr.iloc[i, j]:.3f}")
+        
+        if strong:
+            print(f"\nStrong correlations (|r| > 0.7):")
+            for s in strong:
+                print(f"  {s}")
+
+# Usage
+df = pd.read_csv('sales_data.csv')
+analyzer = EDAAnalyzer(df)
+analyzer.basic_info()
+analyzer.numerical_summary()
+analyzer.categorical_summary()
+analyzer.correlation_matrix()</code></pre>
+
+            <h2>Script 4: Time Series Analysis</h2>
+            <p>Analyze trends, seasonality, and detect anomalies in time series data.</p>
+
+            <pre><code>import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+class TimeSeriesAnalyzer:
+    def __init__(self, df, date_col, value_col):
+        self.df = df.copy()
+        self.date_col = date_col
+        self.value_col = value_col
+        self.df[date_col] = pd.to_datetime(self.df[date_col])
+        self.df = self.df.sort_values(date_col)
+        
+    def resample(self, freq='D'):
+        """Resample time series"""
+        self.df = self.df.set_index(self.date_col)
+        self.df = self.df.resample(freq).sum()
+        self.df = self.df.reset_index()
+        return self.df
+    
+    def moving_averages(self, windows=[7, 30, 90]):
+        """Calculate moving averages"""
+        for w in windows:
+            self.df[f'{self.value_col}_ma_{w}'] = self.df[self.value_col].rolling(w).mean()
+        return self.df
+    
+    def detect_trend(self):
+        """Detect trend using linear regression"""
+        x = np.arange(len(self.df))
+        y = self.df[self.value_col].values
+        slope, intercept = np.polyfit(x, y, 1)
+        self.df['trend'] = slope * x + intercept
+        
+        direction = 'Upward' if slope > 0 else 'Downward' if slope < 0 else 'No trend'
+        print(f"Trend: {direction} (slope: {slope:.4f})")
+        return self.df, direction
+    
+    def detect_anomalies(self, threshold=3):
+        """Detect anomalies using Z-score"""
+        mean = self.df[self.value_col].mean()
+        std = self.df[self.value_col].std()
+        z_scores = np.abs((self.df[self.value_col] - mean) / std)
+        self.df['anomaly'] = z_scores > threshold
+        
+        count = self.df['anomaly'].sum()
+        print(f"Detected {count} anomalies")
+        return self.df
+    
+    def calculate_growth(self):
+        """Calculate growth rate"""
+        self.df['growth_rate'] = self.df[self.value_col].pct_change() * 100
+        avg_growth = self.df['growth_rate'].mean()
+        print(f"Average growth rate: {avg_growth:.2f}%")
+        return self.df
+    
+    def visualize(self, filename='time_series.png'):
+        """Create comprehensive visualization"""
+        fig, axes = plt.subplots(3, 1, figsize=(15, 15))
+        
+        # Original + moving averages
+        axes[0].plot(self.df[self.date_col], self.df[self.value_col], alpha=0.6, label='Original')
+        for col in self.df.columns:
+            if '_ma_' in col:
+                axes[0].plot(self.df[self.date_col], self.df[col], linewidth=2, label=col)
+        axes[0].set_title('Time Series with Moving Averages')
+        axes[0].legend()
+        axes[0].grid(True, alpha=0.3)
+        
+        # Growth rate
+        if 'growth_rate' in self.df.columns:
+            axes[1].plot(self.df[self.date_col], self.df['growth_rate'], color='green', alpha=0.6)
+            axes[1].axhline(y=0, color='red', linestyle='--')
+            axes[1].set_title('Growth Rate (%)')
+            axes[1].grid(True, alpha=0.3)
+        
+        # Anomalies
+        if 'anomaly' in self.df.columns:
+            normal = self.df[~self.df['anomaly']]
+            anomalies = self.df[self.df['anomaly']]
+            axes[2].scatter(normal[self.date_col], normal[self.value_col], c='blue', alpha=0.6, s=20)
+            axes[2].scatter(anomalies[self.date_col], anomalies[self.value_col], c='red', s=50, marker='x')
+            axes[2].set_title('Anomaly Detection')
+            axes[2].grid(True, alpha=0.3)
+        
+        plt.tight_layout()
+        plt.savefig(filename, dpi=300, bbox_inches='tight')
+        plt.close()
+
+# Usage
+df = pd.read_csv('sales_data.csv')
+analyzer = TimeSeriesAnalyzer(df, 'order_date', 'total_amount')
+analyzer.resample('D')
+analyzer.moving_averages([7, 30, 90])
+analyzer.detect_trend()
+analyzer.detect_anomalies(threshold=3)
+analyzer.calculate_growth()
+analyzer.visualize()</code></pre>
+
+            <h2>Script 5: Data Export and Reporting</h2>
+            <p>Export analysis results to multiple formats and generate professional reports.</p>
+
+            <pre><code>import pandas as pd
+import numpy as np
+from datetime import datetime
+import json
+
+class DataExporter:
+    def __init__(self, df):
+        self.df = df
+        self.timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+        
+    def to_csv(self, filename=None):
+        """Export to CSV"""
+        if not filename:
+            filename = f'export_{self.timestamp}.csv'
+        self.df.to_csv(filename, index=False, encoding='utf-8')
+        print(f"Exported to {filename}")
+        return filename
+    
+    def to_excel(self, filename=None):
+        """Export to Excel with formatting"""
+        if not filename:
+            filename = f'export_{self.timestamp}.xlsx'
+        
+        with pd.ExcelWriter(filename, engine='openpyxl') as writer:
+            self.df.to_excel(writer, sheet_name='Data', index=False)
+            workbook = writer.book
+            worksheet = writer.sheets['Data']
+            
+            # Auto-adjust column widths
+            for i, col in enumerate(self.df.columns):
+                max_len = max(self.df[col].astype(str).map(len).max(), len(col))
+                worksheet.column_dimensions[chr(65 + i)].width = min(max_len + 2, 50)
+        
+        print(f"Exported to {filename}")
+        return filename
+    
+    def to_json(self, filename=None):
+        """Export to JSON"""
+        if not filename:
+            filename = f'export_{self.timestamp}.json'
+        self.df.to_json(filename, orient='records', indent=2, date_format='iso')
+        print(f"Exported to {filename}")
+        return filename
+    
+    def generate_summary(self, filename=None):
+        """Generate summary report"""
+        if not filename:
+            filename = f'summary_{self.timestamp}.txt'
+        
+        with open(filename, 'w') as f:
+            f.write("=" * 80 + "\n")
+            f.write("DATA ANALYSIS SUMMARY REPORT\n")
+            f.write(f"Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+            f.write("=" * 80 + "\n\n")
+            
+            f.write(f"Total rows: {len(self.df):,}\n")
+            f.write(f"Total columns: {len(self.df.columns)}\n")
+            f.write(f"Memory usage: {self.df.memory_usage(deep=True).sum() / 1024**2:.2f} MB\n\n")
+            
+            f.write("COLUMN SUMMARY\n")
+            f.write("-" * 80 + "\n")
+            for col in self.df.columns:
+                f.write(f"\n{col}:\n")
+                f.write(f"  Type: {self.df[col].dtype}\n")
+                f.write(f"  Missing: {self.df[col].isnull().sum()}\n")
+                f.write(f"  Unique: {self.df[col].nunique()}\n")
+                
+                if self.df[col].dtype in ['int64', 'float64']:
+                    f.write(f"  Mean: {self.df[col].mean():.2f}\n")
+                    f.write(f"  Median: {self.df[col].median():.2f}\n")
+                    f.write(f"  Std: {self.df[col].std():.2f}\n")
+                    f.write(f"  Min: {self.df[col].min():.2f}\n")
+                    f.write(f"  Max: {self.df[col].max():.2f}\n")
+        
+        print(f"Summary report saved to {filename}")
+        return filename
+    
+    def export_all(self, base_name='analysis'):
+        """Export to all formats"""
+        files = {
+            'csv': self.to_csv(f'{base_name}_{self.timestamp}.csv'),
+            'excel': self.to_excel(f'{base_name}_{self.timestamp}.xlsx'),
+            'json': self.to_json(f'{base_name}_{self.timestamp}.json'),
+            'summary': self.generate_summary(f'{base_name}_summary_{self.timestamp}.txt')
+        }
+        
+        print(f"\nAll files exported:")
+        for fmt, file in files.items():
+            print(f"  {fmt}: {file}")
+        
+        return files
+
+# Usage
+df = pd.read_csv('cleaned_data.csv')
+exporter = DataExporter(df)
+exporter.export_all('sales_analysis')</code></pre>
+
+            <h2>Best Practices for Data Analysis with Pandas</h2>
+            <ol>
+                <li><strong>Always check data types</strong> - Ensure columns have correct types for accurate analysis</li>
+                <li><strong>Handle missing values first</strong> - Clean missing data before any analysis</li>
+                <li><strong>Use vectorized operations</strong> - Avoid loops; use Pandas built-in methods</li>
+                <li><strong>Document your analysis</strong> - Keep track of transformations and decisions</li>
+                <li><strong>Validate results</strong> - Cross-check outputs with domain knowledge</li>
+                <li><strong>Optimize memory usage</strong> - Use appropriate data types (category, int32, etc.)</li>
+            </ol>
+
+            <h2>Common Pitfalls to Avoid</h2>
+            <ul>
+                <li>Modifying original DataFrame without copying</li>
+                <li>Ignoring missing values in calculations</li>
+                <li>Using loops instead of vectorized operations</li>
+                <li>Not handling outliers before statistical analysis</li>
+                <li>Overlooking data type conversions</li>
+                <li>Forgetting to sort time series data</li>
+            </ul>
+
+            <h2>Want More Professional Scripts?</h2>
+            <p>These scripts are part of our comprehensive <a href="products.html">Python Data Analysis Toolkit</a> with 50+ production-ready scripts.</p>
+            
+            <p style="background: #f0f0f0; padding: 20px; border-left: 4px solid #007bff; margin: 20px 0;">
+                <strong>Get the complete toolkit:</strong> 50+ professional Python scripts for just €12.<br>
+                <a href="https://gilmend.gumroad.com/l/ijenps" style="color: #007bff;">→ Download Now</a>
+            </p>
+        </div>
+    </article>
+
+    <footer>
+        <p>&copy; 2024 GilMend. All rights reserved.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Web Scraping Techniques with Python - Complete Guide</title>
+    <meta name="description" content="Master advanced web scraping techniques with Python. Learn to handle JavaScript, anti-bot measures, pagination, and extract data from complex websites with 5 production scripts.">
+    <meta name="keywords" content="web scraping, Python, BeautifulSoup, Selenium, JavaScript, anti-bot, pagination, data extraction">
+    <link rel="stylesheet" href="style.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Advanced Web Scraping Techniques with Python",
+        "description": "Master advanced web scraping techniques with Python. Learn to handle JavaScript, anti-bot measures, and extract data from complex websites.",
+        "author": {
+            "@type": "Person",
+            "name": "GilMend"
+        },
+        "datePublished": "2024-12-18",
+        "keywords": "web scraping, Python, BeautifulSoup, Selenium"
+    }
+    </script>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="articles.html">Articles</a>
+        <a href="products.html">Products</a>
+        <a href="services.html">Services</a>
+    </nav>
+
+    <article>
+        <h1>Advanced Web Scraping Techniques with Python</h1>
+        <p class="meta">Published: December 18, 2024 | Reading time: 18 minutes</p>
+
+        <div class="article-content">
+            <p>Web scraping is a powerful skill, but basic tutorials only get you so far. In this advanced guide, I'll show you how to handle JavaScript-heavy sites, bypass anti-bot measures, and extract data from complex websites using 5 production-ready Python scripts.</p>
+
+            <h2>Why Basic Scraping Isn't Enough</h2>
+            <p>Most websites today use JavaScript to render content dynamically. Basic HTTP requests won't work. You need advanced techniques to:</p>
+            <ul>
+                <li>Handle JavaScript-rendered content</li>
+                <li>Bypass anti-bot measures (Cloudflare, reCAPTCHA)</li>
+                <li>Scrape infinite scroll pages</li>
+                <li>Extract data from SPAs (Single Page Applications)</li>
+                <li>Handle rate limiting and IP blocking</li>
+            </ul>
+
+            <h2>Script 1: JavaScript-Aware Scraper with Selenium</h2>
+            <p>This script uses Selenium to scrape JavaScript-heavy websites that require browser rendering.</p>
+
+            <pre><code>from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.chrome.options import Options
+import time
+import json
+
+class JavaScriptScraper:
+    def __init__(self, headless=True):
+        self.driver = None
+        self.headless = headless
+        
+    def setup_driver(self):
+        """Configure Chrome driver with stealth options"""
+        chrome_options = Options()
+        
+        if self.headless:
+            chrome_options.add_argument('--headless')
+        
+        # Stealth options to avoid detection
+        chrome_options.add_argument('--no-sandbox')
+        chrome_options.add_argument('--disable-dev-shm-usage')
+        chrome_options.add_argument('--disable-blink-features=AutomationControlled')
+        chrome_options.add_argument('--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36')
+        chrome_options.add_experimental_option('excludeSwitches', ['enable-automation'])
+        chrome_options.add_experimental_option('useAutomationExtension', False)
+        
+        self.driver = webdriver.Chrome(options=chrome_options)
+        
+        # Remove webdriver flag
+        self.driver.execute_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined})")
+        
+    def scrape_dynamic_content(self, url, wait_selector=None, timeout=10):
+        """Scrape content that requires JavaScript execution"""
+        if not self.driver:
+            self.setup_driver()
+            
+        try:
+            self.driver.get(url)
+            
+            # Wait for specific element if provided
+            if wait_selector:
+                WebDriverWait(self.driver, timeout).until(
+                    EC.presence_of_element_located((By.CSS_SELECTOR, wait_selector))
+                )
+            else:
+                # Wait for page to load
+                time.sleep(3)
+            
+            # Extract page source after JavaScript execution
+            page_source = self.driver.page_source
+            
+            return page_source
+            
+        except Exception as e:
+            print(f"Error scraping {url}: {e}")
+            return None
+    
+    def extract_elements(self, selector, attribute=None):
+        """Extract multiple elements using CSS selector"""
+        if not self.driver:
+            return []
+            
+        try:
+            elements = self.driver.find_elements(By.CSS_SELECTOR, selector)
+            
+            if attribute:
+                return [elem.get_attribute(attribute) for elem in elements]
+            else:
+                return [elem.text for elem in elements]
+                
+        except Exception as e:
+            print(f"Error extracting elements: {e}")
+            return []
+    
+    def scroll_to_load_more(self, scroll_times=5, scroll_pause=2):
+        """Scroll down to trigger infinite scroll"""
+        if not self.driver:
+            return
+            
+        last_height = self.driver.execute_script("return document.body.scrollHeight")
+        
+        for i in range(scroll_times):
+            # Scroll to bottom
+            self.driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
+            
+            # Wait for content to load
+            time.sleep(scroll_pause)
+            
+            # Calculate new scroll height
+            new_height = self.driver.execute_script("return document.body.scrollHeight")
+            
+            if new_height == last_height:
+                print(f"No more content after {i+1} scrolls")
+                break
+                
+            last_height = new_height
+            print(f"Scrolled {i+1}/{scroll_times} times")
+    
+    def close(self):
+        """Close the browser"""
+        if self.driver:
+            self.driver.quit()
+            self.driver = None
+
+# Usage
+scraper = JavaScriptScraper(headless=True)
+
+# Scrape a JavaScript-heavy site
+url = 'https://example-spa.com/products'
+page_source = scraper.scrape_dynamic_content(url, wait_selector='.product-card')
+
+# Extract product information
+products = scraper.extract_elements('.product-card')
+prices = scraper.extract_elements('.price', attribute='textContent')
+
+print(f"Found {len(products)} products")
+print(f"Prices: {prices[:5]}")
+
+scraper.close()</code></pre>
+
+            <h2>Script 2: Anti-Bot Bypass with Rotating Proxies</h2>
+            <p>This script uses rotating proxies and user agents to bypass anti-bot measures.</p>
+
+            <pre><code>import requests
+import random
+from fake_useragent import UserAgent
+import time
+
+class AntiBotScraper:
+    def __init__(self, proxy_list=None):
+        self.session = requests.Session()
+        self.ua = UserAgent()
+        self.proxy_list = proxy_list or []
+        self.current_proxy = None
+        
+    def get_random_user_agent(self):
+        """Get a random user agent"""
+        return self.ua.random
+    
+    def set_random_proxy(self):
+        """Set a random proxy from the list"""
+        if not self.proxy_list:
+            return None
+            
+        proxy = random.choice(self.proxy_list)
+        self.current_proxy = {
+            'http': proxy,
+            'https': proxy
+        }
+        self.session.proxies.update(self.current_proxy)
+        return proxy
+    
+    def scrape_with_stealth(self, url, retries=3):
+        """Scrape with anti-detection measures"""
+        for attempt in range(retries):
+            try:
+                # Set random user agent
+                headers = {
+                    'User-Agent': self.get_random_user_agent(),
+                    'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+                    'Accept-Language': 'en-US,en;q=0.5',
+                    'Accept-Encoding': 'gzip, deflate, br',
+                    'DNT': '1',
+                    'Connection': 'keep-alive',
+                    'Upgrade-Insecure-Requests': '1'
+                }
+                
+                # Set random proxy if available
+                if self.proxy_list:
+                    self.set_random_proxy()
+                
+                # Add random delay
+                time.sleep(random.uniform(1, 3))
+                
+                # Make request
+                response = self.session.get(url, headers=headers, timeout=15)
+                
+                # Check if blocked
+                if response.status_code == 403 or 'captcha' in response.text.lower():
+                    print(f"Blocked on attempt {attempt + 1}")
+                    if attempt < retries - 1:
+                        time.sleep(random.uniform(5, 10))
+                        continue
+                    else:
+                        return None
+                
+                return response.text
+                
+            except Exception as e:
+                print(f"Error on attempt {attempt + 1}: {e}")
+                if attempt < retries - 1:
+                    time.sleep(random.uniform(2, 5))
+                else:
+                    return None
+        
+        return None
+    
+    def scrape_multiple_pages(self, base_url, pages=10, delay_range=(2, 5)):
+        """Scrape multiple pages with delays"""
+        results = []
+        
+        for page in range(1, pages + 1):
+            url = f"{base_url}?page={page}"
+            print(f"Scraping page {page}/{pages}...")
+            
+            content = self.scrape_with_stealth(url)
+            
+            if content:
+                results.append({
+                    'page': page,
+                    'url': url,
+                    'content': content
+                })
+            else:
+                print(f"Failed to scrape page {page}")
+            
+            # Random delay between pages
+            delay = random.uniform(*delay_range)
+            print(f"Waiting {delay:.1f} seconds...")
+            time.sleep(delay)
+        
+        return results
+
+# Usage
+proxy_list = [
+    'http://proxy1.example.com:8080',
+    'http://proxy2.example.com:8080',
+    'http://proxy3.example.com:8080'
+]
+
+scraper = AntiBotScraper(proxy_list=proxy_list)
+
+# Scrape single page with anti-bot measures
+content = scraper.scrape_with_stealth('https://example.com/products')
+
+if content:
+    print(f"Successfully scraped {len(content)} characters")
+
+# Scrape multiple pages
+results = scraper.scrape_multiple_pages(
+    'https://example.com/products',
+    pages=5,
+    delay_range=(2, 5)
+)
+
+print(f"Scraped {len(results)} pages successfully")</code></pre>
+
+            <h2>Script 3: Infinite Scroll Scraper</h2>
+            <p>This script handles websites with infinite scroll to extract all content.</p>
+
+            <pre><code>from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.chrome.options import Options
+import time
+import json
+
+class InfiniteScrollScraper:
+    def __init__(self):
+        self.driver = None
+        
+    def setup_driver(self):
+        """Setup Chrome driver"""
+        chrome_options = Options()
+        chrome_options.add_argument('--headless')
+        chrome_options.add_argument('--no-sandbox')
+        chrome_options.add_argument('--disable-dev-shm-usage')
+        
+        self.driver = webdriver.Chrome(options=chrome_options)
+        
+    def scrape_infinite_scroll(self, url, item_selector, max_scrolls=50, scroll_pause=2):
+        """Scrape all items from infinite scroll page"""
+        if not self.driver:
+            self.setup_driver()
+            
+        self.driver.get(url)
+        time.sleep(3)  # Initial load
+        
+        all_items = []
+        last_height = self.driver.execute_script("return document.body.scrollHeight")
+        scrolls = 0
+        
+        while scrolls < max_scrolls:
+            # Extract current items
+            items = self.driver.find_elements(By.CSS_SELECTOR, item_selector)
+            current_items = [item.text for item in items]
+            
+            # Add new items
+            for item in current_items:
+                if item not in all_items:
+                    all_items.append(item)
+            
+            print(f"Scroll {scrolls + 1}: Found {len(current_items)} items (Total: {len(all_items)})")
+            
+            # Scroll down
+            self.driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
+            time.sleep(scroll_pause)
+            
+            # Calculate new scroll height
+            new_height = self.driver.execute_script("return document.body.scrollHeight")
+            
+            # Check if we've reached the bottom
+            if new_height == last_height:
+                print("Reached bottom of page")
+                break
+                
+            last_height = new_height
+            scrolls += 1
+        
+        return all_items
+    
+    def scrape_with_data_extraction(self, url, item_selector, data_selectors, max_scrolls=50):
+        """Scrape infinite scroll and extract structured data"""
+        if not self.driver:
+            self.setup_driver()
+            
+        self.driver.get(url)
+        time.sleep(3)
+        
+        all_data = []
+        last_height = self.driver.execute_script("return document.body.scrollHeight")
+        scrolls = 0
+        
+        while scrolls < max_scrolls:
+            # Extract items
+            items = self.driver.find_elements(By.CSS_SELECTOR, item_selector)
+            
+            for item in items:
+                item_data = {}
+                
+                # Extract data from each selector
+                for key, selector in data_selectors.items():
+                    try:
+                        element = item.find_element(By.CSS_SELECTOR, selector)
+                        item_data[key] = element.text
+                    except:
+                        item_data[key] = None
+                
+                # Avoid duplicates
+                if item_data not in all_data:
+                    all_data.append(item_data)
+            
+            print(f"Scroll {scrolls + 1}: Extracted {len(items)} items (Total: {len(all_data)})")
+            
+            # Scroll down
+            self.driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
+            time.sleep(2)
+            
+            # Check if we've reached the bottom
+            new_height = self.driver.execute_script("return document.body.scrollHeight")
+            if new_height == last_height:
+                break
+                
+            last_height = new_height
+            scrolls += 1
+        
+        return all_data
+    
+    def close(self):
+        """Close the browser"""
+        if self.driver:
+            self.driver.quit()
+
+# Usage
+scraper = InfiniteScrollScraper()
+
+# Example 1: Scrape all product names
+products = scraper.scrape_infinite_scroll(
+    url='https://example.com/products',
+    item_selector='.product-card',
+    max_scrolls=20,
+    scroll_pause=2
+)
+
+print(f"Found {len(products)} products")
+
+# Example 2: Scrape structured data
+data_selectors = {
+    'name': '.product-name',
+    'price': '.product-price',
+    'rating': '.product-rating',
+    'reviews': '.review-count'
+}
+
+products_data = scraper.scrape_with_data_extraction(
+    url='https://example.com/products',
+    item_selector='.product-card',
+    data_selectors=data_selectors,
+    max_scrolls=20
+)
+
+print(f"Extracted {len(products_data)} products with full data")
+
+# Save to JSON
+with open('products.json', 'w') as f:
+    json.dump(products_data, f, indent=2)
+
+scraper.close()</code></pre>
+
+            <h2>Script 4: Multi-Threaded Scraper</h2>
+            <p>This script uses multiple threads to scrape multiple pages simultaneously.</p>
+
+            <pre><code>import requests
+from bs4 import BeautifulSoup
+import concurrent.futures
+import time
+from queue import Queue
+
+class MultiThreadedScraper:
+    def __init__(self, max_workers=5):
+        self.max_workers = max_workers
+        self.results = []
+        
+    def scrape_single_page(self, url):
+        """Scrape a single page"""
+        try:
+            headers = {
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+            }
+            
+            response = requests.get(url, headers=headers, timeout=10)
+            response.raise_for_status()
+            
+            soup = BeautifulSoup(response.content, 'html.parser')
+            
+            # Extract data (customize for your needs)
+            data = {
+                'url': url,
+                'title': soup.title.string if soup.title else None,
+                'headings': [h.text for h in soup.find_all(['h1', 'h2', 'h3'])],
+                'links': [a.get('href') for a in soup.find_all('a', href=True)],
+                'status': response.status_code
+            }
+            
+            return data
+            
+        except Exception as e:
+            return {
+                'url': url,
+                'error': str(e)
+            }
+    
+    def scrape_multiple_urls(self, urls):
+        """Scrape multiple URLs using thread pool"""
+        results = []
+        
+        with concurrent.futures.ThreadPoolExecutor(max_workers=self.max_workers) as executor:
+            # Submit all tasks
+            future_to_url = {
+                executor.submit(self.scrape_single_page, url): url 
+                for url in urls
+            }
+            
+            # Collect results as they complete
+            for future in concurrent.futures.as_completed(future_to_url):
+                url = future_to_url[future]
+                try:
+                    result = future.result()
+                    results.append(result)
+                    print(f"Scraped: {url}")
+                except Exception as e:
+                    print(f"Error scraping {url}: {e}")
+        
+        return results
+    
+    def scrape_with_pagination(self, base_url, pages=10):
+        """Scrape paginated content"""
+        urls = [f"{base_url}?page={i}" for i in range(1, pages + 1)]
+        return self.scrape_multiple_urls(urls)
+
+# Usage
+scraper = MultiThreadedScraper(max_workers=5)
+
+# Example 1: Scrape multiple URLs
+urls = [
+    'https://example.com/page1',
+    'https://example.com/page2',
+    'https://example.com/page3',
+    'https://example.com/page4',
+    'https://example.com/page5'
+]
+
+results = scraper.scrape_multiple_urls(urls)
+
+print(f"Scraped {len(results)} pages")
+for result in results:
+    if 'error' not in result:
+        print(f"  {result['url']}: {result['title']}")
+
+# Example 2: Scrape paginated content
+paginated_results = scraper.scrape_with_pagination(
+    'https://example.com/products',
+    pages=10
+)
+
+print(f"Scraped {len(paginated_results)} pages")</code></pre>
+
+            <h2>Script 5: Data Extraction and Cleaning Pipeline</h2>
+            <p>This script extracts data from scraped content and cleans it for analysis.</p>
+
+            <pre><code>import re
+import json
+from bs4 import BeautifulSoup
+import pandas as pd
+
+class DataExtractionPipeline:
+    def __init__(self):
+        self.raw_data = []
+        self.cleaned_data = []
+        
+    def extract_from_html(self, html_content, extraction_rules):
+        """Extract data from HTML using CSS selectors"""
+        soup = BeautifulSoup(html_content, 'html.parser')
+        extracted = {}
+        
+        for field, rule in extraction_rules.items():
+            selector = rule['selector']
+            attribute = rule.get('attribute', 'text')
+            multiple = rule.get('multiple', False)
+            
+            try:
+                if multiple:
+                    elements = soup.select(selector)
+                    if attribute == 'text':
+                        extracted[field] = [elem.get_text(strip=True) for elem in elements]
+                    else:
+                        extracted[field] = [elem.get(attribute) for elem in elements]
+                else:
+                    element = soup.select_one(selector)
+                    if element:
+                        if attribute == 'text':
+                            extracted[field] = element.get_text(strip=True)
+                        else:
+                            extracted[field] = element.get(attribute)
+                    else:
+                        extracted[field] = None
+            except Exception as e:
+                extracted[field] = None
+        
+        return extracted
+    
+    def clean_text(self, text):
+        """Clean and normalize text"""
+        if not text:
+            return None
+            
+        # Remove extra whitespace
+        text = re.sub(r'\s+', ' ', text)
+        
+        # Remove special characters (optional)
+        text = re.sub(r'[^\w\s\.,!?-]', '', text)
+        
+        # Strip whitespace
+        text = text.strip()
+        
+        return text
+    
+    def clean_price(self, price_text):
+        """Extract numeric price from text"""
+        if not price_text:
+            return None
+            
+        # Remove currency symbols and text
+        price = re.sub(r'[^\d.,]', '', price_text)
+        
+        # Handle different decimal formats
+        price = price.replace(',', '.')
+        
+        try:
+            return float(price)
+        except:
+            return None
+    
+    def clean_data(self, raw_data, cleaning_rules):
+        """Apply cleaning rules to extracted data"""
+        cleaned = {}
+        
+        for field, value in raw_data.items():
+            if field in cleaning_rules:
+                rule = cleaning_rules[field]
+                
+                if rule == 'text':
+                    if isinstance(value, list):
+                        cleaned[field] = [self.clean_text(v) for v in value]
+                    else:
+                        cleaned[field] = self.clean_text(value)
+                        
+                elif rule == 'price':
+                    if isinstance(value, list):
+                        cleaned[field] = [self.clean_price(v) for v in value]
+                    else:
+                        cleaned[field] = self.clean_price(value)
+                        
+                elif rule == 'number':
+                    try:
+                        if isinstance(value, list):
+                            cleaned[field] = [float(re.sub(r'[^\d.]', '', v)) for v in value if v]
+                        else:
+                            cleaned[field] = float(re.sub(r'[^\d.]', '', value)) if value else None
+                    except:
+                        cleaned[field] = None
+            else:
+                cleaned[field] = value
+        
+        return cleaned
+    
+    def process_batch(self, html_contents, extraction_rules, cleaning_rules):
+        """Process multiple HTML files"""
+        results = []
+        
+        for html in html_contents:
+            # Extract data
+            raw = self.extract_from_html(html, extraction_rules)
+            
+            # Clean data
+            cleaned = self.clean_data(raw, cleaning_rules)
+            
+            results.append(cleaned)
+        
+        return results
+    
+    def to_dataframe(self, data):
+        """Convert data to pandas DataFrame"""
+        return pd.DataFrame(data)
+    
+    def save_to_json(self, data, filename):
+        """Save data to JSON file"""
+        with open(filename, 'w', encoding='utf-8') as f:
+            json.dump(data, f, indent=2, ensure_ascii=False)
+    
+    def save_to_csv(self, data, filename):
+        """Save data to CSV file"""
+        df = self.to_dataframe(data)
+        df.to_csv(filename, index=False, encoding='utf-8')
+
+# Usage
+pipeline = DataExtractionPipeline()
+
+# Define extraction rules
+extraction_rules = {
+    'product_name': {
+        'selector': '.product-title',
+        'attribute': 'text',
+        'multiple': False
+    },
+    'price': {
+        'selector': '.product-price',
+        'attribute': 'text',
+        'multiple': False
+    },
+    'description': {
+        'selector': '.product-description',
+        'attribute': 'text',
+        'multiple': False
+    },
+    'images': {
+        'selector': '.product-image img',
+        'attribute': 'src',
+        'multiple': True
+    }
+}
+
+# Define cleaning rules
+cleaning_rules = {
+    'product_name': 'text',
+    'price': 'price',
+    'description': 'text',
+    'images': 'text'
+}
+
+# Example HTML content
+html_content = '''
+<div class="product">
+    <h1 class="product-title">  Amazing Product  </h1>
+    <span class="product-price">$29.99</span>
+    <p class="product-description">This is an amazing product with great features.</p>
+    <div class="product-image">
+        <img src="https://example.com/image1.jpg">
+        <img src="https://example.com/image2.jpg">
+    </div>
+</div>
+'''
+
+# Extract and clean data
+raw_data = pipeline.extract_from_html(html_content, extraction_rules)
+print("Raw data:", raw_data)
+
+cleaned_data = pipeline.clean_data(raw_data, cleaning_rules)
+print("Cleaned data:", cleaned_data)
+
+# Process batch
+html_contents = [html_content] * 5  # Example with 5 pages
+batch_results = pipeline.process_batch(html_contents, extraction_rules, cleaning_rules)
+
+# Save results
+pipeline.save_to_json(batch_results, 'products.json')
+pipeline.save_to_csv(batch_results, 'products.csv')
+
+print(f"Processed {len(batch_results)} items")</code></pre>
+
+            <h2>Best Practices for Advanced Web Scraping</h2>
+            <ol>
+                <li><strong>Respect robots.txt</strong> - Always check and follow the website's robots.txt file</li>
+                <li><strong>Add delays between requests</strong> - Don't overwhelm servers with too many requests</li>
+                <li><strong>Use rotating proxies</strong> - Avoid IP blocking by using different IP addresses</li>
+                <li><strong>Rotate user agents</strong> - Mimic different browsers to avoid detection</li>
+                <li><strong>Handle errors gracefully</strong> - Implement retry logic and error handling</li>
+                <li><strong>Cache responses</strong> - Avoid re-scraping the same content multiple times</li>
+                <li><strong>Use headless browsers wisely</strong> - Only when necessary, as they're slower and more resource-intensive</li>
+            </ol>
+
+            <h2>Legal and Ethical Considerations</h2>
+            <ul>
+                <li>Always check the website's Terms of Service</li>
+                <li>Don't scrape copyrighted content for commercial use</li>
+                <li>Respect privacy and don't scrape personal data without consent</li>
+                <li>Don't use scrapers to overload servers (DoS)</li>
+                <li>Consider using official APIs when available</li>
+            </ul>
+
+            <h2>Want More Professional Scripts?</h2>
+            <p>If you found these scripts useful, check out our <a href="products.html">Python Automation Toolkit</a> which includes 50+ production-ready scripts for web scraping, data extraction, and automation.</p>
+            
+            <p style="background: #f0f0f0; padding: 20px; border-left: 4px solid #007bff; margin: 20px 0;">
+                <strong>Get the complete toolkit:</strong> 50+ professional Python scripts for just €12.<br>
+                <a href="https://gilmend.gumroad.com/l/ijenps" style="color: #007bff;">→ Download Now</a>
+            </p>
+        </div>
+    </article>
+
+    <footer>
+        <p>&copy; 2024 GilMend. All rights reserved.</p>
+    </footer>
+</body>
+</html>
