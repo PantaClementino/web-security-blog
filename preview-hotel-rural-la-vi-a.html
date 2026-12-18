@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Rural La Viña - Su socio de confianza en La Rioja</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; color: #333; line-height: 1.6; }
+        .nav { background: #1e3a5f; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+        .nav-brand { color: white; font-size: 1.3rem; font-weight: 700; text-decoration: none; }
+        .nav-links { display: flex; gap: 1.5rem; }
+        .nav-link { color: rgba(255,255,255,0.9); text-decoration: none; font-size: 0.95rem; transition: color 0.3s; }
+        .nav-link:hover { color: #c9a227; }
+        .hero { background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #c9a227 100%); padding: 6rem 2rem; text-align: center; color: white; }
+        .hero-icon { font-size: 4rem; margin-bottom: 1rem; }
+        .hero h1 { font-size: 3rem; margin-bottom: 0.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .hero p { font-size: 1.3rem; opacity: 0.95; margin-bottom: 2rem; }
+        .btn { display: inline-block; padding: 1rem 2.5rem; background: #c9a227; color: white; text-decoration: none; border-radius: 50px; font-weight: 600; font-size: 1.1rem; transition: transform 0.3s, box-shadow 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+        .section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+        .section-title { font-size: 2.2rem; text-align: center; margin-bottom: 3rem; color: #1e3a5f; }
+        .about-text { font-size: 1.15rem; max-width: 700px; margin: 0 auto; text-align: center; line-height: 1.8; }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .feature { background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); display: flex; align-items: center; gap: 0.8rem; transition: transform 0.3s; }
+        .feature:hover { transform: translateY(-3px); box-shadow: 0 4px 15px rgba(0,0,0,0.12); }
+        .feature-icon { color: #c9a227; font-size: 1.3rem; font-weight: bold; }
+        .services-bg { background: linear-gradient(180deg, #f8f9fa 0%, white 100%); }
+        .contact { background: #1e3a5f; color: white; padding: 4rem 2rem; }
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; max-width: 900px; margin: 0 auto; text-align: center; }
+        .contact-item h3 { color: #c9a227; margin-bottom: 0.5rem; }
+        .contact-cta { text-align: center; margin-top: 2.5rem; }
+        footer { background: #1a1a1a; color: rgba(255,255,255,0.7); text-align: center; padding: 2rem; font-size: 0.9rem; }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hero { padding: 4rem 1rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <a href="#" class="nav-brand">🏨 Hotel Rural La Viña</a>
+        <div class="nav-links">
+            <a href="#" class="nav-link">Habitaciones &amp; Suites</a>
+            <a href="#" class="nav-link">Comodidades</a>
+            <a href="#" class="nav-link">Experiencias</a>
+            <a href="#" class="nav-link">Gastronomía</a>
+        </div>
+    </nav>
+    
+    <section class="hero">
+        <div class="hero-icon">🏨</div>
+        <h1>Hotel Rural La Viña</h1>
+        <p>Su socio de confianza en La Rioja</p>
+        <a href="#contact" class="btn">Pedir Presupuesto Gratis</a>
+    </section>
+    
+    <section class="section">
+        <h2 class="section-title">Sobre Nosotros</h2>
+        <p class="about-text"><strong>Hotel Rural La Viña</strong> es una referencia en La Rioja. Con años de experiencia y dedicación a nuestros clientes, ofrecemos servicios de excelencia adaptados a sus necesidades.</p>
+    </section>
+    
+    <section class="services-bg">
+        <div class="section">
+            <h2 class="section-title">Nuestros Servicios</h2>
+            <div class="features">
+            <div class="feature"><span class="feature-icon">✓</span>Reservas Online 24/7</div>
+            <div class="feature"><span class="feature-icon">✓</span>Galeria de Quartos Interativa</div>
+            <div class="feature"><span class="feature-icon">✓</span>Mapa de Localização</div>
+            <div class="feature"><span class="feature-icon">✓</span>Avaliações de Hóspedes</div>
+            <div class="feature"><span class="feature-icon">✓</span>Promoções Sazonais</div>
+            <div class="feature"><span class="feature-icon">✓</span>Check-in Online</div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="contact" id="contact">
+        <h2 class="section-title" style="color: white;">Contáctenos</h2>
+        <div class="contact-grid">
+            <div class="contact-item">
+                <h3>📞 Telefone</h3>
+                <p>+34 912 345 678</p>
+            </div>
+            <div class="contact-item">
+                <h3>📍 Morada</h3>
+                <p>Calle Principal, 123 - La Rioja</p>
+            </div>
+            <div class="contact-item">
+                <h3>🕐 Horário</h3>
+                <p>Lun-Vie: 9h-18h | Sáb: 9h-13h</p>
+            </div>
+        </div>
+        <div class="contact-cta">
+            <a href="#" class="btn">Pedir Presupuesto Gratis</a>
+        </div>
+    </section>
+    
+    <footer>
+        <p>© 2026 Hotel Rural La Viña. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>
