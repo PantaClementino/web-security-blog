@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Processing Automation with Python - Complete Guide 2024</title>
+    <meta name="description" content="Learn image processing automation with Python. Resize, crop, convert formats, add watermarks, batch process images. Save hours of manual work.">
+    <meta name="keywords" content="image processing python, pillow tutorial, batch resize images, image automation, python image processing, convert images">
+    <meta property="og:title" content="Image Processing Automation with Python - Complete Guide">
+    <meta property="og:description" content="Master image processing automation. Resize, crop, convert, and watermark images with Python.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.8; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; }
+        h1 { font-size: 2.5em; margin: 40px 0 20px; color: #2c3e50; }
+        h2 { font-size: 2em; margin: 40px 0 15px; color: #34495e; }
+        h3 { font-size: 1.5em; margin: 30px 0 10px; color: #7f8c8d; }
+        p { margin: 15px 0; }
+        code { background: #2c3e50; color: #ecf0f1; padding: 2px 8px; border-radius: 3px; font-family: 'Courier New', monospace; }
+        pre { background: #2c3e50; color: #ecf0f1; padding: 20px; border-radius: 8px; overflow-x: auto; margin: 20px 0; }
+        .tip { background: #d1ecf1; border-left: 4px solid #17a2b8; padding: 20px; margin: 30px 0; }
+        ul, ol { margin: 20px 0; padding-left: 30px; }
+        li { margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <article>
+        <h1>Image Processing Automation with Python: Complete Guide 2024</h1>
+        
+        <p>Image processing is a common task in web development, social media management, and content creation. Manually resizing, cropping, converting, and watermarking images can be incredibly time-consuming. In this guide, you'll learn how to automate all of these tasks with Python.</p>
+
+        <h2>What You'll Learn</h2>
+        <ul>
+            <li>Batch resize images for different platforms</li>
+            <li>Crop images to specific dimensions</li>
+            <li>Convert between image formats (PNG, JPG, WebP)</li>
+            <li>Add watermarks to images</li>
+            <li>Optimize images for web</li>
+            <li>Create thumbnails automatically</li>
+        </ul>
+
+        <h2>Getting Started</h2>
+        
+        <h3>Installation</h3>
+        <pre><code>pip install Pillow</code></pre>
+
+        <h2>Script #1: Batch Resize Images</h2>
+        
+        <pre><code>from PIL import Image
+import os
+from pathlib import Path
+
+def batch_resize(input_dir, output_dir, size=(800, 600)):
+    """Resize all images in a directory to a specific size."""
+    os.makedirs(output_dir, exist_ok=True)
+    
+    for filename in os.listdir(input_dir):
+        if filename.lower().endswith(('.png', '.jpg', '.jpeg', '.gif')):
+            filepath = Path(input_dir) / filename
+            img = Image.open(filepath)
+            
+            # Resize maintaining aspect ratio
+            img.thumbnail(size, Image.Resampling.LANCZOS)
+            
+            # Save to output directory
+            output_path = Path(output_dir) / filename
+            img.save(output_path, quality=85)
+            print(f'Resized: {filename}')
+
+# Usage: Resize all images to max 800x600
+batch_resize('original_images', 'resized_images', (800, 600))</code></pre>
+
+        <h2>Script #2: Crop Images</h2>
+        
+        <pre><code>from PIL import Image
+from pathlib import Path
+
+def crop_center(input_path, output_path, size=(500, 500)):
+    """Crop image from center to specific size."""
+    img = Image.open(input_path)
+    width, height = img.size
+    
+    # Calculate crop box
+    left = (width - size[0]) / 2
+    top = (height - size[1]) / 2
+    right = (width + size[0]) / 2
+    bottom = (height + size[1]) / 2
+    
+    # Crop and save
+    img = img.crop((left, top, right, bottom))
+    img.save(output_path)
+    print(f'Cropped: {input_path.name}')
+
+# Usage
+crop_center('photo.jpg', 'cropped_photo.jpg', (500, 500))</code></pre>
+
+        <h2>Script #3: Convert Image Formats</h2>
+        
+        <pre><code>from PIL import Image
+from pathlib import Path
+
+def convert_format(input_dir, output_dir, target_format='WEBP'):
+    """Convert all images to a different format."""
+    os.makedirs(output_dir, exist_ok=True)
+    
+    for filename in os.listdir(input_dir):
+        if filename.lower().endswith(('.png', '.jpg', '.jpeg')):
+            filepath = Path(input_dir) / filename
+            
+            # Change extension
+            new_filename = Path(filename).stem + '.' + target_format.lower()
+            output_path = Path(output_dir) / new_filename
+            
+            # Convert and save
+            img = Image.open(filepath)
+            if target_format == 'WEBP':
+                img.save(output_path, 'WEBP', quality=85)
+            elif target_format == 'PNG':
+                img.save(output_path, 'PNG')
+            elif target_format in ['JPEG', 'JPG']:
+                img = img.convert('RGB')  # Ensure RGB for JPEG
+                img.save(output_path, 'JPEG', quality=85)
+            
+            print(f'Converted: {filename} → {new_filename}')
+
+# Usage: Convert all images to WebP
+convert_format('images', 'webp_images', 'WEBP')</code></pre>
+
+        <h2>Script #4: Add Watermark</h2>
+        
+        <pre><code>from PIL import Image, ImageDraw, ImageFont
+
+def add_text_watermark(input_path, output_path, text, position='bottom-right'):
+    """Add text watermark to an image."""
+    img = Image.open(input_path).convert('RGBA')
+    
+    # Create transparent overlay
+    txt = Image.new('RGBA', img.size, (255, 255, 255, 0))
+    draw = ImageDraw.Draw(txt)
+    
+    # Try to use a font, fallback to default
+    try:
+        font = ImageFont.truetype('arial.ttf', 36)
+    except:
+        font = ImageFont.load_default()
+    
+    # Get text size
+    bbox = draw.textbbox((0, 0), text, font=font)
+    text_width = bbox[2] - bbox[0]
+    text_height = bbox[3] - bbox[1]
+    
+    # Calculate position
+    width, height = img.size
+    margin = 20
+    
+    if position == 'bottom-right':
+        x = width - text_width - margin
+        y = height - text_height - margin
+    elif position == 'bottom-left':
+        x = margin
+        y = height - text_height - margin
+    elif position == 'top-right':
+        x = width - text_width - margin
+        y = margin
+    elif position == 'top-left':
+        x = margin
+        y = margin
+    else:  # center
+        x = (width - text_width) / 2
+        y = (height - text_height) / 2
+    
+    # Draw text with shadow
+    draw.text((x+2, y+2), text, font=font, fill=(0, 0, 0, 128))
+    draw.text((x, y), text, font=font, fill=(255, 255, 255, 200))
+    
+    # Composite and save
+    watermarked = Image.alpha_composite(img, txt)
+    watermarked = watermarked.convert('RGB')
+    watermarked.save(output_path)
+    print(f'Watermarked: {input_path}')
+
+# Usage
+add_text_watermark('photo.jpg', 'watermarked_photo.jpg', '© Your Company', 'bottom-right')</code></pre>
+
+        <h2>Script #5: Optimize Images for Web</h2>
+        
+        <pre><code>from PIL import Image
+from pathlib import Path
+
+def optimize_for_web(input_dir, output_dir, max_size=1920, quality=85):
+    """Optimize images for web use."""
+    os.makedirs(output_dir, exist_ok=True)
+    
+    for filename in os.listdir(input_dir):
+        if filename.lower().endswith(('.png', '.jpg', '.jpeg')):
+            filepath = Path(input_dir) / filename
+            img = Image.open(filepath)
+            
+            # Resize if larger than max_size
+            if img.width > max_size or img.height > max_size:
+                img.thumbnail((max_size, max_size), Image.Resampling.LANCZOS)
+            
+            # Convert to RGB if necessary (for JPEG)
+            if img.mode in ('RGBA', 'P'):
+                img = img.convert('RGB')
+            
+            # Save with optimization
+            output_path = Path(output_dir) / filename
+            img.save(output_path, 'JPEG', quality=quality, optimize=True)
+            
+            # Show size reduction
+            original_size = filepath.stat().st_size
+            new_size = output_path.stat().st_size
+            reduction = (1 - new_size / original_size) * 100
+            print(f'{filename}: {reduction:.1f}% smaller')
+
+# Usage
+optimize_for_web('original', 'optimized', max_size=1920, quality=85)</code></pre>
+
+        <h2>Script #6: Create Thumbnails</h2>
+        
+        <pre><code>from PIL import Image
+from pathlib import Path
+
+def create_thumbnails(input_dir, output_dir, size=(150, 150)):
+    """Create thumbnails for all images."""
+    os.makedirs(output_dir, exist_ok=True)
+    
+    for filename in os.listdir(input_dir):
+        if filename.lower().endswith(('.png', '.jpg', '.jpeg', '.gif')):
+            filepath = Path(input_dir) / filename
+            img = Image.open(filepath)
+            
+            # Create thumbnail
+            img.thumbnail(size, Image.Resampling.LANCZOS)
+            
+            # Save thumbnail
+            output_path = Path(output_dir) / f'thumb_{filename}'
+            img.save(output_path, quality=85)
+            print(f'Thumbnail created: {filename}')
+
+# Usage
+create_thumbnails('photos', 'thumbnails', (150, 150))</code></pre>
+
+        <h2>Script #7: Batch Process for Social Media</h2>
+        
+        <pre><code>from PIL import Image
+from pathlib import Path
+
+def prepare_for_social_media(input_path, output_dir):
+    """Create different sizes for social media platforms."""
+    img = Image.open(input_path)
+    filename = Path(input_path).stem
+    
+    sizes = {
+        'instagram_post': (1080, 1080),
+        'instagram_story': (1080, 1920),
+        'facebook_post': (1200, 630),
+        'twitter_post': (1200, 675),
+        'linkedin_post': (1200, 627),
+        'youtube_thumbnail': (1280, 720)
+    }
+    
+    os.makedirs(output_dir, exist_ok=True)
+    
+    for platform, size in sizes.items():
+        # Resize maintaining aspect ratio
+        img_copy = img.copy()
+        img_copy.thumbnail(size, Image.Resampling.LANCZOS)
+        
+        # Create canvas with exact size
+        canvas = Image.new('RGB', size, (255, 255, 255))
+        
+        # Paste image in center
+        x = (size[0] - img_copy.width) // 2
+        y = (size[1] - img_copy.height) // 2
+        canvas.paste(img_copy, (x, y))
+        
+        # Save
+        output_path = Path(output_dir) / f'{filename}_{platform}.jpg'
+        canvas.save(output_path, 'JPEG', quality=90)
+        print(f'Created: {platform}')
+
+# Usage
+prepare_for_social_media('photo.jpg', 'social_media')</code></pre>
+
+        <div class="tip">
+            <strong>💡 Pro Tip:</strong> Use WebP format for better compression:
+            <pre><code>img.save('image.webp', 'WEBP', quality=85)
+# WebP is 25-35% smaller than JPEG with same quality</code></pre>
+        </div>
+
+        <h2>Real-World Example: E-commerce Product Images</h2>
+        
+        <pre><code>from PIL import Image, ImageDraw, ImageFont
+from pathlib import Path
+
+def prepare_product_images(input_dir, output_dir):
+    """Prepare product images for e-commerce."""
+    os.makedirs(output_dir, exist_ok=True)
+    
+    for filename in os.listdir(input_dir):
+        if filename.lower().endswith(('.png', '.jpg', '.jpeg')):
+            filepath = Path(input_dir) / filename
+            img = Image.open(filepath)
+            
+            # 1. Main product image (800x800)
+            main = img.copy()
+            main.thumbnail((800, 800), Image.Resampling.LANCZOS)
+            main.save(f'{output_dir}/{filename}_main.jpg', quality=90)
+            
+            # 2. Thumbnail (200x200)
+            thumb = img.copy()
+            thumb.thumbnail((200, 200), Image.Resampling.LANCZOS)
+            thumb.save(f'{output_dir}/{filename}_thumb.jpg', quality=85)
+            
+            # 3. Zoom image (1600x1600)
+            zoom = img.copy()
+            zoom.thumbnail((1600, 1600), Image.Resampling.LANCZOS)
+            zoom.save(f'{output_dir}/{filename}_zoom.jpg', quality=95)
+            
+            print(f'Prepared: {filename}')
+
+# Usage
+prepare_product_images('products', 'product_images')</code></pre>
+
+        <h2>Conclusion</h2>
+        
+        <p>Image processing automation can save you hours of manual work. With these Python scripts, you can batch resize, crop, convert, watermark, and optimize images automatically. Whether you're managing an e-commerce store, social media accounts, or a photography business, these tools will streamline your workflow.</p>
+    </article>
+</body>
+</html>
