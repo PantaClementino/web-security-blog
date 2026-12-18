@@ -1,174 +1,305 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Python Automation Products - Professional Toolkits & Templates</title>
-    <meta name="description" content="Professional Python automation toolkits, templates, and scripts. Save time and boost productivity with our tested solutions.">
+    <title>Produtos Digitais - TechGadgetsPro</title>
+    <meta name="description" content="Produtos digitais premium para desenvolvedores e profissionais de TI. Toolkits completos, guias práticos e scripts profissionais.">
+    <meta name="keywords" content="produtos digitais, toolkits python, scripts profissionais, guias técnicos, segurança cibernética">
+    <meta name="author" content="TechGadgetsPro">
+    <link rel="canonical" href="https://pantaclementino.github.io/web-security-blog/products.html">
+    
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-        header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 60px 20px; text-align: center; }
-        h1 { font-size: 3em; margin-bottom: 20px; }
-        .subtitle { font-size: 1.3em; opacity: 0.95; margin-bottom: 30px; }
-        .products { padding: 80px 20px; }
-        .products h2 { text-align: center; font-size: 2.5em; margin-bottom: 60px; }
-        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; max-width: 1100px; margin: 0 auto; }
-        .card { background: white; border-radius: 12px; padding: 40px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: transform 0.3s; }
-        .card:hover { transform: translateY(-10px); box-shadow: 0 8px 12px rgba(0,0,0,0.15); }
-        .card.featured { border: 3px solid #667eea; position: relative; }
-        .badge { position: absolute; top: -15px; right: 20px; background: #667eea; color: white; padding: 8px 20px; border-radius: 20px; font-weight: bold; font-size: 0.9em; }
-        .card h3 { color: #667eea; font-size: 1.8em; margin-bottom: 10px; }
-        .price { font-size: 3em; font-weight: bold; color: #333; margin: 20px 0; }
-        .price span { font-size: 0.4em; color: #666; }
-        .features { list-style: none; margin: 30px 0; }
-        .features li { padding: 10px 0; border-bottom: 1px solid #eee; }
-        .features li:before { content: "✓"; color: #667eea; font-weight: bold; margin-right: 10px; }
-        .btn { display: inline-block; padding: 15px 40px; background: #667eea; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; transition: background 0.3s; width: 100%; text-align: center; }
-        .btn:hover { background: #5568d3; }
-        .cta { padding: 80px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center; }
-        .cta h2 { font-size: 2.5em; margin-bottom: 20px; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; background: #f5f5f5; }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        
+        header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .product-header {
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+        }
+        
+        .product-header.python {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .product-header.cybersecurity {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+        
+        .product-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+        
+        .product-title {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+        
+        .product-subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .product-body {
+            padding: 30px;
+        }
+        
+        .product-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .product-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .product-features li:before {
+            content: "✓";
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-right: 15px;
+        }
+        
+        .product-price {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .price-amount {
+            font-size: 3em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .price-note {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        
+        .product-cta {
+            display: block;
+            background: #667eea;
+            color: white;
+            padding: 15px 30px;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+        }
+        
+        .product-cta:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+        
+        .product-cta.cybersecurity {
+            background: #e74c3c;
+        }
+        
+        .product-cta.cybersecurity:hover {
+            background: #c0392b;
+        }
+        
+        .guarantee-section {
+            background: white;
+            padding: 60px 30px;
+            border-radius: 15px;
+            margin-top: 60px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .guarantee-section h2 {
+            font-size: 2.5em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .guarantee-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+        }
+        
+        .guarantee-text {
+            font-size: 1.2em;
+            color: #555;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 { font-size: 2em; }
+            .products-grid { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
     <header>
-        <div class="container">
-            <h1>Python Automation Products</h1>
-            <p class="subtitle">Professional Toolkits & Templates to Boost Your Productivity</p>
-        </div>
+        <h1>🚀 Produtos Digitais Premium</h1>
+        <p>Ferramentas profissionais para desenvolvedores e especialistas em TI</p>
     </header>
     
-    <section class="products">
-        <div class="container">
-            <h2>Our Products</h2>
-            <div class="products-grid">
-                <div class="card featured">
-                    <div class="badge">BEST SELLER</div>
-                    <h3>Python Automation Toolkit</h3>
-                    <div class="price">€12<span> one-time</span></div>
-                    <ul class="features">
-                        <li>9 tested Python scripts</li>
-                        <li>File automation</li>
-                        <li>Data processing</li>
-                        <li>Web scraping</li>
-                        <li>Complete documentation</li>
-                    </ul>
-                    <a href="https://gilmend.gumroad.com/l/ijenps" class="btn">Get Instant Access</a>
+    <div class="container">
+        <div class="products-grid">
+            <!-- Python Automation Toolkit -->
+            <div class="product-card">
+                <div class="product-header python">
+                    <div class="product-icon">🐍</div>
+                    <h2 class="product-title">Python Automation Toolkit</h2>
+                    <p class="product-subtitle">50 Scripts que Economizam 10+ Horas Semanais</p>
                 </div>
-                
-                <div class="card">
-                    <h3>Web Scraping Toolkit</h3>
-                    <div class="price">€15<span> one-time</span></div>
-                    <ul class="features">
-                        <li>15 professional scripts</li>
-                        <li>Ethical data extraction</li>
-                        <li>Rate limiting</li>
-                        <li>CSV/JSON export</li>
-                        <li>Error handling</li>
+                <div class="product-body">
+                    <ul class="product-features">
+                        <li>50 scripts Python testados e documentados</li>
+                        <li>Automação de arquivos, dados e tarefas repetitivas</li>
+                        <li>Web scraping com anti-detecção</li>
+                        <li>Automação de email e APIs</li>
+                        <li>Scripts de backup e organização</li>
+                        <li>Documentação completa e exemplos</li>
+                        <li>Atualizações gratuitas vitalícias</li>
                     </ul>
-                    <a href="https://gilmend.gumroad.com/l/web-scraping-toolkit" class="btn">Get Instant Access</a>
+                    <div class="product-price">
+                        <div class="price-amount">€12</div>
+                        <div class="price-note">Pagamento único • Acesso vitalício</div>
+                    </div>
+                    <a href="https://gilmend.gumroad.com/l/ijenps" class="product-cta">Obter Python Toolkit →</a>
                 </div>
-                
-                <div class="card">
-                    <h3>Data Analysis Toolkit</h3>
-                    <div class="price">€19<span> one-time</span></div>
-                    <ul class="features">
-                        <li>12 professional scripts</li>
-                        <li>Data visualization</li>
-                        <li>Statistical analysis</li>
-                        <li>Automated reports</li>
-                        <li>Pandas & Matplotlib</li>
-                    </ul>
-                    <a href="https://gilmend.gumroad.com/l/data-analysis-toolkit" class="btn">Get Instant Access</a>
+            </div>
+            
+            <!-- Cybersecurity Toolkit -->
+            <div class="product-card">
+                <div class="product-header cybersecurity">
+                    <div class="product-icon">🛡️</div>
+                    <h2 class="product-title">Cybersecurity Toolkit</h2>
+                    <p class="product-subtitle">25 Scripts Profissionais de Segurança</p>
                 </div>
-                
-                <div class="card">
-                    <h3>API Testing Toolkit</h3>
-                    <div class="price">€17<span> one-time</span></div>
-                    <ul class="features">
-                        <li>10 professional scripts</li>
-                        <li>REST API testing</li>
-                        <li>Performance testing</li>
-                        <li>Schema validation</li>
-                        <li>Automated reports</li>
+                <div class="product-body">
+                    <ul class="product-features">
+                        <li>25 scripts profissionais de segurança</li>
+                        <li>Auditoria de senhas e vulnerabilidades</li>
+                        <li>Scanner de portas e SSL</li>
+                        <li>Monitoramento de rede e logs</li>
+                        <li>Criptografia e exclusão segura</li>
+                        <li>Templates de políticas de segurança</li>
+                        <li>Guias de implementação completos</li>
                     </ul>
-                    <a href="https://gilmend.gumroad.com/l/api-testing-toolkit" class="btn">Get Instant Access</a>
-                </div>
-                
-                <div class="card">
-                    <h3>Security Testing Toolkit</h3>
-                    <div class="price">€21<span> one-time</span></div>
-                    <ul class="features">
-                        <li>10 professional scripts</li>
-                        <li>Security headers</li>
-                        <li>Password testing</li>
-                        <li>URL analysis</li>
-                        <li>Ethical testing</li>
-                    </ul>
-                    <a href="https://gilmend.gumroad.com/l/security-testing-toolkit" class="btn">Get Instant Access</a>
-                </div>
-                
-                <div class="card">
-                    <h3>DevOps Automation Toolkit</h3>
-                    <div class="price">€23<span> one-time</span></div>
-                    <ul class="features">
-                        <li>10 professional scripts</li>
-                        <li>CI/CD automation</li>
-                        <li>Docker management</li>
-                        <li>Infrastructure monitoring</li>
-                        <li>Backup management</li>
-                    </ul>
-                    <a href="https://gilmend.gumroad.com/l/devops-toolkit" class="btn">Get Instant Access</a>
-                </div>
-                
-                <div class="card">
-                    <h3>Machine Learning Starter Kit</h3>
-                    <div class="price">€25<span> one-time</span></div>
-                    <ul class="features">
-                        <li>10 professional scripts</li>
-                        <li>Data preprocessing</li>
-                        <li>Model training</li>
-                        <li>Hyperparameter tuning</li>
-                        <li>Model deployment</li>
-                    </ul>
-                    <a href="https://gilmend.gumroad.com/l/ml-starter-kit" class="btn">Get Instant Access</a>
-                </div>
-                
-                <div class="card">
-                    <h3>Django Project Templates</h3>
-                    <div class="price">€19<span> one-time</span></div>
-                    <ul class="features">
-                        <li>5 professional templates</li>
-                        <li>REST API template</li>
-                        <li>E-commerce template</li>
-                        <li>Blog template</li>
-                        <li>SaaS template</li>
-                    </ul>
-                    <a href="https://gilmend.gumroad.com/l/django-templates" class="btn">Get Instant Access</a>
-                </div>
-                
-                <div class="card">
-                    <h3>Flask API Templates</h3>
-                    <div class="price">€15<span> one-time</span></div>
-                    <ul class="features">
-                        <li>5 professional templates</li>
-                        <li>Basic REST API</li>
-                        <li>JWT authentication</li>
-                        <li>Database CRUD</li>
-                        <li>File upload</li>
-                    </ul>
-                    <a href="https://gilmend.gumroad.com/l/flask-templates" class="btn">Get Instant Access</a>
+                    <div class="product-price">
+                        <div class="price-amount">€29</div>
+                        <div class="price-note">Pagamento único • Acesso vitalício</div>
+                    </div>
+                    <a href="https://gilmend.gumroad.com/l/ijenps" class="product-cta cybersecurity">Obter Cybersecurity Toolkit →</a>
                 </div>
             </div>
         </div>
-    </section>
-    
-    <section class="cta">
-        <div class="container">
-            <h2>Ready to Boost Your Productivity?</h2>
-            <p>All products include lifetime updates and support</p>
+        
+        <div class="guarantee-section">
+            <div class="guarantee-icon">🛡️</div>
+            <h2>Garantia de 7 Dias</h2>
+            <p class="guarantee-text">
+                Todos os nossos produtos vêm com garantia incondicional de 7 dias. 
+                Se você não ficar 100% satisfeito, devolvemos seu dinheiro sem perguntas. 
+                Sua satisfação é nossa prioridade.
+            </p>
         </div>
-    </section>
+    </div>
+    
+    <footer>
+        <p>© 2024 TechGadgetsPro. Todos os direitos reservados.</p>
+        <p style="margin-top: 10px;">
+            <a href="https://pantaclementino.github.io/web-security-blog/" style="color: white;">Home</a> | 
+            <a href="https://pantaclementino.github.io/web-security-blog/blog/" style="color: white;">Blog</a>
+        </p>
+    </footer>
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "itemListElement": [
+            {
+                "@type": "Product",
+                "position": 1,
+                "name": "Python Automation Toolkit",
+                "description": "50 scripts Python que economizam 10+ horas semanais",
+                "offers": {
+                    "@type": "Offer",
+                    "price": "12.00",
+                    "priceCurrency": "EUR"
+                }
+            },
+            {
+                "@type": "Product",
+                "position": 2,
+                "name": "Cybersecurity Toolkit",
+                "description": "25 scripts profissionais de segurança cibernética",
+                "offers": {
+                    "@type": "Offer",
+                    "price": "29.00",
+                    "priceCurrency": "EUR"
+                }
+            }
+        ]
+    }
+    </script>
 </body>
 </html>
