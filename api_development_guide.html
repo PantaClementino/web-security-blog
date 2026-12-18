@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Development with Python - Flask & FastAPI Tutorial 2024</title>
+    <meta name="description" content="Learn API development with Python. Build REST APIs with Flask and FastAPI. Complete tutorial with authentication, database integration, and deployment.">
+    <meta name="keywords" content="api development python, flask tutorial, fastapi tutorial, rest api python, python api, api authentication">
+    <meta property="og:title" content="API Development with Python - Flask & FastAPI Tutorial">
+    <meta property="og:description" content="Master API development with Python. Build REST APIs with Flask and FastAPI.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.8; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; }
+        h1 { font-size: 2.5em; margin: 40px 0 20px; color: #2c3e50; }
+        h2 { font-size: 2em; margin: 40px 0 15px; color: #34495e; }
+        h3 { font-size: 1.5em; margin: 30px 0 10px; color: #7f8c8d; }
+        p { margin: 15px 0; }
+        code { background: #2c3e50; color: #ecf0f1; padding: 2px 8px; border-radius: 3px; font-family: 'Courier New', monospace; }
+        pre { background: #2c3e50; color: #ecf0f1; padding: 20px; border-radius: 8px; overflow-x: auto; margin: 20px 0; }
+        .tip { background: #d1ecf1; border-left: 4px solid #17a2b8; padding: 20px; margin: 30px 0; }
+        ul, ol { margin: 20px 0; padding-left: 30px; }
+        li { margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <article>
+        <h1>API Development with Python: Flask & FastAPI Tutorial 2024</h1>
+        
+        <p>APIs (Application Programming Interfaces) are the backbone of modern web applications. They allow different systems to communicate and share data. In this guide, you'll learn how to build RESTful APIs using Python with Flask and FastAPI.</p>
+
+        <h2>What You'll Learn</h2>
+        <ul>
+            <li>Build REST APIs with Flask</li>
+            <li>Create high-performance APIs with FastAPI</li>
+            <li>Implement authentication and authorization</li>
+            <li>Connect to databases (SQLite, PostgreSQL)</li>
+            <li>Deploy APIs to production</li>
+        </ul>
+
+        <h2>Getting Started with Flask</h2>
+        
+        <h3>Installation</h3>
+        <pre><code>pip install flask flask-cors flask-sqlalchemy</code></pre>
+
+        <h3>Basic Flask API</h3>
+        <pre><code>from flask import Flask, jsonify, request
+from flask_cors import CORS
+
+app = Flask(__name__)
+CORS(app)
+
+# In-memory database
+users = [
+    {'id': 1, 'name': 'John Doe', 'email': 'john@example.com'},
+    {'id': 2, 'name': 'Jane Smith', 'email': 'jane@example.com'}
+]
+
+@app.route('/api/users', methods=['GET'])
+def get_users():
+    """Get all users."""
+    return jsonify({'users': users, 'count': len(users)})
+
+@app.route('/api/users/&lt;int:user_id&gt;', methods=['GET'])
+def get_user(user_id):
+    """Get a specific user by ID."""
+    user = next((u for u in users if u['id'] == user_id), None)
+    if user:
+        return jsonify(user)
+    return jsonify({'error': 'User not found'}), 404
+
+@app.route('/api/users', methods=['POST'])
+def create_user():
+    """Create a new user."""
+    data = request.get_json()
+    
+    new_user = {
+        'id': len(users) + 1,
+        'name': data['name'],
+        'email': data['email']
+    }
+    
+    users.append(new_user)
+    return jsonify(new_user), 201
+
+@app.route('/api/users/&lt;int:user_id&gt;', methods=['PUT'])
+def update_user(user_id):
+    """Update an existing user."""
+    data = request.get_json()
+    user = next((u for u in users if u['id'] == user_id), None)
+    
+    if user:
+        user['name'] = data.get('name', user['name'])
+        user['email'] = data.get('email', user['email'])
+        return jsonify(user)
+    
+    return jsonify({'error': 'User not found'}), 404
+
+@app.route('/api/users/&lt;int:user_id&gt;', methods=['DELETE'])
+def delete_user(user_id):
+    """Delete a user."""
+    global users
+    users = [u for u in users if u['id'] != user_id]
+    return jsonify({'message': 'User deleted'})
+
+if __name__ == '__main__':
+    app.run(debug=True, port=5000)</code></pre>
+
+        <h2>FastAPI: High-Performance APIs</h2>
+        
+        <h3>Installation</h3>
+        <pre><code>pip install fastapi uvicorn sqlalchemy pydantic</code></pre>
+
+        <h3>Basic FastAPI Application</h3>
+        <pre><code>from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+from typing import List, Optional
+import uvicorn
+
+app = FastAPI(title="Users API", version="1.0")
+
+# Data model
+class User(BaseModel):
+    id: int
+    name: str
+    email: str
+
+class UserCreate(BaseModel):
+    name: str
+    email: str
+
+# In-memory database
+users_db = [
+    User(id=1, name="John Doe", email="john@example.com"),
+    User(id=2, name="Jane Smith", email="jane@example.com")
+]
+
+@app.get("/")
+def root():
+    """Root endpoint."""
+    return {"message": "Welcome to Users API"}
+
+@app.get("/api/users", response_model=List[User])
+def get_users():
+    """Get all users."""
+    return users_db
+
+@app.get("/api/users/{user_id}", response_model=User)
+def get_user(user_id: int):
+    """Get a specific user."""
+    user = next((u for u in users_db if u.id == user_id), None)
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    return user
+
+@app.post("/api/users", response_model=User, status_code=201)
+def create_user(user: UserCreate):
+    """Create a new user."""
+    new_user = User(
+        id=len(users_db) + 1,
+        name=user.name,
+        email=user.email
+    )
+    users_db.append(new_user)
+    return new_user
+
+@app.put("/api/users/{user_id}", response_model=User)
+def update_user(user_id: int, user: UserCreate):
+    """Update a user."""
+    db_user = next((u for u in users_db if u.id == user_id), None)
+    if not db_user:
+        raise HTTPException(status_code=404, detail="User not found")
+    
+    db_user.name = user.name
+    db_user.email = user.email
+    return db_user
+
+@app.delete("/api/users/{user_id}")
+def delete_user(user_id: int):
+    """Delete a user."""
+    global users_db
+    users_db = [u for u in users_db if u.id != user_id]
+    return {"message": "User deleted"}
+
+if __name__ == "__main__":
+    uvicorn.run(app, host="0.0.0.0", port=8000)</code></pre>
+
+        <h2>Database Integration with SQLAlchemy</h2>
+        
+        <pre><code>from sqlalchemy import create_engine, Column, Integer, String
+from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import sessionmaker
+
+# Database setup
+DATABASE_URL = "sqlite:///./users.db"
+engine = create_engine(DATABASE_URL)
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+Base = declarative_base()
+
+# User model
+class UserDB(Base):
+    __tablename__ = "users"
+    
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String, index=True)
+    email = Column(String, unique=True, index=True)
+
+# Create tables
+Base.metadata.create_all(bind=engine)
+
+# Dependency
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+# Use in FastAPI
+from fastapi import Depends
+from sqlalchemy.orm import Session
+
+@app.get("/api/db/users")
+def get_users_from_db(db: Session = Depends(get_db)):
+    users = db.query(UserDB).all()
+    return users</code></pre>
+
+        <h2>Authentication with JWT</h2>
+        
+        <pre><code>from fastapi import Depends, HTTPException, status
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+import jwt
+from datetime import datetime, timedelta
+
+SECRET_KEY = "your-secret-key-change-in-production"
+ALGORITHM = "HS256"
+
+security = HTTPBearer()
+
+def create_token(user_id: int):
+    """Create JWT token."""
+    payload = {
+        'user_id': user_id,
+        'exp': datetime.utcnow() + timedelta(hours=24)
+    }
+    return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
+
+def verify_token(credentials: HTTPAuthorizationCredentials = Depends(security)):
+    """Verify JWT token."""
+    try:
+        payload = jwt.decode(credentials.credentials, SECRET_KEY, algorithms=[ALGORITHM])
+        return payload['user_id']
+    except jwt.ExpiredSignatureError:
+        raise HTTPException(status_code=401, detail="Token expired")
+    except jwt.InvalidTokenError:
+        raise HTTPException(status_code=401, detail="Invalid token")
+
+@app.post("/api/auth/login")
+def login(email: str, password: str):
+    """Login and get token."""
+    # Verify credentials (simplified)
+    if email == "admin@example.com" and password == "password":
+        token = create_token(user_id=1)
+        return {"access_token": token, "token_type": "bearer"}
+    
+    raise HTTPException(status_code=401, detail="Invalid credentials")
+
+@app.get("/api/protected")
+def protected_route(user_id: int = Depends(verify_token)):
+    """Protected endpoint."""
+    return {"message": f"Hello user {user_id}!"}</code></pre>
+
+        <div class="tip">
+            <strong>💡 Pro Tip:</strong> FastAPI automatically generates interactive API documentation:
+            <pre><code># Run your FastAPI app
+uvicorn main:app --reload
+
+# Visit: http://localhost:8000/docs
+# Interactive Swagger UI documentation!</code></pre>
+        </div>
+
+        <h2>Conclusion</h2>
+        
+        <p>API development with Python is powerful and flexible. Flask is great for simple APIs, while FastAPI offers better performance and automatic documentation. Both are excellent choices for building modern web applications.</p>
+    </article>
+</body>
+</html>
