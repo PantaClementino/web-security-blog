@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5 Scripts Python que Economizam 10+ Horas por Semana</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px; }
+        h1 { color: #2c3e50; }
+        h2 { color: #34495e; margin-top: 30px; }
+        pre { background: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; }
+        code { font-family: 'Courier New', monospace; }
+        .cta { background: #3498db; color: white; padding: 20px; border-radius: 5px; text-align: center; margin: 30px 0; }
+        .cta a { color: white; font-weight: bold; text-decoration: none; }
+        .time-saved { background: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 15px 0; }
+    </style>
+</head>
+<body>
+    <h1>5 Scripts Python que Economizam 10+ Horas por Semana</h1>
+    
+    <p>Como desenvolvedor, estou sempre procurando maneiras de automatizar tarefas repetitivas. Após meses de experimentação, compilei 5 scripts Python que se tornaram parte do meu fluxo de trabalho diário.</p>
+
+    <h2>1. Organizar Pasta de Downloads Automaticamente</h2>
+    <p>Este script monitora sua pasta de Downloads e move automaticamente os arquivos para pastas apropriadas com base no tipo.</p>
+    
+    <pre><code>import os
+import shutil
+from pathlib import Path
+from watchdog.observers import Observer
+from watchdog.events import FileSystemEventHandler
+
+class DownloadHandler(FileSystemEventHandler):
+    def __init__(self, download_dir):
+        self.download_dir = Path(download_dir)
+        self.categories = {
+            'Images': ['.jpg', '.jpeg', '.png', '.gif', '.svg'],
+            'Documents': ['.pdf', '.doc', '.docx', '.txt'],
+            'Videos': ['.mp4', '.avi', '.mov', '.mkv'],
+            'Audio': ['.mp3', '.wav', '.flac'],
+            'Archives': ['.zip', '.rar', '.7z', '.tar.gz']
+        }
+    
+    def on_created(self, event):
+        if event.is_directory:
+            return
+        
+        file_path = Path(event.src_path)
+        
+        for category, extensions in self.categories.items():
+            if file_path.suffix.lower() in extensions:
+                dest_dir = self.download_dir / category
+                dest_dir.mkdir(exist_ok=True)
+                shutil.move(str(file_path), str(dest_dir / file_path.name))
+                print(f"Movido {file_path.name} para {category}")
+                break
+
+if __name__ == "__main__":
+    download_dir = Path.home() / "Downloads"
+    event_handler = DownloadHandler(download_dir)
+    observer = Observer()
+    observer.schedule(event_handler, str(download_dir), recursive=False)
+    observer.start()
+    print(f"Monitorando {download_dir}...")
+    observer.join()</code></pre>
+    
+    <div class="time-saved">
+        <strong>Tempo economizado:</strong> 30 minutos/semana organizando arquivos manualmente.
+    </div>
+
+    <h2>2. Renomear Arquivos em Massa com Padrão</h2>
+    <p>Precisa renomear 100 arquivos com um padrão consistente? Este script faz isso em segundos.</p>
+    
+    <pre><code>import os
+from pathlib import Path
+import re
+
+def bulk_rename(directory, pattern, replacement):
+    path = Path(directory)
+    
+    for file in path.iterdir():
+        if file.is_file():
+            new_name = re.sub(pattern, replacement, file.name)
+            if new_name != file.name:
+                new_path = file.with_name(new_name)
+                file.rename(new_path)
+                print(f"{file.name} → {new_name}")
+
+if __name__ == "__main__":
+    bulk_rename('./reports', r'report_(.+).txt', r'report_2024_\1.txt')</code></pre>
+    
+    <div class="time-saved">
+        <strong>Tempo economizado:</strong> 2 horas ao organizar grandes coleções de arquivos.
+    </div>
+
+    <h2>3. Enviador de E-mails Automatizado com Anexos</h2>
+    <p>Envie e-mails personalizados para múltiplos destinatários com anexos.</p>
+    
+    <pre><code>import smtplib
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
+from email.mime.base import MIMEBase
+from email import encoders
+import csv
+
+def send_bulk_emails(smtp_server, smtp_port, username, password, 
+                     recipients_file, subject_template, body_template, 
+                     attachment_path=None):
+    with smtplib.SMTP(smtp_server, smtp_port) as server:
+        server.starttls()
+        server.login(username, password)
+        
+        with open(recipients_file, 'r') as f:
+            reader = csv.DictReader(f)
+            
+            for row in reader:
+                msg = MIMEMultipart()
+                msg['From'] = username
+                msg['To'] = row['email']
+                msg['Subject'] = subject_template.format(**row)
+                
+                body = body_template.format(**row)
+                msg.attach(MIMEText(body, 'plain'))
+                
+                if attachment_path:
+                    with open(attachment_path, 'rb') as attachment:
+                        part = MIMEBase('application', 'octet-stream')
+                        part.set_payload(attachment.read())
+                        encoders.encode_base64(part)
+                        part.add_header(
+                            'Content-Disposition',
+                            f'attachment; filename= {attachment_path}'
+                        )
+                        msg.attach(part)
+                
+                server.send_message(msg)
+                print(f"Enviado para {row['email']}")
+
+if __name__ == "__main__":
+    send_bulk_emails(
+        smtp_server='smtp.gmail.com',
+        smtp_port=587,
+        username='seu_email@gmail.com',
+        password='sua_senha_app',
+        recipients_file='destinatarios.csv',
+        subject_template='Olá {name}!',
+        body_template='Caro {name},\n\nSua mensagem personalizada aqui.'
+    )</code></pre>
+    
+    <div class="time-saved">
+        <strong>Tempo economizado:</strong> 1 hora por campanha de e-mail em massa.
+    </div>
+
+    <h2>4. Web Scraper com Limitação de Taxa</h2>
+    <p>Faça scraping de múltiplas páginas sem ser bloqueado.</p>
+    
+    <pre><code>import requests
+from bs4 import BeautifulSoup
+import time
+import random
+
+def scrape_with_rate_limit(urls, delay_range=(2, 5)):
+    results = []
+    
+    headers = {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+    }
+    
+    for url in urls:
+        try:
+            response = requests.get(url, headers=headers, timeout=10)
+            response.raise_for_status()
+            
+            soup = BeautifulSoup(response.text, 'html.parser')
+            title = soup.find('title').text if soup.find('title') else 'Sem título'
+            
+            results.append({
+                'url': url,
+                'title': title,
+                'status': 'sucesso'
+            })
+            
+            print(f"Scraped: {url}")
+            
+            delay = random.uniform(*delay_range)
+            time.sleep(delay)
+            
+        except Exception as e:
+            results.append({
+                'url': url,
+                'error': str(e),
+                'status': 'falhou'
+            })
+            print(f"Falhou: {url} - {e}")
+    
+    return results
+
+if __name__ == "__main__":
+    urls = [
+        'https://exemplo.com/pagina1',
+        'https://exemplo.com/pagina2',
+        'https://exemplo.com/pagina3'
+    ]
+    
+    results = scrape_with_rate_limit(urls)
+    
+    for r in results:
+        if r['status'] == 'sucesso':
+            print(f"✓ {r['title']}")
+        else:
+            print(f"✗ {r['url']}: {r['error']}")</code></pre>
+    
+    <div class="time-saved">
+        <strong>Tempo economizado:</strong> 4 horas de coleta manual de dados.
+    </div>
+
+    <h2>5. Mesclador de Dados Excel/CSV</h2>
+    <p>Combine múltiplos arquivos Excel ou CSV em um só.</p>
+    
+    <pre><code>import pandas as pd
+from pathlib import Path
+
+def merge_excel_files(directory, output_file, file_pattern='*.xlsx'):
+    path = Path(directory)
+    files = list(path.glob(file_pattern))
+    
+    if not files:
+        print(f"Nenhum arquivo encontrado correspondente a {file_pattern}")
+        return
+    
+    all_data = []
+    
+    for file in files:
+        print(f"Lendo {file.name}...")
+        df = pd.read_excel(file)
+        df['source_file'] = file.name
+        all_data.append(df)
+    
+    merged = pd.concat(all_data, ignore_index=True)
+    merged.to_excel(output_file, index=False)
+    print(f"\nMesclados {len(files)} arquivos → {output_file}")
+    print(f"Total de linhas: {len(merged)}")
+
+if __name__ == "__main__":
+    merge_excel_files('./reports', 'merged_report.xlsx')</code></pre>
+    
+    <div class="time-saved">
+        <strong>Tempo economizado:</strong> 2-3 horas por tarefa de consolidação de dados.
+    </div>
+
+    <h2>Instalação</h2>
+    <pre><code>pip install watchdog beautifulsoup4 requests pandas openpyxl</code></pre>
+
+    <div class="cta">
+        <h3>Quer Mais Scripts Como Estes?</h3>
+        <p>Compilei 50+ scripts Python profissionais de automação em um toolkit completo:</p>
+        <p><strong>Python Automation Toolkit</strong></p>
+        <p><a href="https://gilmend.gumroad.com/l/ijenps" target="_blank">Obter Agora por Apenas €12 →</a></p>
+        <p><small>Pagamento único • Garantia de 7 dias</small></p>
+    </div>
+
+    <h2>Recursos</h2>
+    <ul>
+        <li><a href="https://pantaclementino.github.io/web-security-blog/">Portfolio</a></li>
+        <li><a href="https://pantaclementino.github.io/web-security-blog/services/">Serviços</a></li>
+        <li><a href="https://gilmend.gumroad.com/l/ijenps">Python Automation Toolkit</a></li>
+    </ul>
+</body>
+</html>
