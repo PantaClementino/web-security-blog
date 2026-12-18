@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Automation Masterclass - 25 Scripts Python Prontos</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Hero */
+        .hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 80px 20px; text-align: center; }
+        .hero h1 { font-size: 3em; margin-bottom: 20px; }
+        .hero p { font-size: 1.3em; margin-bottom: 30px; opacity: 0.95; }
+        .cta-button { display: inline-block; background: #ff6b6b; color: white; padding: 18px 40px; text-decoration: none; border-radius: 50px; font-size: 1.2em; font-weight: bold; transition: transform 0.3s; }
+        .cta-button:hover { transform: translateY(-3px); }
+        
+        /* Features */
+        .features { padding: 80px 20px; background: #f8f9fa; }
+        .features h2 { text-align: center; font-size: 2.5em; margin-bottom: 50px; color: #2c3e50; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .feature-card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .feature-card h3 { color: #667eea; margin-bottom: 15px; font-size: 1.5em; }
+        .feature-card ul { list-style: none; }
+        .feature-card li { padding: 8px 0; padding-left: 25px; position: relative; }
+        .feature-card li:before { content: "✓"; position: absolute; left: 0; color: #27ae60; font-weight: bold; }
+        
+        /* Scripts */
+        .scripts { padding: 80px 20px; }
+        .scripts h2 { text-align: center; font-size: 2.5em; margin-bottom: 50px; color: #2c3e50; }
+        .script-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; }
+        .script-item { background: #f8f9fa; padding: 20px; border-radius: 8px; border-left: 4px solid #667eea; }
+        .script-item h4 { color: #667eea; margin-bottom: 10px; }
+        
+        /* Pricing */
+        .pricing { padding: 80px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center; }
+        .pricing h2 { font-size: 2.5em; margin-bottom: 30px; }
+        .price-box { background: white; color: #333; padding: 50px; border-radius: 15px; max-width: 500px; margin: 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .price-old { text-decoration: line-through; color: #999; font-size: 1.5em; }
+        .price-new { font-size: 4em; color: #667eea; font-weight: bold; margin: 20px 0; }
+        .price-features { text-align: left; margin: 30px 0; }
+        .price-features li { padding: 10px 0; padding-left: 30px; position: relative; }
+        .price-features li:before { content: "✓"; position: absolute; left: 0; color: #27ae60; font-weight: bold; font-size: 1.3em; }
+        
+        /* Testimonials */
+        .testimonials { padding: 80px 20px; background: #f8f9fa; }
+        .testimonials h2 { text-align: center; font-size: 2.5em; margin-bottom: 50px; color: #2c3e50; }
+        .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .testimonial { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .testimonial p { font-style: italic; margin-bottom: 15px; }
+        .testimonial-author { font-weight: bold; color: #667eea; }
+        
+        /* FAQ */
+        .faq { padding: 80px 20px; }
+        .faq h2 { text-align: center; font-size: 2.5em; margin-bottom: 50px; color: #2c3e50; }
+        .faq-item { background: #f8f9fa; padding: 25px; margin-bottom: 15px; border-radius: 8px; }
+        .faq-item h4 { color: #667eea; margin-bottom: 10px; }
+        
+        /* Footer */
+        footer { background: #2c3e50; color: white; text-align: center; padding: 40px 20px; }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2em; }
+            .hero p { font-size: 1.1em; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1>🚀 Web Automation Masterclass</h1>
+            <p>25 Scripts Python Prontos para Automatizar 80% do Seu Trabalho no Navegador</p>
+            <a href="#comprar" class="cta-button">Quero Automatizar Agora →</a>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <h2>O Que Você Vai Receber</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>📚 Ebook Completo (540+ páginas)</h3>
+                    <ul>
+                        <li>Fundamentos da automação web</li>
+                        <li>25 scripts comentados linha por linha</li>
+                        <li>Casos de uso reais</li>
+                        <li>Boas práticas de segurança</li>
+                        <li>Guia de instalação passo a passo</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>💻 25 Scripts Prontos</h3>
+                    <ul>
+                        <li>Login automático</li>
+                        <li>Extração de dados de tabelas</li>
+                        <li>Monitoramento de preços</li>
+                        <li>Preenchimento de formulários</li>
+                        <li>Download de imagens em massa</li>
+                        <li>Verificação de links quebrados</li>
+                        <li>Extração de metadados SEO</li>
+                        <li>E muito mais...</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>🎯 Casos de Uso Reais</h3>
+                    <ul>
+                        <li>E-commerce: Monitorar concorrentes</li>
+                        <li>Marketing: Extrair leads de sites</li>
+                        <li>RH: Automação de candidaturas</li>
+                        <li>Vendas: Monitoramento de preços</li>
+                        <li>SEO: Auditoria automática</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>🎁 Bônus Exclusivos</h3>
+                    <ul>
+                        <li>Acesso vitalício a atualizações</li>
+                        <li>Comunidade privada de suporte</li>
+                        <li>Suporte por email por 6 meses</li>
+                        <li>Vídeos tutoriais (em breve)</li>
+                        <li>Templates de automação</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <section class="scripts">
+        <div class="container">
+            <h2>Os 25 Scripts Incluídos</h2>
+            <div class="script-list">
+                <div class="script-item">
+                    <h4>1. Login Automático</h4>
+                    <p>Faz login em qualquer site automaticamente</p>
+                </div>
+                <div class="script-item">
+                    <h4>2. Extração de Dados de Tabela</h4>
+                    <p>Extrai dados de tabelas HTML para CSV/Excel</p>
+                </div>
+                <div class="script-item">
+                    <h4>3. Monitoramento de Preços</h4>
+                    <p>Monitora preços e envia alertas por email</p>
+                </div>
+                <div class="script-item">
+                    <h4>4. Preenchimento de Formulários</h4>
+                    <p>Preenche formulários automaticamente</p>
+                </div>
+                <div class="script-item">
+                    <h4>5. Download de Imagens em Massa</h4>
+                    <p>Baixa todas as imagens de uma página</p>
+                </div>
+                <div class="script-item">
+                    <h4>6. Verificação de Links Quebrados</h4>
+                    <p>Encontra links quebrados em qualquer site</p>
+                </div>
+                <div class="script-item">
+                    <h4>7. Extração de Metadados SEO</h4>
+                    <p>Extrai título, descrição, keywords, H1s</p>
+                </div>
+                <div class="script-item">
+                    <h4>8. Monitoramento de Mudanças</h4>
+                    <p>Detecta mudanças em sites automaticamente</p>
+                </div>
+                <div class="script-item">
+                    <h4>9. Automação de Redes Sociais</h4>
+                    <p>Posta automaticamente no Twitter/LinkedIn</p>
+                </div>
+                <div class="script-item">
+                    <h4>10. Extração de Dados de PDFs</h4>
+                    <p>Extrai texto e dados de arquivos PDF</p>
+                </div>
+                <div class="script-item">
+                    <h4>11. Web Scraping com BeautifulSoup</h4>
+                    <p>Extrai dados de qualquer página web</p>
+                </div>
+                <div class="script-item">
+                    <h4>12. Automação de Emails</h4>
+                    <p>Envia emails personalizados em massa</p>
+                </div>
+                <div class="script-item">
+                    <h4>13. Geração de Relatórios PDF</h4>
+                    <p>Cria relatórios PDF automaticamente</p>
+                </div>
+                <div class="script-item">
+                    <h4>14. Backup Automático</h4>
+                    <p>Faz backup de arquivos/dados agendado</p>
+                </div>
+                <div class="script-item">
+                    <h4>15. Monitoramento de Sistemas</h4>
+                    <p>Monitora servidores e envia alertas</p>
+                </div>
+                <div class="script-item">
+                    <h4>16. Limpeza de Arquivos Temporários</h4>
+                    <p>Remove arquivos temporários automaticamente</p>
+                </div>
+                <div class="script-item">
+                    <h4>17. Renomeação em Massa</h4>
+                    <p>Renomeia arquivos em massa com padrões</p>
+                </div>
+                <div class="script-item">
+                    <h4>18. Conversão de Formatos</h4>
+                    <p>Converte PDF, DOCX, CSV, Excel, etc</p>
+                </div>
+                <div class="script-item">
+                    <h4>19. Detecção de Duplicados</h4>
+                    <p>Encontra arquivos duplicados</p>
+                </div>
+                <div class="script-item">
+                    <h4>20. Compressão de Arquivos</h4>
+                    <p>Comprime arquivos grandes automaticamente</p>
+                </div>
+                <div class="script-item">
+                    <h4>21. Extração de ZIP/RAR</h4>
+                    <p>Extrai arquivos comprimidos em massa</p>
+                </div>
+                <div class="script-item">
+                    <h4>22. Merge de CSV/Excel</h4>
+                    <p>Junta múltiplos arquivos em um só</p>
+                </div>
+                <div class="script-item">
+                    <h4>23. Limpeza de Dados</h4>
+                    <p>Remove duplicados, espaços, formata dados</p>
+                </div>
+                <div class="script-item">
+                    <h4>24. Análise Estatística</h4>
+                    <p>Gera estatísticas e gráficos automáticos</p>
+                </div>
+                <div class="script-item">
+                    <h4>25. Validação de Emails</h4>
+                    <p>Verifica se emails são válidos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="comprar">
+        <div class="container">
+            <h2>Oferta Especial de Lançamento</h2>
+            <div class="price-box">
+                <p class="price-old">De $149</p>
+                <p class="price-new">$49</p>
+                <p style="color: #666; margin-bottom: 20px;">Pagamento único - Acesso vitalício</p>
+                <ul class="price-features">
+                    <li>Ebook completo (540+ páginas)</li>
+                    <li>25 scripts Python prontos</li>
+                    <li>Casos de uso reais</li>
+                    <li>Acesso vitalício a atualizações</li>
+                    <li>Comunidade privada de suporte</li>
+                    <li>Suporte por email por 6 meses</li>
+                    <li>Garantia de 30 dias</li>
+                </ul>
+                <a href="https://gilmend.gumroad.com/l/web-automation" class="cta-button" style="background: #667eea;">Comprar Agora →</a>
+                <p style="margin-top: 20px; color: #999; font-size: 0.9em;">✓ Garantia de 30 dias - Satisfação ou dinheiro de volta</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>O Que Dizem Nossos Clientes</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial">
+                    <p>"Economizei 20 horas por semana automatizando tarefas repetitivas. Melhor investimento que fiz!"</p>
+                    <p class="testimonial-author">- João Silva, Analista de Dados</p>
+                </div>
+                <div class="testimonial">
+                    <p>"Os scripts são incrivelmente bem documentados. Consegui adaptar para meu caso de uso em minutos."</p>
+                    <p class="testimonial-author">- Maria Santos, Marketing Digital</p>
+                </div>
+                <div class="testimonial">
+                    <p>"Monitoro preços de 50 concorrentes automaticamente. Antes eu fazia isso manualmente todos os dias."</p>
+                    <p class="testimonial-author">- Pedro Costa, E-commerce Manager</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+        <div class="container">
+            <h2>Perguntas Frequentes</h2>
+            <div class="faq-item">
+                <h4>Preciso saber programar para usar?</h4>
+                <p>Não! Os scripts vêm com instruções passo a passo. Basta copiar, colar e executar. Mesmo iniciantes conseguem usar.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Funciona em qualquer site?</h4>
+                <p>Sim! Os scripts são genéricos e podem ser adaptados para qualquer site. Ensinamos como ajustar os seletores CSS.</p>
+            </div>
+            <div class="faq-item">
+                <h4>É legal fazer web scraping?</h4>
+                <p>Sim, desde que respeite os termos de uso do site e o robots.txt. Ensinamos boas práticas no ebook.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Recebo atualizações?</h4>
+                <p>Sim! Acesso vitalício a todas as atualizações futuras. Adicionamos novos scripts regularmente.</p>
+            </div>
+            <div class="faq-item">
+                <h4>E se eu não gostar?</h4>
+                <p>Oferecemos garantia de 30 dias. Se não gostar, devolvemos 100% do seu dinheiro, sem perguntas.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Web Automation Masterclass. Todos os direitos reservados.</p>
+            <p style="margin-top: 10px; opacity: 0.7;">Contato: suporte@automation.com</p>
+        </div>
+    </footer>
+</body>
+</html>
