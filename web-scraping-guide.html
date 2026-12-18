@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Scraping with Python: Complete Guide with 10 Scripts</title>
+    <meta name="description" content="Master web scraping with Python. 10 production-ready scripts for extracting data, monitoring prices, collecting leads, and automating downloads.">
+    <meta name="keywords" content="python web scraping, web scraper python, extract data from website, python scraping tutorial, web automation python">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
+        header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 60px 20px; text-align: center; margin-bottom: 40px; border-radius: 10px; }
+        h1 { font-size: 2.5em; margin-bottom: 20px; }
+        .subtitle { font-size: 1.3em; opacity: 0.95; }
+        h2 { color: #667eea; margin: 40px 0 20px; font-size: 2em; border-bottom: 3px solid #667eea; padding-bottom: 10px; }
+        h3 { color: #764ba2; margin: 30px 0 15px; font-size: 1.5em; }
+        p { margin-bottom: 20px; font-size: 1.1em; }
+        code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: 0.9em; }
+        pre { background: #2d2d2d; color: #f8f8f2; padding: 20px; border-radius: 8px; overflow-x: auto; margin: 20px 0; }
+        pre code { background: none; color: inherit; padding: 0; }
+        .cta-box { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; border-radius: 10px; text-align: center; margin: 40px 0; }
+        .cta-button { display: inline-block; background: white; color: #667eea; padding: 15px 40px; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 1.2em; margin-top: 20px; transition: transform 0.3s; }
+        .cta-button:hover { transform: scale(1.05); }
+        ul, ol { margin: 20px 0 20px 40px; }
+        li { margin-bottom: 10px; font-size: 1.1em; }
+        footer { text-align: center; margin-top: 60px; padding: 30px; background: #f4f4f4; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Web Scraping with Python</h1>
+        <p class="subtitle">Complete Guide with 10 Production-Ready Scripts</p>
+    </header>
+
+    <section>
+        <h2>What is Web Scraping?</h2>
+        <p>Web scraping is the process of extracting data from websites automatically. It's used for:</p>
+        <ul>
+            <li>Price monitoring and comparison</li>
+            <li>Lead generation and contact collection</li>
+            <li>Content aggregation and analysis</li>
+            <li>Competitor research</li>
+            <li>Data collection for research</li>
+        </ul>
+        <p>This guide provides 10 battle-tested Python scripts for common web scraping tasks.</p>
+    </section>
+
+    <section>
+        <h2>Setup: Required Libraries</h2>
+        <pre><code>pip install requests beautifulsoup4 pandas lxml</code></pre>
+    </section>
+
+    <section>
+        <h2>Script 1: Basic Web Scraper</h2>
+        <p>Extract data from a simple HTML page.</p>
+        <pre><code>import requests
+from bs4 import BeautifulSoup
+import pandas as pd
+
+def scrape_products(url):
+    """Scrape product data from a webpage."""
+    
+    # Fetch the page
+    response = requests.get(url, timeout=10)
+    response.raise_for_status()
+    
+    # Parse HTML
+    soup = BeautifulSoup(response.text, 'html.parser')
+    
+    # Extract data
+    products = []
+    for item in soup.find_all('div', class_='product'):
+        product = {
+            'name': item.find('h2').text.strip(),
+            'price': item.find('span', class_='price').text,
+            'description': item.find('p').text.strip(),
+            'url': item.find('a')['href']
+        }
+        products.append(product)
+    
+    # Save to CSV
+    df = pd.DataFrame(products)
+    df.to_csv('products.csv', index=False)
+    
+    print(f"✓ Scraped {len(products)} products")
+    return products
+
+# Usage
+products = scrape_products('https://example-shop.com/products')</code></pre>
+    </section>
+
+    <section>
+        <h2>Script 2: Multi-Page Scraper</h2>
+        <p>Scrape data across multiple pages with pagination.</p>
+        <pre><code>import requests
+from bs4 import BeautifulSoup
+import pandas as pd
+from time import sleep
+
+def scrape_multiple_pages(base_url, max_pages=10):
+    """Scrape data from multiple pages."""
+    
+    all_data = []
+    
+    for page in range(1, max_pages + 1):
+        url = f"{base_url}?page={page}"
+        
+        try:
+            response = requests.get(url, timeout=10)
+            response.raise_for_status()
+            
+            soup = BeautifulSoup(response.text, 'html.parser')
+            items = soup.find_all('div', class_='item')
+            
+            if not items:
+                print(f"No more items on page {page}")
+                break
+            
+            for item in items:
+                data = {
+                    'title': item.find('h3').text.strip(),
+                    'link': item.find('a')['href'],
+                    'page': page
+                }
+                all_data.append(data)
+            
+            print(f"✓ Page {page}: {len(items)} items")
+            sleep(2)  # Rate limiting
+            
+        except Exception as e:
+            print(f"Error on page {page}: {e}")
+            break
+    
+    # Save results
+    df = pd.DataFrame(all_data)
+    df.to_csv('scraped_data.csv', index=False)
+    
+    print(f"\n✓ Total: {len(all_data)} items scraped")
+    return all_data
+
+# Usage
+data = scrape_multiple_pages('https://example.com/listings', max_pages=5)</code></pre>
+    </section>
+
+    <section>
+        <h2>Script 3: Website Change Monitor</h2>
+        <p>Monitor websites for changes and get notified.</p>
+        <pre><code>import requests
+import hashlib
+from pathlib import Path
+from time import sleep
+
+class WebsiteMonitor:
+    def __init__(self, urls, check_interval=3600):
+        self.urls = urls if isinstance(urls, list) else [urls]
+        self.check_interval = check_interval
+        self.cache_dir = Path('.monitor_cache')
+        self.cache_dir.mkdir(exist_ok=True)
+    
+    def get_hash(self, url):
+        """Get MD5 hash of website content."""
+        try:
+            response = requests.get(url, timeout=10)
+            return hashlib.md5(response.text.encode()).hexdigest()
+        except Exception as e:
+            print(f"Error fetching {url}: {e}")
+            return None
+    
+    def check_changes(self):
+        """Check all URLs for changes."""
+        for url in self.urls:
+            cache_file = self.cache_dir / hashlib.md5(url.encode()).hexdigest()
+            current_hash = self.get_hash(url)
+            
+            if current_hash is None:
+                continue
+            
+            if cache_file.exists():
+                old_hash = cache_file.read_text()
+                if old_hash != current_hash:
+                    self.notify_change(url)
+            
+            cache_file.write_text(current_hash)
+    
+    def notify_change(self, url):
+        """Send notification when change detected."""
+        print(f"🔔 CHANGE DETECTED: {url}")
+        # Add email, Slack, or other notification here
+    
+    def run(self):
+        """Run monitor continuously."""
+        print(f"Monitoring {len(self.urls)} URLs every {self.check_interval}s")
+        while True:
+            self.check_changes()
+            sleep(self.check_interval)
+
+# Usage
+urls = [
+    'https://example.com/jobs',
+    'https://example.com/pricing'
+]
+monitor = WebsiteMonitor(urls, check_interval=3600)
+monitor.run()</code></pre>
+    </section>
+
+    <section>
+        <h2>Script 4: Image Downloader</h2>
+        <p>Download all images from a webpage.</p>
+        <pre><code>import requests
+from bs4 import BeautifulSoup
+from pathlib import Path
+from urllib.parse import urljoin
+
+def download_images(url, output_folder='images'):
+    """Download all images from a webpage."""
+    
+    output_folder = Path(output_folder)
+    output_folder.mkdir(exist_ok=True)
+    
+    # Fetch page
+    response = requests.get(url, timeout=10)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    
+    # Find all images
+    images = soup.find_all('img')
+    
+    downloaded = 0
+    for img in images:
+        img_url = img.get('src')
+        if not img_url:
+            continue
+        
+        # Convert relative URL to absolute
+        img_url = urljoin(url, img_url)
+        
+        try:
+            # Download image
+            img_response = requests.get(img_url, timeout=10)
+            img_response.raise_for_status()
+            
+            # Extract filename
+            filename = img_url.split('/')[-1]
+            if not filename or '.' not in filename:
+                filename = f"image_{downloaded}.jpg"
+            
+            # Save image
+            img_path = output_folder / filename
+            with open(img_path, 'wb') as f:
+                f.write(img_response.content)
+            
+            downloaded += 1
+            print(f"✓ Downloaded: {filename}")
+            
+        except Exception as e:
+            print(f"✗ Failed: {img_url} - {e}")
+    
+    print(f"\n✓ Total: {downloaded} images downloaded")
+    return downloaded
+
+# Usage
+download_images('https://example.com/gallery', 'downloaded_images')</code></pre>
+    </section>
+
+    <div class="cta-box">
+        <h2 style="color: white; border: none;">Get All 10 Web Scraping Scripts</h2>
+        <p style="font-size: 1.2em;">Complete web scraping toolkit with advanced features.</p>
+        <ul style="text-align: left; max-width: 500px; margin: 20px auto;">
+            <li>✅ Multi-page scraping with pagination</li>
+            <li>✅ JavaScript rendering support</li>
+            <li>✅ Login and authentication</li>
+            <li>✅ Rate limiting and proxy support</li>
+            <li>✅ Data export (CSV, JSON, Excel)</li>
+            <li>✅ Error handling and retry logic</li>
+        </ul>
+        <p style="font-size: 1.5em; margin: 20px 0;"><strong>Price: €12</strong></p>
+        <a href="https://gilmend.gumroad.com/l/ijenps" class="cta-button">Download Now →</a>
+    </div>
+
+    <footer>
+        <p><strong>Need custom web scraping?</strong></p>
+        <p style="margin-top: 10px;">
+            <a href="https://pantaclementino.github.io/web-security-blog/automation-service.html" style="color: #667eea;">Hire me for custom scraping solutions →</a>
+        </p>
+        <p style="margin-top: 20px;">
+            <a href="https://pantaclementino.github.io/web-security-blog/" style="color: #667eea;">Home</a> | 
+            <a href="https://gilmend.gumroad.com/l/ijenps" style="color: #667eea;">Get the Toolkit</a>
+        </p>
+    </footer>
+</body>
+</html>
