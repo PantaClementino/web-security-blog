@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criação de Sites Profissionais - Gilson Clementino</title>
+    <meta name="description" content="Criação de sites profissionais, modernos e responsivos para pequenas empresas. Design personalizado, otimizado para Google, entrega em 7-14 dias.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .hero p {
+            font-size: 1.3em;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.95;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section {
+            padding: 60px 20px;
+        }
+        
+        .section h2 {
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #667eea;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .pricing {
+            background: white;
+            padding: 60px 20px;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .pricing-card {
+            background: #f8f9fa;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s;
+        }
+        
+        .pricing-card:hover {
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+        
+        .pricing-card.featured {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+        
+        .pricing-card h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+        
+        .price {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        .price small {
+            font-size: 0.4em;
+            opacity: 0.8;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+        
+        .pricing-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        .pricing-features li:before {
+            content: "✓ ";
+            color: #10b981;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+        
+        .cta-button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .portfolio {
+            background: #f8f9fa;
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .portfolio-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .portfolio-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .portfolio-info {
+            padding: 20px;
+        }
+        
+        .portfolio-info h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .contact {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+        
+        .contact h2 {
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .contact-info {
+            font-size: 1.3em;
+            margin: 20px 0;
+        }
+        
+        .contact-info a {
+            color: white;
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #1f2937;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+            
+            .hero p {
+                font-size: 1.1em;
+            }
+            
+            .section h2 {
+                font-size: 2em;
+            }
+            
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="container">
+            <h1>🚀 Sites Profissionais Para Sua Empresa</h1>
+            <p>Transforme sua presença online com um site moderno, responsivo e otimizado para Google. Entrega em 7-14 dias.</p>
+            <a href="#contact" class="cta-button">Solicite Seu Orçamento Gratuito</a>
+        </div>
+    </div>
+    
+    <div class="section">
+        <div class="container">
+            <h2>Por Que Escolher Nossos Serviços?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Design Moderno</h3>
+                    <p>Sites com design profissional e contemporâneo que impressionam seus clientes e transmitem credibilidade.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>100% Responsivo</h3>
+                    <p>Seu site funciona perfeitamente em qualquer dispositivo: mobile, tablet e desktop.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Velocidade Otimizada</h3>
+                    <p>Sites rápidos que carregam em segundos, melhorando a experiência do usuário e o ranking no Google.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>SEO Otimizado</h3>
+                    <p>Seu site otimizado para aparecer nas primeiras posições do Google e atrair mais clientes.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🛒</div>
+                    <h3>Integrações</h3>
+                    <p>Integração com redes sociais, Google Maps, formulários de contato e muito mais.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Suporte Incluído</h3>
+                    <p>30 dias de suporte gratuito após a entrega para garantir que tudo funcione perfeitamente.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="pricing">
+        <div class="container">
+            <h2>Planos e Preços</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Básico</h3>
+                    <div class="price">€200<small> único</small></div>
+                    <ul class="pricing-features">
+                        <li>Site de 1-3 páginas</li>
+                        <li>Design responsivo</li>
+                        <li>Otimização básica SEO</li>
+                        <li>Formulário de contato</li>
+                        <li>Entrega em 7 dias</li>
+                        <li>30 dias de suporte</li>
+                    </ul>
+                    <a href="#contact" class="cta-button">Escolher Plano</a>
+                </div>
+                
+                <div class="pricing-card featured">
+                    <h3>Profissional</h3>
+                    <div class="price">€500<small> único</small></div>
+                    <ul class="pricing-features">
+                        <li>Site de 5-10 páginas</li>
+                        <li>Design personalizado</li>
+                        <li>SEO avançado</li>
+                        <li>Galeria de fotos</li>
+                        <li>Blog integrado</li>
+                        <li>Integração redes sociais</li>
+                        <li>Entrega em 10 dias</li>
+                        <li>30 dias de suporte</li>
+                    </ul>
+                    <a href="#contact" class="cta-button">Escolher Plano</a>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3>Premium</h3>
+                    <div class="price">€800<small> único</small></div>
+                    <ul class="pricing-features">
+                        <li>Site ilimitado de páginas</li>
+                        <li>Design exclusivo</li>
+                        <li>SEO completo</li>
+                        <li>E-commerce básico</li>
+                        <li>Sistema de reservas</li>
+                        <li>Analytics avançado</li>
+                        <li>Entrega em 14 dias</li>
+                        <li>30 dias de suporte</li>
+                    </ul>
+                    <a href="#contact" class="cta-button">Escolher Plano</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="section portfolio">
+        <div class="container">
+            <h2>Exemplos de Previews Personalizados</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-info">
+                        <h3>Imobiliária Central Lisboa</h3>
+                        <p>Preview personalizado para imobiliária em Lisboa</p>
+                        <a href="previews/Imobili%C3%A1ria_Central_Lisboa_preview.html" target="_blank" class="cta-button" style="font-size: 1em; padding: 10px 25px;">Ver Preview</a>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <div class="portfolio-info">
+                        <h3>Restaurante O Tasco</h3>
+                        <p>Preview personalizado para restaurante tradicional</p>
+                        <a href="previews/Restaurante_O_Tasco_preview.html" target="_blank" class="cta-button" style="font-size: 1em; padding: 10px 25px;">Ver Preview</a>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <div class="portfolio-info">
+                        <h3>Clínica Dental Barcelona</h3>
+                        <p>Preview personalizado para clínica dental</p>
+                        <a href="previews/Cl%C3%ADnica_Dental_Barcelona_preview.html" target="_blank" class="cta-button" style="font-size: 1em; padding: 10px 25px;">Ver Preview</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="contact" id="contact">
+        <div class="container">
+            <h2>Pronto Para Transformar Sua Presença Online?</h2>
+            <p class="contact-info">Entre em contato agora e receba um orçamento gratuito sem compromisso!</p>
+            <p class="contact-info">
+                📧 <a href="mailto:gilmend97@gmail.com">gilmend97@gmail.com</a>
+            </p>
+            <p class="contact-info">
+                💬 Resposta em até 24 horas
+            </p>
+            <a href="mailto:gilmend97@gmail.com?subject=Solicitação de Orçamento - Site Profissional" class="cta-button">Enviar Email Agora</a>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <div class="container">
+            <p>&copy; 2026 Gilson Clementino - Especialista em Criação de Sites Profissionais</p>
+            <p>Portugal | Espanha | Brasil | Internacional</p>
+        </div>
+    </div>
+</body>
+</html>
