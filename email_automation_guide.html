@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Marketing Automation with Python - Complete Guide 2024</title>
+    <meta name="description" content="Learn email marketing automation with Python. Send personalized emails, manage subscriber lists, and automate campaigns. Complete tutorial with examples.">
+    <meta name="keywords" content="email automation, python email, email marketing, automated emails, email campaigns, python smtp">
+    <meta property="og:title" content="Email Marketing Automation with Python - Complete Guide">
+    <meta property="og:description" content="Master email automation with Python. Send personalized emails and automate campaigns.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.8; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; }
+        h1 { font-size: 2.5em; margin: 40px 0 20px; color: #2c3e50; }
+        h2 { font-size: 2em; margin: 40px 0 15px; color: #34495e; }
+        h3 { font-size: 1.5em; margin: 30px 0 10px; color: #7f8c8d; }
+        p { margin: 15px 0; }
+        code { background: #2c3e50; color: #ecf0f1; padding: 2px 8px; border-radius: 3px; font-family: 'Courier New', monospace; }
+        pre { background: #2c3e50; color: #ecf0f1; padding: 20px; border-radius: 8px; overflow-x: auto; margin: 20px 0; }
+        .tip { background: #d1ecf1; border-left: 4px solid #17a2b8; padding: 20px; margin: 30px 0; }
+        ul, ol { margin: 20px 0; padding-left: 30px; }
+        li { margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <article>
+        <h1>Email Marketing Automation with Python: Complete Guide 2024</h1>
+        
+        <p>Email marketing remains one of the most effective digital marketing channels, with an average ROI of $42 for every $1 spent. In this guide, you'll learn how to automate your email campaigns using Python.</p>
+
+        <h2>Why Automate Email Marketing?</h2>
+        <ul>
+            <li>Save hours of manual work</li>
+            <li>Send personalized messages at scale</li>
+            <li>Maintain consistent communication</li>
+            <li>Track engagement and optimize</li>
+            <li>Reduce human error</li>
+        </ul>
+
+        <h2>Setting Up SMTP</h2>
+        
+        <h3>Gmail Configuration</h3>
+        <pre><code>import smtplib
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
+
+# Gmail SMTP settings
+SMTP_SERVER = 'smtp.gmail.com'
+SMTP_PORT = 587
+EMAIL = 'your_email@gmail.com'
+PASSWORD = 'your_app_password'  # Use app password, not regular password
+
+def send_email(to_email, subject, body):
+    """Send a single email."""
+    msg = MIMEMultipart()
+    msg['From'] = EMAIL
+    msg['To'] = to_email
+    msg['Subject'] = subject
+    
+    msg.attach(MIMEText(body, 'plain'))
+    
+    try:
+        server = smtplib.SMTP(SMTP_SERVER, SMTP_PORT)
+        server.starttls()
+        server.login(EMAIL, PASSWORD)
+        server.send_message(msg)
+        server.quit()
+        print(f'Email sent to {to_email}')
+    except Exception as e:
+        print(f'Error: {e}')</code></pre>
+
+        <h2>Batch Email Sending</h2>
+        
+        <pre><code>import csv
+from time import sleep
+
+def send_bulk_emails(csv_file, subject, template):
+    """Send personalized emails to multiple recipients."""
+    with open(csv_file, 'r') as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            # Personalize message
+            body = template.replace('{name}', row['name'])
+            body = body.replace('{company}', row['company'])
+            
+            send_email(row['email'], subject, body)
+            
+            # Rate limiting - wait 2 seconds between emails
+            sleep(2)
+
+# Usage
+template = """Hi {name},
+
+I noticed {company} is doing great work in the industry. 
+I'd love to connect and discuss potential collaboration opportunities.
+
+Best regards,
+Your Name"""
+
+send_bulk_emails('subscribers.csv', 'Partnership Opportunity', template)</code></pre>
+
+        <h2>HTML Email Templates</h2>
+        
+        <pre><code>from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
+
+def send_html_email(to_email, subject, html_content):
+    """Send HTML email."""
+    msg = MIMEMultipart('alternative')
+    msg['From'] = EMAIL
+    msg['To'] = to_email
+    msg['Subject'] = subject
+    
+    # Attach HTML content
+    msg.attach(MIMEText(html_content, 'html'))
+    
+    server = smtplib.SMTP(SMTP_SERVER, SMTP_PORT)
+    server.starttls()
+    server.login(EMAIL, PASSWORD)
+    server.send_message(msg)
+    server.quit()
+
+# HTML template
+html_template = """
+<html>
+<body style="font-family: Arial, sans-serif;">
+    <div style="max-width: 600px; margin: 0 auto;">
+        <h1 style="color: #333;">Welcome!</h1>
+        <p>Hi {name},</p>
+        <p>Thank you for subscribing to our newsletter.</p>
+        <a href="https://example.com" 
+           style="background: #007bff; color: white; 
+                  padding: 10px 20px; text-decoration: none; 
+                  border-radius: 5px;">Visit Website</a>
+    </div>
+</body>
+</html>
+"""</code></pre>
+
+        <h2>Best Practices</h2>
+        
+        <ol>
+            <li><strong>Use app passwords:</strong> Never use your regular Gmail password</li>
+            <li><strong>Rate limiting:</strong> Send max 100 emails per hour to avoid spam filters</li>
+            <li><strong>Personalization:</strong> Always personalize emails with recipient's name</li>
+            <li><strong>Unsubscribe option:</strong> Include unsubscribe link in every email</li>
+            <li><strong>Test first:</strong> Send test emails to yourself before bulk sending</li>
+        </ol>
+
+        <div class="tip">
+            <strong>💡 Pro Tip:</strong> Use environment variables for sensitive data:
+            <pre><code>import os
+EMAIL = os.getenv('EMAIL_ADDRESS')
+PASSWORD = os.getenv('EMAIL_PASSWORD')</code></pre>
+        </div>
+
+        <h2>Conclusion</h2>
+        
+        <p>Email automation with Python can save you hours of manual work and help you maintain consistent communication with your audience. Start small, test thoroughly, and scale gradually.</p>
+    </article>
+</body>
+</html>
